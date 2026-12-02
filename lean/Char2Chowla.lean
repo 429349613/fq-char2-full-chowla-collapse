@@ -1,0 +1,4 @@
+import Char2Chowla.Part1QuadraticCollapse
+import Char2Chowla.Part2DoubleFrobenius
+import Char2Chowla.Part3EvenOrders2s
+import Char2Chowla.Part4FullSpaceL1

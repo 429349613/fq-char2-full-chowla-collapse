@@ -1,0 +1,36 @@
+# Lean 4 / Lake
+lean/.lake/
+lean/build/
+*.olean
+*.ilean
+*.trace
+
+# Python
+python/__pycache__/
+*.py[co]
+
+# LaTeX
+paper/main.aux
+!paper/main.aux/
+paper/main.log
+!paper/main.log/
+paper/main.bbl
+!paper/main.bbl/
+paper/main.blg
+!paper/main.blg/
+paper/main.out
+!paper/main.out/
+paper/main.toc
+!paper/main.toc/
+paper/main.fls
+!paper/main.fls/
+paper/main.fdb_latexmk
+!paper/main.fdb_latexmk/
+paper/main.synctex.gz
+!paper/main.synctex.gz/
+paper/main.pdf
+!paper/main.pdf/
+
+# OS
+.DS_Store
+Thumbs.db
