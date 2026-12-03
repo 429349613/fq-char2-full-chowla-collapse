@@ -17,7 +17,9 @@ S2  M1   Signed Witt discriminant ``Disc = (-1)^m Res(F,A) Res(F,B)``, the
 S3  M2   Non-monic ``F_1`` scaling: the F_4 sign flip and the corrected
           ``a``-grouped fibre counts.
 S4  M3   ``Q(0)``-stratified additive-character Plancherel / Dickson check.
-S5  M5   Reciprocity squarefree hypothesis: exact failure at ``F_0 = T^4``.
+S5  M5   Reciprocity squarefree hypothesis: the closed dual expression is undefined
+          at ``F_0 = T^4`` (the rational differentials themselves stay well defined and
+          the residue identity is not violated).
 S6  M1=1 Separation of polar-rank vanishing from constant sign (20 / 128).
 S7  LaTeX / BibTeX integrity of ``paper/main.tex`` and ``paper/refs.bib``.
 

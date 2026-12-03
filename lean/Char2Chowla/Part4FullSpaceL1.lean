@@ -42,13 +42,15 @@ Formalizes the four algebraic and combinatorial pillars of the full-space Chowla
      `(d - h) - (mA - h) = d - mA`, Plancherel prefactor cancellation, and global `q^{+h/2}` law.
    - `exponent_balancing_core`: exact balancing of `h*` yielding `c₀ = 1/6` (integrality `2/3`),
      `c₀ = (1 - 1/√2)/2 > 7/50` (Cauchy–Schwarz), and `c₀ = 1/4` (4-point parallelogram).
-4. **Part IV — Odd-Degree `M_{2m+1}(𝔽_q)` `B(T) = 1` Unit Leading Coefficient, Degree Counting &
-   Squarefreeness Coprime Criterion**:
+4. **Part IV — Odd-Degree `M_{2m+1}(𝔽_q)` `B(T) = 2m + 1` Unit Top-Degree Derivative Coefficient,
+   Degree Counting & Squarefreeness Coprime Criterion**:
    - `odd_degree_monic_and_natDegree`: `F₁` monic of degree `m`, `deg F₀ ≤ m` implies
      `F = F₀² + X · F₁²` is monic of odd degree `2 * m + 1`.
-   - `odd_degree_deriv_leading_coeff`: over any characteristic-0 ring (e.g. `W(𝔽_q)`), the derivative
-     `(F₀² + X · F₁²)'` has degree `2 * m` and odd leading coefficient `2 * m + 1` (a 2-adic unit,
-     so the Hensel infinity factor is the constant unit `2m + 1` with zero `k ≤ g` restriction).
+   - `odd_degree_deriv_coeff_top`: for any monic polynomial `F` of degree `2 * m + 1` over a
+     commutative ring `R` (e.g. `W(𝔽_q)`), the derivative `F'` has coefficient `((2 * m + 1 : ℕ) : R)`
+     at degree `2 * m` with all higher coefficients zero (without asserting `natDegree = 2 * m` over
+     arbitrary commutative rings; in `W(𝔽_q)`, `2m + 1` is a 2-adic unit `B(T) = 2m + 1`, leaving
+     zero `k ≤ g` restriction).
    - `odd_degree_squarefree_iff_isCoprime`: over any char-2 field `K` (perfect/finite),
      `Squarefree (F₀² + X · F₁²) ↔ IsCoprime F₀ F₁` (for `F₁ ≠ 0`).
    - `odd_degree_box_dimensions`: exact box dimensions `mA = m/2 + 1`, `mB = (m+1)/2`,
@@ -501,7 +503,7 @@ theorem generating_function_euler_factor_identity (c t : ℚ) (ht : 1 - t ≠ 0)
 
 end PlancherelAndBalancing
 
-/-! ## Part IV: Odd-Degree `M_{2m+1}(𝔽_q)` `B(T) = 1` Unit Leading Coefficient,
+/-! ## Part IV: Odd-Degree `M_{2m+1}(𝔽_q)` `B(T) = 2m + 1` Coefficient at Degree `2m`,
               Degree Counting & Coprime Squarefreeness Criterion -/
 
 section OddDegreeM2mPlus1
@@ -532,7 +534,10 @@ theorem odd_degree_monic_and_natDegree {R : Type*} [CommRing R] [Nontrivial R]
 /-- **Odd-Degree Hensel Constant-Unit Leading Coefficient Theorem (`B(T) = 2m + 1`)**:
     For any monic polynomial `F` of degree `2 * m + 1` over a commutative ring `R`
     (applied to the Witt lift `F̃ = F̃₀² + X · F̃₁² ∈ W(𝔽_q)[X]`), the derivative `F'` has
-    degree `2 * m` and leading coefficient `((2 * m + 1 : ℕ) : R)`.
+    **coefficient at degree `2 * m` equal to `((2 * m + 1 : ℕ) : R)`, with all higher
+    coefficients zero**.  (The statement is exactly this coefficient assertion: it does not
+    by itself assert that the derivative has degree `2 * m` over an arbitrary commutative
+    ring `R`, where `((2 * m + 1 : ℕ) : R)` may vanish.)
     In `W(𝔽_q)`, `2m + 1` is odd and hence a **2-adic unit**, so the Hensel–Weierstrass
     infinity factor is the **constant unit** `B(T) = 2m + 1` (zero non-constant infinity factor
     and ZERO `k ≤ g` restriction on `M_{2m+1}(𝔽_q)`!). -/

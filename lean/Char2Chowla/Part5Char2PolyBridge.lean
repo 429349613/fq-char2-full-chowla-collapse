@@ -39,8 +39,9 @@ It supplies five independent pieces.
    `∏_j (X + h_j)` this is the `2s - 2` strengthening used in the `c = 0` branch.
 
 5. **Audit guards.**  The signed Witt–Hensel `∞`-phase congruence (M1 guard), the dual-term
-   exponent comparison `K ≤ m/3` (C1 guard), and the monic degree-`2m` / degree-`2m+1`
-   Frobenius-split correspondence together with the `1 ≤ k ≤ d - deg h₀` window (C2 guard).
+   exponent comparison `K ≤ m/3` (C1 guard), and the even-degree monic correspondence
+   (`deg F = 2m`), the odd-branch degree-`2m+1` guard (concluding `natDegree = 2m + 1` without
+   asserting monicity), and the `1 ≤ k ≤ d - deg h₀` window (C2 guard).
 
 Every declaration in this file depends only on `propext`, `Classical.choice` and
 `Quot.sound`.
@@ -460,7 +461,9 @@ theorem even_degree_split_monic (m : ℕ) (F0 F1 : (ZMod 2)[X])
   · rw [natDegree_add_eq_left_of_natDegree_lt hX_deg, hsq_deg]
 
 /-- A Frobenius split with `F₁` monic of degree `m` and `F₀` of degree `≤ m` has degree
-`2m + 1`. -/
+`2m + 1`.  This odd guard certifies the **degree `2m + 1`** of the split polynomial only;
+it does not assert the full odd Frobenius split (existence, uniqueness, monicity or
+squarefreeness of `F₀² + X · F₁²`). -/
 theorem odd_degree_split_monic (m : ℕ) (F0 F1 : (ZMod 2)[X])
     (hF1 : F1.Monic) (hF1deg : F1.natDegree = m) (hF0 : F0.natDegree ≤ m) :
     (F0 ^ 2 + Polynomial.X * F1 ^ 2).natDegree = 2 * m + 1 := by
