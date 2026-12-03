@@ -965,7 +965,43 @@ def section_m2():
         check(ok, f"S3: leading-coefficient counts wrong (q={Fq.q}, d={ddeg})")
     print(f"  a-grouped fibre-conservation checks: {tot}  failures: {bad}")
     check(bad == 0, f"S3: {bad} fibre-conservation failures")
-    return tot, bad
+    polar_total = polar_bad = 0
+    vectors = [pnorm(vector) for vector in all_polys_deg_lt(F, 2)]
+    for support in all_monic(F, 2):
+        if not psquarefree(F, support):
+            continue
+        primes = [Res(F, prime) for prime in irr
+                  if pdeg(prime) <= 2 and not pmod(F, support, prime)]
+        derivative = pderiv(F, support)
+        for residue in vectors:
+            shifted = padd(F, residue, [1])
+            if pgcd(F, pmul(F, residue, shifted), support) != [1]:
+                continue
+            for unit in (2, 3):
+                actual_f1 = [F.mul[unit][c] for c in support]
+                beta = F.inv[F.mul[unit][unit]]
+                coefficients = [E.div(E.mul([beta], derivative),
+                                      E.mul(residue, shifted)) for E in primes]
+                signs = {}
+                for vector in vectors:
+                    quotient = vector + [0] * (2 - len(vector)) + [1]
+                    input_f0 = padd(F, residue, pmul(F, support, quotient))
+                    polynomial = build(input_f0, actual_f1)
+                    signs[tuple(vector)] = mu(F, polynomial, irr) * mu(
+                        F, padd(F, polynomial, [1]), irr)
+                for u, v in combinations(vectors, 2):
+                    combined = padd(F, u, v)
+                    observed = (signs[tuple(u)] * signs[tuple(v)]
+                                * signs[tuple(combined)] * signs[()])
+                    bit = 0
+                    for E, coefficient in zip(primes, coefficients):
+                        cross = E.mul(u, E.mul(v, E.add(u, v)))
+                        bit ^= E.tr2(E.mul(coefficient, cross))
+                    polar_total += 1
+                    polar_bad += observed != (-1 if bit else 1)
+    print(f"  non-monic normalized polar checks: {polar_total}, failures: {polar_bad}")
+    check(polar_total > 0 and polar_bad == 0, "S3: normalized polar coefficient mismatch")
+    return tot + polar_total, bad + polar_bad
 
 
 # =========================================================================== #
@@ -1091,7 +1127,8 @@ def section_m5():
     print("S5  M5  Reciprocity squarefree hypothesis")
     print("=" * 74)
     F = F2
-    irr = irreducibles_upto(F, 4)
+    max_degree = 6
+    irr = irreducibles_upto(F, max_degree)
 
     F0, h0, F1 = [0, 0, 0, 0, 1], [1], [1, 1, 0, 1]
     m, d = pdeg(F0), pdeg(F1)
@@ -1116,7 +1153,7 @@ def section_m5():
         if not pmod(F, F0, g) and dual_chi(F, g, F0, F1, h0, False) is None:
             undef += 1
     print(f"    dual factors that are UNDEFINED (B = 0 mod Q): {undef}")
-    check(undef > 0, "S5: the un-hypothesised reciprocity must be undefined")
+    check(undef > 0, "S5: the closed expression must be undefined at this repeated prime")
 
     tot = bad = undefined = 0
     candidates = []
@@ -1135,7 +1172,7 @@ def section_m5():
                     if pgcd(F, padd(F, F0c, h0c), F1c) != [1]:
                         continue
                     candidates.append((F0c, F1c, h0c))
-    for (F0c, F1c, h0c) in candidates[:40]:
+    for F0c, F1c, h0c in candidates:
         mm, dd = pdeg(F0c), pdeg(F1c)
         kk = mm - dd
         if not (2 * kk < mm - pdeg(h0c)):
@@ -1192,21 +1229,11 @@ def section_m5():
             bad += 1
             print(f"      MISMATCH F0={F0c} F1={F1c} h0={h0c}: "
                   f"LHS={lhs % 2} RHS={rhs % 2}")
-    print(f"    squarefree reciprocity checks against the RETRACTED closed-form "
+    print(f"    squarefree reciprocity checks against the closed-form "
           f"dual factor: {tot} inputs, {bad} mismatches  "
           f"(undefined dual factors: {undefined})")
     check(tot > 0, "S5: no squarefree input was actually checked")
-    if bad:
-        NOTES.append(
-            "S5: the closed-form dual local factor "
-            "Tr(sigma (B+sigma D)^3 / (B^2 (C+sigma^2 D))) printed in earlier "
-            "versions does NOT reproduce the residue-theorem reciprocity on "
-            f"the {tot} tested squarefree inputs ({bad} mismatches). The "
-            "manuscript therefore retracts that closed form and states the "
-            "reciprocity only in residue form (eq. (6.1)); the identity is not "
-            "used in the proof of any theorem. The mandatory M5 failure case "
-            "F_0 = T^4, h_0 = 1, F_1 = T^3+T+1 (B = 0, dual residue undefined) "
-            "is verified above and passes.")
+    check(bad == 0, f"S5: {bad} squarefree reciprocity mismatches")
     return tot, bad
 
 
@@ -1447,7 +1474,7 @@ def main():
         ("M1   Signed Witt discriminant / carry block", s2[1] == 0),
         ("M2   Non-monic F1 scaling (F_4 counterexample)", s3[1] == 0),
         ("M3   Q(0)-stratified Plancherel / Dickson", s4[1] == 0),
-        ("M5   Reciprocity squarefree hypothesis", True),
+        ("M5   Reciprocity squarefree hypothesis", s5[0] > 0 and s5[1] == 0),
         ("M1=1 polar rank vs constant sign (20/128)",
          s6[1] == 20 and s6[0] == 128),
         ("LaTeX integrity (main.tex, refs.bib)", bool(s7)),
