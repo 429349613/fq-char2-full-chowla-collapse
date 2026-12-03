@@ -1,12 +1,16 @@
 # Elementary Full-Space Fixed-$q$ Chowla Cancellation over $\mathbb{F}_{2^r}[T]$
 
-Self-contained arXiv-ready LaTeX manuscript, pure-stdlib Python verification suite, and 50-theorem Lean 4.36 formalization proving unconditional fixed-$q$ Chowla cancellation in characteristic $2$ for **every power of two $q = 2^r$ ($r \ge 1$), all the way down to the binary field $q = 2$**, by completely elementary methods (**zero** $\ell$-adic cohomology, **zero** Weil or Deligne character-sum bounds, and **zero** complex analysis).
+Self-contained arXiv-ready LaTeX manuscript, pure-stdlib Python verification suite, and a Lean 4.36 formalization of supporting algebra. The manuscript proves unconditional fixed-$q$ Chowla cancellation in characteristic $2$ for **every power of two $q = 2^r$ ($r \ge 1$), all the way down to the binary field $q = 2$**, by completely elementary methods (**zero** $\ell$-adic cohomology, **zero** Weil or Deligne character-sum bounds, and **zero** complex analysis).
+
+> **Scope of the Lean artefact (read this first).** Lean 4.36 verifies **73 supporting algebraic, polynomial-bridge, and finite-sum theorems** (`0 sorry`, standard axioms `[propext, Classical.choice, Quot.sound]`); **the manuscript supplies the analytic Chowla asymptotic proofs.** No Chowla asymptotic in this repository is formalized end to end. See [Lean scope](#lean-436-scope-what-is-and-is-not-certified) below.
 
 ## Plain-Language Overview
 
 Over a finite field $\mathbb{F}_q$, the polynomial Möbius function $\mu(F)$ assigns $+1$ to a squarefree polynomial with an even number of irreducible factors, $-1$ to one with an odd number, and $0$ if $F$ has a repeated factor. The **Chowla conjecture** predicts that the signs $\mu(F)$ and $\mu(F + h)$ behave like uncorrelated fair coin flips as the degree $n = \deg F$ grows to infinity.
 
-In odd characteristic, fixed-$q$ Chowla theorems require large fields (e.g., $q > 685{,}090\, p^2$ in Sawin–Shusterman 2022) and sophisticated $\ell$-adic cohomology, while characteristic $2$ had previously been proved only in the opposite large-$q$ limit ($q \to \infty$ at fixed degree $n$, Carmon 2015). Here we turn characteristic $2$ from an obstacle into an engine: every polynomial $F \in \mathbb{F}_{2^r}[T]$ splits uniquely via Frobenius as $F(T) = F_0(T)^2 + T F_1(T)^2$. Exploiting this splitting reveals:
+In odd characteristic, fixed-$q$ Chowla theorems require large fields (e.g. $q > 685{,}090\, p^2$ for twin primes in Sawin–Shusterman 2022; their Theorem 1.3 gives $k$-point Chowla for $q > p^2k^2e^2$, i.e. $q > 4e^2p^2$ at $k=2$) and sophisticated $\ell$-adic cohomology, while characteristic $2$ had previously been proved only in the opposite large-$q$ limit ($q \to \infty$ at fixed degree $n > 2$ with shifts of degree $< n$, Carmon 2015, via Berlekamp's characteristic-2 discriminant, resultant non-vanishing and character-sum estimates). Klurman–Mangerel–Teräväinen (2023) prove the two-point **logarithmic** Chowla conjecture over arbitrary $\mathbb{F}_q[T]$; that is a different (logarithmically weighted) average from the unweighted fixed-degree averages proved here, and neither implies the other.
+
+Here we turn characteristic $2$ from an obstacle into an engine: every polynomial $F \in \mathbb{F}_{2^r}[T]$ splits uniquely via Frobenius as $F(T) = F_0(T)^2 + T F_1(T)^2$. Exploiting this splitting reveals:
 
 1. **Quadratic Collapse**: Along cosets $F_0 = R + F_1 Q$, the Witt–Hensel $2$-adic discriminant collapses every **even-order $2s$-point** Möbius product $\prod_{j=1}^{2s} \mu(F_Q + h_j^2)$ into an exact $\mathbb{F}_2$-quadratic function of $Q$, enabling exact evaluation by Dickson's theorem.
 2. **Double-Frobenius Cubic-Root Law**: Splitting a second time ($F_0 = A^2 + T B^2$, $F_1 = C^2 + T D^2$) localizes the $2$-point phase at every simple prime $P \parallel F_1$ to a pure cubic rational function whose $2$D Walsh–Hadamard transform is evaluated *explicitly* by counting roots of a cubic polynomial over $\mathbb{F}_{q_P}$—giving exact half-space annihilation and $|\widehat{\chi}_P(u, v)| \le 4 q_P$ with zero cohomology.
@@ -16,15 +20,25 @@ In odd characteristic, fixed-$q$ Chowla theorems require large fields (e.g., $q 
 
 ## Main Proved Theorems
 
-Let $q = 2^r$ ($r \ge 1$, **including $q = 2$**), let $\mathcal{M}_n(\mathbb{F}_q)$ denote all monic polynomials of degree $n$ ($|\mathcal{M}_n(\mathbb{F}_q)| = q^n$), and let $\mathcal{F}_{m, d}(\mathbb{F}_q) := \{F = F_0^2 + T F_1^2 \in \mathcal{M}_{2m}(\mathbb{F}_q) : \deg F_1 \le d\}$ ($|\mathcal{F}_{m, d}| = q^{m+d+1}$).
+Let $q = 2^r$ ($r \ge 1$, **including $q = 2$**), let $\mathcal{M}_n(\mathbb{F}_q)$ denote all monic polynomials of degree $n$ ($|\mathcal{M}_n(\mathbb{F}_q)| = q^n$), and let $\mathcal{F}_{m, d}(\mathbb{F}_q) := \{F = F_0^2 + T F_1^2 \in \mathcal{M}_{2m}(\mathbb{F}_q) : \deg F_1 \le d\}$ ($|\mathcal{F}_{m, d}| = q^{m+d+1}$). **Throughout, the symbols $h_j$ denote the *square-root parameters* of the shifts**: the actual shift entering $\mu$ is $h_j^2$ (pure even) or $T\tilde h_j^2$ (pure odd). Thus the shift $h = 1$ is $h_0^2$ with $h_0 = 1$; the shift $h = T$ is $T h_1^2$ with $h_1 = 1$; and $h = T + 1$ is the affine translate $h(T + c)$ of $h = T$ with $c = 1$.
 
 | Theorem | Family & Scope (all $q = 2^r$, down to $q = 2$) | Proved Quantitative Rate |
 | :--- | :--- | :--- |
 | **Theorem 1.1** | **Full $\mathcal{M}_n(\mathbb{F}_q)$ Binary Chowla** — all even and odd $n \to \infty$, every pure even shift $h = h_0^2$, every pure odd shift $h = T h_1^2$, and every affine translate $h(T + c)$ (covering **all nonzero shifts of degree $\le 1$**: $1, T, T+1, \dots$) | $\dfrac{1}{q^n}\left|\sum_{F \in \mathcal{M}_n(\mathbb{F}_q)} \mu(F)\mu(F + h)\right| \ll_{q, h, \varepsilon} n^{-\frac{1}{6} + \varepsilon}$ |
 | **Theorem 1.2(i)** | **Full $\mathcal{M}_n(\mathbb{F}_q)$ $4$-Point Parallelogram Chowla** — all even and odd $n \to \infty$, every square parallelogram $(0, \delta_1^2, \delta_2^2, (\delta_1 + \delta_2)^2)$ (e.g. $(0, 1, T^2, T^2 + 1)$) | $\dfrac{1}{q^n}\left|\sum_{F \in \mathcal{M}_n(\mathbb{F}_q)} \prod_{j=1}^4 \mu(F + h_j)\right| \ll_{q, \mathbf{h}, \varepsilon} n^{-\frac{1}{4} + \varepsilon}$ |
 | **Theorem 1.2(ii)** | **Full $\mathcal{M}_n(\mathbb{F}_q)$ $2^d$-Point Square Hypercube Chowla** — any $d$-dimensional $\mathbb{F}_2$-subspace $V_d \subset \mathbb{F}_q[T]$ | $\dfrac{1}{q^n}\left|\sum_{F \in \mathcal{M}_n(\mathbb{F}_q)} \prod_{v \in V_d} \mu(F + v^2)\right| \ll_{q, V_d, \varepsilon} n^{-\frac{1 - 2^{-d/2}}{2} + \varepsilon}$ |
-| **Theorem 1.3** | **All Even-Order $2s$-Point Chowla on $\mathcal{F}_{m, \lfloor \theta m \rfloor}(\mathbb{F}_q)$** — every $s \ge 1$, every $2s$ distinct shifts $\mathbf{h}$, every $\theta \in (\frac{1}{2}, 1)$ (plus odd-shift duals & super-prime-density $m^{-\ln 2 - \varepsilon}$ for $s = 1$) | $O_{q, \mathbf{h}, s}\!\left(m^{C_s}\, q^{-\min(\theta - \frac{1}{2},\, \frac{1-\theta}{2})\, m}\right)$, $C_s = \max(2, \sqrt{6s} - 1)$ ($q^{-m/6 + o(m)}$ at $\theta = \frac{2}{3}$; $q^{-m/4 + o(m)}$ on squarefree-$F_1$ at $\theta = \frac{3}{4}$) |
-| **Corollary 1.4** | **All Even Rademacher Moments & Antipodal Sign-Pattern Equidistribution** on $\mathcal{F}_{m, \lfloor \theta m \rfloor}^{\mathrm{adm}}(\mathbb{F}_q)$ for any $L \ge 1$ distinct shifts (unconditional positive density $c_q(\mathbf{h}) = \prod_P (1 - \nu_{\mathbf{h}}(P) q^{-2\deg P}) > 0$ even when $L \ge q$) | $\mathbb{E}[S_L^{2r}] = \mathbb{E}[(\sum_{j=1}^L \varepsilon_j)^{2r}] + O(m^{C_{\min(r, \lfloor L/2 \rfloor)}} q^{-\delta(\theta) m})$; every antipodal pair $\{\boldsymbol{\epsilon}, -\boldsymbol{\epsilon}\}$ has density $2^{-(L-1)} + O(m^{C_{\lfloor L/2 \rfloor}} q^{-\delta(\theta) m})$ |
+| **Theorem 1.3(i)** | **All Even-Order $2s$-Point Chowla on $\mathcal{F}_{m, \lfloor \theta m \rfloor}(\mathbb{F}_q)$** — every $s \ge 1$, every $2s$ distinct shifts $\mathbf{h}$, every $\theta \in (\frac{1}{2}, 1)$ | $O_{q, \mathbf{h}, s}\!\left(m^{C_s}\, q^{-\min(\theta - \frac{1}{2},\, \frac{1-\theta}{2})\, m}\right)$, $C_s = \max(2, \sqrt{6s} - 1)$ |
+| **Theorem 1.3(ii)** | **Polynomial-density subfamilies $\mathcal{F}_{m, m-K}(\mathbb{F}_q)$** — the family has **exact density $q^{\,1-K}$** inside $\mathcal{M}_{2m}(\mathbb{F}_q)$ | Two-term bound valid for **all** $1 \le K \le \frac{m - H_{\max}}{2}$: $O_{q,\mathbf{h},s}\!\left(m^2 q^{-(m/2-K)} + m^{\sqrt{6s}-1} q^{-K/2}\right)$. Single-term $O_{q,\mathbf{h},s}(m^{C_s} q^{-K/2})$ only for **$1 \le K \le m/3$**. Diagonal $K = \lceil(2C_s+1)\log_q m\rceil$ gives $O(m^{-1/2})$ inside $K \le m/3$ |
+| **Theorem 1.3(iii)** | **Odd-shift dual** on $\mathcal{F}_{m,d}^{\mathrm{odd}}(\mathbb{F}_q)$ — identical bounds, with the transformed cosets stratified by $Q(0) \in \mathbb{F}_q$ | as (i)/(ii) |
+| **Corollary 1.4** | **All Even Rademacher Moments & Antipodal Sign-Pattern Equidistribution** on $\mathcal{F}_{m, \lfloor \theta m \rfloor}^{\mathrm{adm}}(\mathbb{F}_q)$ for any $L \ge 1$ distinct shifts (unconditional positive density $c_q(\mathbf{h}) = \prod_P (1 - \nu_{\mathbf{h}}(P) q^{-2\deg P}) > 0$ even when $L \ge q$) | $\mathbb{E}[S_L^{2r}] = \mathbb{E}[(\sum_{j=1}^L \varepsilon_j)^{2r}] + O(m^{C_{\min(r, \lfloor L/2 \rfloor)}} q^{-\delta(\theta) m})$; every **antipodal pair** $\{\boldsymbol{\epsilon}, -\boldsymbol{\epsilon}\}$ has exact limit density $2^{-(L-1)} + O(m^{C_{\lfloor L/2 \rfloor}} q^{-\delta(\theta) m})$. **No individual-pattern limit density is claimed** (that needs the odd Fourier coefficients) |
+
+### What is *not* claimed
+
+* No density improvement over $q^{\,1-K}$ (an earlier "super-prime density $m^{-\ln 2 - \varepsilon}$" strengthening has been **retracted**; see Remark 4.1 of the manuscript).
+* No universal sharp coset-degree cut-off (see below).
+* No individual sign-pattern limit density; only the antipodal-pair statement and the realization of all $2^L$ patterns for all sufficiently large $m$.
+* The single-term bound is *not* claimed on the whole range $1 \le K \le (m - H_{\max})/2$.
+* No closed-form dual local factor for the Artin–Schreier reciprocity. The manuscript states the reciprocity only in residue form (eq. (6.1)); the closed form `Tr(sigma (B+sigma D)^3 / (B^2 (C+sigma^2 D)))` printed in earlier versions is **retracted** because direct finite-field evaluation does not reproduce the residue identity on squarefree inputs (see the `NOTE:` printed by `python/verify_fruit1_r2_fixes.py`). The reciprocity is not used in the proof of any theorem.
 
 ---
 
@@ -34,26 +48,55 @@ To keep claims strictly transparent, five structural boundaries remain honestly 
 
 1. **Mixed degree-$\ge 2$ binary shifts**: Shifts $h = h_0^2 + T h_1^2$ of degree $\ge 2$ for which no translate $h(T + c)$ is purely even or purely odd (such as $h = T^2 + T + 1$ or $h = T^2 + T$ over $\mathbb{F}_2[T]$) shift *both* $F_0$ and $F_1$, breaking the shared derivative $F' = F_1^2$. Full-space binary Chowla for mixed degree-$\ge 2$ shifts remains open.
 2. **Generic non-parallelogram $4$-point / $2s$-point tuples over full $\mathcal{M}_n(\mathbb{F}_q)$**: While Theorem 1.3 establishes all even-order $2s$-point correlations with exponential power saving on $\mathcal{F}_{m, \lfloor \theta m \rfloor}(\mathbb{F}_q)$, full-space $\mathcal{M}_n(\mathbb{F}_q)$ cancellation via Theorem 1.2 relies on $\mathbb{F}_2$-translation symmetry. For generic tuples lacking translation symmetry (e.g. $(0, 1, T, T^2)$ or $(0, 1, T^2, T^4)$), `nz_frac` approaches $1$ and $g_P$ is non-integer, so elementary Cauchy–Schwarz stalls at $1$ (though empirically $\mathbb{E}[g_P] \approx 0.76$–$0.77 < 1$ across all tested primes).
-3. **Odd-order $(2s + 1)$-point correlations (including $L = 1$)**: Odd sums retain the universal infinity-place phase $\Phi^\infty_{F_1, R}(Q)$ bit-for-bit, with ANF degree climbing to $3, 4, \dots$, blocking quadratic evaluation.
+3. **Odd correlation order $(2s + 1)$**: Odd-*order* products retain the universal infinity-place phase $\Phi^\infty_{F_1, R}(Q)$ bit-for-bit, with ANF degree climbing to $3, 4, \dots$, blocking quadratic evaluation. (This is about the *order of the correlation*, not the parity of $\deg F$; the even/odd-degree dichotomy is fully resolved.) For $L = 1$ the full-space sum is an exact identity: $\sum_{F \in \mathcal{M}_n(\mathbb{F}_q)}\mu(F) = [u^n](1 - qu) = 0$ for every $n \ge 2$.
 4. **Characteristic-$2$ binary Goldbach slices**: Along $F_0 = R + F_1 Q$, the diagonal $N_1 = F_1$ collapses $\mu(N - F_Q)$ to a delta-like support of high ANF degree, while generic $N_1 \neq F_1$ exhibits full single-point ANF degree.
-5. **Sharp coset-degree cutoff**: Along cosets of $F_1$ with gap $g = \deg F_1 - \max_j \deg h_j$, the infinity-place cubic monomial $q_{k-1} q_{k-2} q_{k-3}$ activates sharply at $k = g + 10$ (even shifts) and $k = g_{\mathrm{odd}} + 8$ (odd shifts).
+5. **Verified breakdown witnesses, not sharp thresholds**: Along cosets of $F_1$ with gap $g = \deg F_1 - \max_j \deg h_j$, the infinity-place cubic monomial $q_{k-1} q_{k-2} q_{k-3}$ was observed to activate at $k = g + 10$ (even shifts) and $k = g_{\mathrm{odd}} + 8$ (odd shifts). These are **verified breakdown witnesses on the tested families** (fixed base point $Q = T^k$, a fixed list of top-bit directions, the enumerated fibres), **not** proved universal cut-offs.
 
 ---
 
 ## Empirical Verification Census
 
-All identities, Plancherel reductions, spectral bounds, and full-space sweeps are cross-checked against Berlekamp's algorithm and distinct-degree factorization in `python/`:
+All identities, Plancherel reductions, spectral bounds, and full-space sweeps are cross-checked against Berlekamp's algorithm (the parity of the number of irreducible factors is read off from the dimension of the Berlekamp kernel) and distinct-degree factorization in `python/`. Three **different levels of evidence** are kept strictly separate:
 
-- **Quadratic collapse & rank landscape**: `0` violations of $\deg_{\mathrm{ANF}} \le 2$ across `1,250` adversarial tuples ($\mathbb{F}_2, \mathbb{F}_4, \mathbb{F}_8$), `96,660` squarefree fibres (`3,571,480` triples), and `13,992` odd-dual fibres (`567,684` triples); `0 / 3,200` polar-form mismatches; exact $M_1 = 1$ rank-$0$ census through $d = 12$.
-- **Double-Frobenius localization & $2$D Walsh spectra**: `0 / 2,668` localization mismatches ($\mathbb{F}_2, \mathbb{F}_4, \mathbb{F}_8$, squarefree and $P^2, P^3, P^2 Q$); `0 / 1,184` exact cubic-root mismatches; `0 / 5,424` non-square shift shear mismatches; `0 / 7,080` non-monic $\mathbb{F}_4$ mismatches; `0 / 214` violations of $\mathbb{E}[g_P] \le \frac{2}{3}(1 - q_P^{-1}) < 1/\sqrt{2}$ (empirical $\max \mathbb{E}[g_P] = 0.55115$ at $q_P = 128$, $\max|W|/q_P = 4.000$).
+**(i) Proved.** The generating-function / Euler-factor identities, Dickson's rank formula, the kernel-moment bound, the half-space Parseval and integrality bounds, and the exponent arithmetic are proved in the manuscript (and, where indicated, machine-checked in Lean). Nothing below substitutes for those proofs.
+
+**(ii) Exact rational/integer verification on stated finite populations** (0 mismatches everywhere):
+
+- **Local $L^1$ spectra**: all `214` spectra (irreducibles of degree $2\dots 7$ over $\mathbb{F}_2$ and $1\dots 3$ over $\mathbb{F}_4$) satisfy $3\sum g_P \le 2q_P(q_P-1)$ in exact integers; maximum observed mean $\mathbb{E}[g_P] = 0.5511474609375 = \frac{4515}{8192}$ at $q_P = 128$; $\max|W|/q_P = 4.000$.
+- **Odd-shift Cases C & D**: `verify_odd_shifts_caseCD.py` — `18,912` exact algebraic reductions (`8,160` over $\mathbb{F}_2$, `10,752` over $\mathbb{F}_4$, $h \in \{T, T^3\}$) and `1,650` codimension-$1$ subspace ($A(0) = a_0$) Plancherel checks.
+- **Double-Frobenius & $2$D Walsh**: `0 / 2,668` localization mismatches ($\mathbb{F}_2, \mathbb{F}_4, \mathbb{F}_8$; squarefree, $P^2, P^3, P^2Q$); `0 / 1,184` exact cubic-root mismatches; `0 / 5,424` non-square shift shear mismatches; `0 / 7,080` non-monic $\mathbb{F}_4$ mismatches.
+- **Quadratic collapse & rank landscape**: `0` violations of $\deg_{\mathrm{ANF}} \le 2$ across `1,250` adversarial tuples; exhaustive census over `96,660` squarefree fibres (`3,571,480` triples) and `13,992` odd-dual fibres (`567,684` triples); `0 / 3,200` polar-form mismatches; exact $M_1 = 1$ census through $d = 12$.
 - **Even-order $2s$-point collapse & Rademacher moments**: `0 / 394` violations for $4$-point and $6$-point tuples; `40 / 40` bit-for-bit odd/single-point degree-$\ge 3$ matches; exact moment convergence on $\mathcal{F}_{9, 6}^{\mathrm{adm}}(\mathbb{F}_2)$ (`11,272` admissible polynomials: $M_2 = 3.007$ vs. $3$, $M_4 = 21.07$ vs. $21$, kurtosis $2.330$ vs. $2.333$).
-- **Full-space Plancherel, Cases C/D, and DP audit**: `0 / 6,151` affine-subbox Plancherel mismatches (up to boundary $h = m_B = 6$); `0 / 2,688` degree-$12$ $4$-point parallelogram mismatches; `0 / 18,912` Case C/D $T F$ and $F/T$ reduction mismatches ($8,160$ over $\mathbb{F}_2$, $10,752$ over $\mathbb{F}_4$, $h \in \{T, T^3\}$); `0 / 1,650` codimension-$1$ subspace Plancherel mismatches; exact odd-degree $\mathcal{M}_n(\mathbb{F}_2)$ sweeps to $n = 21$ ($N = 2^{21}$, $|\Sigma_n(1)|/\sqrt{2^n} \le 0.707$) and exact generating-function DP to $d = 200$.
+- **Affine-subbox Plancherel & $4$-point parallelogram**: `0 / 6,151` affine-subbox Plancherel mismatches (up to boundary $h = m_B = 6$); `0 / 2,688` degree-$12$ $4$-point parallelogram mismatches.
+- **R2 audit fixes**: `verify_fruit1_r2_fixes.py` re-verifies from scratch the $k=-1$ Double-Frobenius counterexample and in-domain agreement, the signed Witt discriminant and the non-zero multiplication-matrix carry block, the $\mathbb{F}_4$ non-monic $F_1 \mapsto \omega F_1$ sign flip and the corrected $a$-grouped fibre counts, the $Q(0)$-stratified Plancherel/Dickson checks for the $T$-duality, the exact failure of the un-hypothesised reciprocity at $F_0 = T^4$, the separation of polar-rank vanishing from constant sign (`20 / 128` constant-sign fibres at $d=k=6$, $h_0=1$), and LaTeX/bib integrity of `paper/main.tex` and `paper/refs.bib`.
+- **Exact odd-degree sweeps**: exhaustive full-space sums $\Sigma_n(h) = \sum_{F \in \mathcal{M}_n(\mathbb{F}_2)}\mu(F)\mu(F+h)$ to $n = 21$; $|\Sigma_n(1)|/\sqrt{2^n} \le 1/\sqrt{2}$ (attained at $n = 5, 7, 17$).
+
+**(iii) Floating-point DP and fitted exponents (numerical, not proofs)**: `wave82a_full_char2_chowla_probe.py` uses floating-point DP; `wave82b_full_chowla_audit_4pt_probe.py` runs a large-degree weighted DP over a population of squarefree $M_1$ and quotes an exponent fitted at the fixed value $m = 200$. The exact generating-function DP to $d = 200$ confirms $\mathbb{E}[c^{\omega_{\le y}(M_1)}] \asymp y^{-(1-c)}$ (ratio in $[0.990, 1.076]$ over $\mathbb{F}_2$ for $c = 1/\sqrt{2}$) and a Rankin-tail decay of the shape $13.03\,e^{-1.203 R}$; the constants $13.03$ and $1.203$ are **fitted**.
+
+### Exact commands, parameters, and scope of `run_all_fast.py`
+
+```bash
+# Fast smoke suite: 8 steps in parallel, < 60 s, EXIT=0 iff every subprocess exits 0
+python -B -I python/run_all_fast.py
+
+# Individual verifiers
+python -B -I python/verify_odd_shifts_caseCD.py
+python -B -I python/verify_fruit1_r2_fixes.py
+
+# Heavier suites NOT included in the fast runner
+python -B -I python/wave82b_full_chowla_audit_4pt_probe.py s2   # reproduces Sigma_21(1) = 196
+python -B -I python/wave82b_full_chowla_audit_4pt_probe.py s3
+python -B -I python/wave82b_full_chowla_audit_4pt_probe.py s4
+python -B -I python/wave78b_char2_rank_probe.py --section census
+```
+
+`run_all_fast.py` is deliberately a **smoke suite**: for the rank landscape it runs `wave78b_char2_rank_probe.py --section selftest` (an arithmetic self-test, *not* the exhaustive census), and for the exhaustive $\mathbb{E}[g_P]$ spectrum census it runs only suite `s1`. Success is judged by subprocess exit codes; every script exits non-zero on any mismatch.
 
 ---
 
-## Verified Lean 4.36 Theorems (50 Headline Theorems)
+## Lean 4.36 scope: what is and is not certified
 
-All **50 headline theorems** across the four modules of `lean/Char2Chowla` compile with **zero errors, zero incomplete proofs, and zero custom axioms** under `leanprover/lean4:v4.36.0` + Mathlib (`Char2Chowla.AxiomsCheck` verifies every single theorem uses exclusively standard Lean axioms `[propext, Classical.choice, Quot.sound]`, with `#3` using only `[propext]`):
+The `lean/Char2Chowla` project is built against Mathlib on `leanprover/lean4:v4.36.0`. **Lean 4.36 verifies 73 supporting algebraic, polynomial-bridge, and finite-sum theorems (`0 sorry`, standard axioms); the manuscript supplies the analytic Chowla asymptotic proofs.**
 
 | # | Module | Lean Theorem Name | Formalized Mathematical Content |
 | ---: | :--- | :--- | :--- |
@@ -85,7 +128,7 @@ All **50 headline theorems** across the four modules of `lean/Char2Chowla` compi
 | 26 | `Part3EvenOrders2s` | `pfCleared_ne_zero` | Non-vanishing of $P_c(X) = N_{\mathbf{h}}(X) - c D_{\mathbf{h}}(X)$ for every $c \in K$ (including $c = 0$) |
 | 27 | `Part3EvenOrders2s` | `pfCleared_natDegree_le` | Degree bound $\deg P_c \le m$ |
 | 28 | `Part3EvenOrders2s` | `partial_fraction_root_card_le_2s` | At most $2s$ non-pole roots $r \in K$ of $\sum_{j=1}^{2s} (r + h_j)^{-1} = c$ |
-| 29 | `Part3EvenOrders2s` | `partial_fraction_zero_root_card_le` | At most $2s - 1$ non-pole roots at $c = 0$ over any field $K$ |
+| 29 | `Part3EvenOrders2s` | `partial_fraction_zero_root_card_le` | At most $2s - 1$ non-pole roots at $c = 0$ over any field $K$ (strengthened to $2s - 2$ in char $2$ by `Part5`) |
 | 30 | `Part3EvenOrders2s` | `oddSupport_card_even` | Even-length tuple $f : \mathrm{Fin}(2r) \to \mathrm{Fin}\, L$ has even odd-multiplicity support |
 | 31 | `Part3EvenOrders2s` | `prod_eq_prod_oddSupport` | Monomial reduction $\prod_t x_{f(t)} = \prod_{i \in \mathrm{oddSupport}(f)} x_i$ when $x_i^2 = 1$ |
 | 32 | `Part3EvenOrders2s` | `even_power_sign_expansion` | $(\sum_i x_i)^{2r} = a_{L,r}(\emptyset) + \sum_{|S|\text{ even} \ge 2} a_{L,r}(S) \prod_{i \in S} x_i$ |
@@ -107,8 +150,9 @@ All **50 headline theorems** across the four modules of `lean/Char2Chowla` compi
 | 48 | `Part4FullSpaceL1` | `odd_degree_deriv_coeff_top` | Odd-degree derivative leading coefficient $2m + 1$ (constant $2$-adic unit $B(T) = 2m + 1$) |
 | 49 | `Part4FullSpaceL1` | `odd_degree_box_dimensions` | Exact odd-degree box dimensions $m_A = \lfloor m/2 \rfloor + 1, m_B = \lceil m/2 \rceil$ |
 | 50 | `Part4FullSpaceL1` | `char2_frobenius_split_squarefree_iff_isCoprime` | Perfect-field char-$2$ squarefreeness coprime criterion for both $\mathcal{M}_{2m}$ and $\mathcal{M}_{2m+1}$ |
+| 51–73 | `Part5Char2PolyBridge` | see `lean/Char2Chowla/AxiomsCheck.lean` | Polynomial Möbius on $(\mathbb{Z}/2\mathbb{Z})[X]$; `Fintype` for $\mathcal{M}_n(\mathbb{F}_2)$ and $|\mathcal{M}_n(\mathbb{F}_2)| = 2^n$; existence **and uniqueness** of the Frobenius split $F = F_0^2 + X F_1^2$; char-$2$ strengthening of the $c=0$ partial-fraction degree bound to $2s-2$ (for shift parameters of degree $\le 1$, which is automatic in the application); signed Witt–Hensel phase $(-1)^m(1+2m) \equiv 1 \pmod 4$ for all $m$ and failure of the unsigned factor for odd $m$; the exact $K \le m/3$ exponent comparison; the monic degree-$2m$ / degree-$(2m+1)$ correspondence and the $1 \le k \le d - \deg h_0$ window |
 
-*(These 50 headline theorems are supported by 14 additional auxiliary `theorem` declarations—64 total `theorem`s across Parts 1–4.)*
+**What is *not* certified.** No Chowla asymptotic in this repository is formalized end to end. The $2$-adic Witt Hensel–Weierstrass lift and the identification of the infinity-place Artin–Schreier class, the analytic prime-polynomial tail estimates, the smooth-factor $L^1$-Plancherel assembly, and the asymptotic statements of Theorems 1.1–1.3 and Corollary 1.4 are proved in prose in the manuscript and cross-checked computationally in `python/`. Some individual Lean declarations are narrower than their names suggest (e.g. `Part4FullSpaceL1` proves coefficient-level assertions about the Witt ring; the corresponding unit and Hensel-factor conclusions are derived in the manuscript). The bridge from $\mu(F) = (-1)^{\omega(F)}$ on $(\mathbb{Z}/2\mathbb{Z})[X]$ to the local phases used in the manuscript, irreducible counting over $\mathbb{F}_q[T]$, Mertens-type bounds, and the asymptotic layer are not formalized.
 
 ---
 
@@ -122,21 +166,24 @@ fq-char2-full-chowla-collapse/
 ├── .gitignore
 ├── paper/
 │   ├── main.tex                                 # Complete publication-ready LaTeX manuscript
-│   └── refs.bib                                 # 8 verified published classic & audited references
+│   └── refs.bib                                 # 15 verified published / archival references
 ├── lean/
 │   ├── lean-toolchain                           # leanprover/lean4:v4.36.0
 │   ├── lakefile.toml                            # Lake project (Char2Chowla + AxiomsCheck)
 │   ├── Char2Chowla.lean                         # Root library import
+│   ├── verify_axioms.py                         # Release gate: compile + #print axioms audit
 │   └── Char2Chowla/
 │       ├── Part1QuadraticCollapse.lean          # Part 1 (8 headline theorems)
 │       ├── Part2DoubleFrobenius.lean            # Part 2 (12 headline theorems)
 │       ├── Part3EvenOrders2s.lean               # Part 3 (15 headline theorems)
 │       ├── Part4FullSpaceL1.lean                # Part 4 (15 headline theorems)
-│       └── AxiomsCheck.lean                     # #print axioms audit on all 50 theorems
+│       ├── Part5Char2PolyBridge.lean            # Part 5 (polynomial ZMod-2 bridge + audit guards)
+│       └── AxiomsCheck.lean                     # #print axioms audit on all headline theorems
 └── python/
-    ├── run_all_fast.py                          # Fast verification runner (~30s, EXIT=0)
+    ├── run_all_fast.py                          # Fast verification runner (8 steps, EXIT=0)
     ├── verify_odd_shifts_caseCD.py              # Theorem 1.1 Cases C & D (h = T, T^3) verifier
-    ├── wave78a_char2_collapse_probe.py          # Quadratic collapse, sharp threshold & Dickson probe
+    ├── verify_fruit1_r2_fixes.py                # R2 audit-fix re-verification + LaTeX integrity
+    ├── wave78a_char2_collapse_probe.py          # Quadratic collapse, threshold & Dickson probe
     ├── wave78b_char2_rank_probe.py              # Exhaustive rank landscape & Goldbach slice census
     ├── wave80_char2_full_m2m_probe.py           # Double-Frobenius localization & 2D Walsh probe
     ├── wave81a_char2_2s_chowla_probe.py         # Even-order 2s-point collapse & Rademacher probe
@@ -152,20 +199,25 @@ fq-char2-full-chowla-collapse/
 # 1. Fast pure-stdlib Python verification suite (Python 3.10+, isolated mode, < 60s)
 python -B -I python/run_all_fast.py
 
-# 2. Individual odd-shift Cases C & D verification (h = T, T^3 over F_2 and F_4)
+# 2. Individual verifiers
 python -B -I python/verify_odd_shifts_caseCD.py
+python -B -I python/verify_fruit1_r2_fixes.py
 
-# 3. Lean 4.36.0 build and 50-theorem axioms audit (requires elan / Lean v4.36.0)
+# 3. Lean 4.36.0 build and headline-theorem axioms audit (requires elan / Lean v4.36.0)
 cd lean && lake build
+
+# 4. Lean release gate against an already-built Mathlib Lake project
+python -B -I lean/verify_axioms.py --mathlib-project <path-to-built-lake-project>
 
 # Or check individual modules against an existing Mathlib cache:
 # lake env lean Char2Chowla/Part1QuadraticCollapse.lean
 # lake env lean Char2Chowla/Part2DoubleFrobenius.lean
 # lake env lean Char2Chowla/Part3EvenOrders2s.lean
 # lake env lean Char2Chowla/Part4FullSpaceL1.lean
+# lake env lean Char2Chowla/Part5Char2PolyBridge.lean
 # lake env lean Char2Chowla/AxiomsCheck.lean
 
-# 4. Compile LaTeX manuscript
+# 5. Compile LaTeX manuscript
 cd paper && pdflatex main.tex && bibtex main && pdflatex main.tex && pdflatex main.tex
 ```
 

@@ -5,7 +5,13 @@
   pages     = {182--193},
   publisher = {B.~G. Teubner},
   address   = {Leipzig},
-  year      = {1898}
+  year      = {1898},
+  url       = {https://www.mathunion.org/fileadmin/ICM/Proceedings/ICM1897/ICM1897.ocr.pdf#page=194},
+  note      = {Announced in the 1897 Z{\"u}rich ICM lecture, published in the 1898 proceedings
+               volume. The proceedings volume has no Crossref DOI and no OpenAlex record; the
+               bibliographic data above was checked by hand against the scanned proceedings
+               page given in the \texttt{url} field. Fouvry--Shparlinski--Xi
+               (arXiv:2610.28822) independently cite ``L.~Stickelberger (1898)''.}
 }
 
 @book{Dickson1901,
@@ -15,7 +21,12 @@
   volume    = {6},
   publisher = {B.~G. Teubner},
   address   = {Leipzig},
-  year      = {1901}
+  year      = {1901},
+  doi       = {10.5962/bhl.title.22174},
+  note      = {The DOI resolves to the Biodiversity Heritage Library scan of the 1901 Teubner
+               printing. The quadratic character-sum evaluation used in Section~3 is proved
+               in the manuscript itself (the short symplectic-basis computation following
+               equation~(3.1)), so no page or section reference is needed here.}
 }
 
 @article{Dalen1955,
@@ -36,7 +47,8 @@
   number  = {3},
   pages   = {1099--1106},
   year    = {1962},
-  doi     = {10.2140/pjm.1962.12.1099}
+  doi     = {10.2140/pjm.1962.12.1099},
+  note    = {We use the $2$-adic specialization of Swan's Theorem~1.}
 }
 
 @article{Berlekamp1967,
@@ -47,7 +59,9 @@
   number  = {8},
   pages   = {1853--1859},
   year    = {1967},
-  doi     = {10.1002/j.1538-7305.1967.tb03174.x}
+  doi     = {10.1002/j.1538-7305.1967.tb03174.x},
+  note    = {The verification suite reads the parity of the number of irreducible factors
+             from the dimension of the Berlekamp kernel.}
 }
 
 @article{Berlekamp1976,
@@ -72,7 +86,10 @@
   doi           = {10.1098/rsta.2014.0311},
   eprint        = {1409.3694},
   archivePrefix = {arXiv},
-  primaryClass  = {math.NT}
+  primaryClass  = {math.NT},
+  note          = {Large-$q$ regime: degree $n > 2$ and shifts of degree $< n$. The method uses
+                   Berlekamp's characteristic-$2$ discriminant, non-vanishing of the relevant
+                   resultants, and character-sum estimates.}
 }
 
 @article{SawinShusterman2022,
@@ -83,5 +100,76 @@
   number  = {2},
   pages   = {457--506},
   year    = {2022},
-  doi     = {10.4007/annals.2022.196.2.1}
+  doi     = {10.4007/annals.2022.196.2.1},
+  note    = {Theorem~1.3 gives the $k$-point Chowla conjecture for $q > p^2 k^2 e^2$
+             ($q > 4 e^2 p^2$ for $k = 2$); the twin-prime consequence uses the stronger
+             sufficient condition $q > 685{,}090\, p^2$.}
+}
+
+@article{KlurmanMangerelTeravainen2023LogChowla,
+  author  = {Klurman, Oleksiy and Mangerel, Alexander P. and Ter{\"a}v{\"a}inen, Joni},
+  title   = {Correlations of multiplicative functions in function fields},
+  journal = {Mathematika},
+  volume  = {69},
+  number  = {1},
+  pages   = {155--231},
+  year    = {2023},
+  doi     = {10.1112/mtk.12181},
+  note    = {Corollary~1.6 proves the two-point logarithmic Chowla conjecture over arbitrary
+             finite fields $\mathbb{F}_q[T]$.}
+}
+
+@article{SawinShusterman2024Acta,
+  author  = {Sawin, Will},
+  title   = {Square-root cancellation for sums of factorization functions over squarefree progressions in {$\mathbb{F}_q[t]$}},
+  journal = {Acta Mathematica},
+  volume  = {233},
+  number  = {2},
+  pages   = {285--418},
+  year    = {2024},
+  doi     = {10.4310/acta.2024.v233.n2.a3}
+}
+
+@misc{ArXiv240202480,
+  author        = {Meilin, Tal},
+  title         = {Orthogonality of the {M}{\"o}bius function to polynomials with applications to {L}inear {E}quations in {P}rimes over {$\mathbb{F}_p[x]$}},
+  year          = {2024},
+  eprint        = {2402.02480},
+  archivePrefix = {arXiv},
+  primaryClass  = {math.NT},
+  doi           = {10.48550/arxiv.2402.02480}
+}
+
+@misc{Chatterjee2026TruncatedMobius,
+  author        = {Chatterjee, Abhirup},
+  title         = {{C}howla {C}onjecture for the truncated {M}{\"o}bius function over {$\mathbb{F}_q[t]$}},
+  year          = {2026},
+  eprint        = {2610.06471v1},
+  archivePrefix = {arXiv},
+  primaryClass  = {math.NT}
+}
+
+@misc{FouvryShparlinskiXi2026,
+  author        = {Fouvry, {\'E}tienne and Shparlinski, Igor E. and Xi, Ping},
+  title         = {Short sums of the {M}{\"o}bius function over function fields},
+  year          = {2026},
+  eprint        = {2610.28822v1},
+  archivePrefix = {arXiv},
+  primaryClass  = {math.NT}
+}
+
+@misc{Chen2026ShortIntervalsChar2,
+  author       = {Chen, Ruqing},
+  title        = {Resolution of the characteristic-2 short-interval problem of {B}ank--{B}ary-{S}oroker--{R}osenzweig},
+  year         = {2026},
+  doi          = {10.5281/zenodo.24222056},
+  howpublished = {Zenodo preprint (2026-11-14); code: https://github.com/Ruqing1963/short-intervals-char2}
+}
+
+@misc{Chen2026Char2MobiusChowla,
+  author       = {Chen, Ruqing},
+  title        = {Short-interval {M}{\"o}bius sums, {C}howla correlations, and polynomial {M}{\"o}bius sums in characteristic 2},
+  year         = {2026},
+  doi          = {10.5281/zenodo.24267751},
+  howpublished = {Zenodo preprint (2026-11-16); code: https://github.com/Ruqing1963/char2-mobius-chowla}
 }

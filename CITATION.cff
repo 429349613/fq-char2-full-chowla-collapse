@@ -5,7 +5,7 @@ type: software
 authors:
   - name: "CappuChira"
 license: MIT
-version: "1.0.0"
+version: "1.1.0"
 date-released: "2026-12-03"
 keywords:
   - Chowla conjecture
@@ -19,19 +19,24 @@ keywords:
   - Lean 4
   - formal verification
 abstract: >-
-  Self-contained manuscript, pure-stdlib Python verification suite, and
-  50-theorem Lean 4.36 formalization proving unconditional fixed-q Chowla
-  cancellation in characteristic 2 down to q = 2 by purely elementary methods
-  (zero l-adic cohomology, zero Weil/Deligne bounds, zero complex analysis).
-  Over 100% of monic polynomials M_n(F_q) (for every q = 2^r including q = 2
-  and all even and odd n -> infinity), we establish full-space binary Chowla
-  at explicit polynomial rate O_{q, h, eps}(n^(-1/6 + eps)) for every pure
-  even shift h = h_0^2, every pure odd shift h = T h_1^2, and every affine
-  translate h(T + c) thereof (covering all nonzero shifts of degree <= 1), as
-  well as full-space 4-point parallelogram Chowla at rate O(n^(-1/4 + eps))
-  and 2^d-point hypercube Chowla at rate O(n^(-(1 - 2^(-d/2))/2 + eps)).
-  On derivative-bounded Frobenius-split families F_{m, floor(theta m)}(F_q)
-  for every theta in (1/2, 1), we establish all even-order 2s-point Chowla
-  correlations at exponential rate O(m^(C_s) q^(-min(theta - 1/2, (1 - theta)/2) m))
-  down to q = 2, all 2r-th Rademacher moments, and full 2^(-(L-1)) antipodal
-  sign-pattern equidistribution on simultaneously squarefree tuples.
+  Self-contained manuscript, pure-stdlib Python verification suite, and a Lean 4.36
+  formalization of supporting algebra. The manuscript proves unconditional fixed-q
+  Chowla cancellation in characteristic 2 down to q = 2 by purely elementary methods
+  (zero l-adic cohomology, zero Weil/Deligne bounds, zero complex analysis). Over 100%
+  of monic polynomials M_n(F_q) (for every q = 2^r including q = 2 and all even and odd
+  n -> infinity), we establish full-space binary Chowla at explicit polynomial rate
+  O_{q, h, eps}(n^(-1/6 + eps)) for every pure even shift h = h_0^2, every pure odd
+  shift h = T h_1^2, and every affine translate h(T + c) thereof (covering all nonzero
+  shifts of degree <= 1), as well as full-space 4-point parallelogram Chowla at rate
+  O(n^(-1/4 + eps)) and 2^d-point hypercube Chowla at rate O(n^(-(1 - 2^(-d/2))/2 + eps)).
+  On derivative-bounded Frobenius-split families F_{m, floor(theta m)}(F_q) for every
+  theta in (1/2, 1), we establish all even-order 2s-point Chowla correlations at
+  exponential rate O(m^(C_s) q^(-min(theta - 1/2, (1 - theta)/2) m)) down to q = 2, all
+  2r-th Rademacher moments, and exact 2^(-(L-1)) antipodal sign-pattern equidistribution
+  on simultaneously squarefree tuples. The polynomial-density subfamilies F_{m, m-K}(F_q)
+  have exact density q^(1-K) inside M_{2m}(F_q) and satisfy the two-term bound
+  O(m^2 q^(-(m/2 - K)) + m^(sqrt(6s) - 1) q^(-K/2)) for all 1 <= K <= (m - H_max)/2;
+  the single-term bound O(m^(C_s) q^(-K/2)) is proved only for 1 <= K <= m/3.
+  Lean 4.36 verifies 73 supporting algebraic, polynomial-bridge, and finite-sum
+  theorems (0 sorry, standard axioms); the manuscript supplies the analytic Chowla
+  asymptotic proofs. No Chowla asymptotic in this package is formalized end to end.

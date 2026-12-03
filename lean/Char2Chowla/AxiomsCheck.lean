@@ -3,9 +3,18 @@ import Char2Chowla
 /-!
 # Char2Chowla.AxiomsCheck
 
-Verifies that all 50 headline theorems across Parts 1–4 depend ONLY on Lean's
+Verifies that all 73 headline theorems across Parts 1–5 depend ONLY on Lean's
 standard axioms (`propext`, `Classical.choice`, `Quot.sound`) — zero incomplete
 proofs, zero custom axioms, zero unverified compiler reductions.
+
+Parts 1–4 contribute 50 headline theorems (8 + 12 + 15 + 15); Part 5
+(`Part5Char2PolyBridge`, the `Polynomial (ZMod 2)` bridge and the R2 audit
+guards) contributes 23.
+
+The release gate `lean/verify_axioms.py` recompiles all parts together with
+these commands and exits `0` only if there are zero errors, zero warnings, zero
+occurrences of `sorryAx`, and every axiom set is a subset of the three standard
+axioms above.
 -/
 
 -- Part 1: Frobenius-Split Quadratic Collapse, Dickson Evaluation & Symplectic Rank (8 headline theorems)
@@ -65,3 +74,35 @@ proofs, zero custom axioms, zero unverified compiler reductions.
 #print axioms Char2Chowla.Part4.odd_degree_deriv_coeff_top
 #print axioms Char2Chowla.Part4.odd_degree_box_dimensions
 #print axioms Char2Chowla.Part4.char2_frobenius_split_squarefree_iff_isCoprime
+
+-- Part 5: Polynomial (ZMod 2) bridge + R2 audit guards (23 headline theorems)
+-- §1 polynomial Möbius on (ZMod 2)[X]
+#print axioms Char2Chowla.Part5.mu_eq_pow_factors
+#print axioms Char2Chowla.Part5.mu_of_not_squarefree
+#print axioms Char2Chowla.Part5.mu_irreducible
+#print axioms Char2Chowla.Part5.mu_mul_coprime
+#print axioms Char2Chowla.Part5.mu_one
+-- §2 M_n(F_2) enumeration
+#print axioms Char2Chowla.Part5.card_monic_deg_zmod2
+#print axioms Char2Chowla.Part5.card_even_split_box
+-- §3 Frobenius splitting existence and uniqueness
+#print axioms Char2Chowla.Part5.zmod2_sq
+#print axioms Char2Chowla.Part5.expand_two_injective
+#print axioms Char2Chowla.Part5.frobenius_split_exists
+#print axioms Char2Chowla.Part5.frobenius_split_unique
+#print axioms Char2Chowla.Part5.frobenius_split_exists_unique
+-- §4 characteristic-2 c = 0 partial-fraction degree strengthening
+#print axioms Char2Chowla.Part5.char2_derivative_coeff_eq_zero_of_odd
+#print axioms Char2Chowla.Part5.char2_derivative_natDegree_le_2s_sub_2
+#print axioms Char2Chowla.Part5.char2_pf_cleared_natDegree_le_2s_sub_2
+#print axioms Char2Chowla.Part5.char2_pf_numerator_eq_derivative
+-- §5 signed Witt–Hensel infinity-phase congruence (M1 guard)
+#print axioms Char2Chowla.Part5.witt_inf_phase_signed_eq_one
+#print axioms Char2Chowla.Part5.witt_inf_phase_unsigned_ne_one_of_odd
+-- §6 C1 guard — dual-term K ≤ m/3 exponent comparison
+#print axioms Char2Chowla.Part5.c1_exponent_comparison
+#print axioms Char2Chowla.Part5.c1_two_term_exponent_domination
+-- §7 C2 guard — monic degree-2m / degree-(2m+1) correspondence and window
+#print axioms Char2Chowla.Part5.even_degree_split_monic
+#print axioms Char2Chowla.Part5.odd_degree_split_monic
+#print axioms Char2Chowla.Part5.c2_even_branch_window

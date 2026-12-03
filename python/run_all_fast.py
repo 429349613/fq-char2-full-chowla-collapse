@@ -2,9 +2,16 @@
 """
 Fast End-to-End Verification Runner for the Characteristic-2 Chowla Collapse Suite.
 
-Executes the fast verification profiles across all 7 pure-stdlib scripts in isolated mode
+Executes the fast verification profiles across all 8 pure-stdlib scripts in isolated mode
 (`python -B -I`) in parallel (under 60s wall clock) and exits 0 iff every script passes
 with 0 mismatches. Pass `--sequential` to run one script at a time.
+
+Scope note: this is a SMOKE suite.  The rank-landscape step runs
+`wave78b_char2_rank_probe.py --section selftest` (an arithmetic self-test, not the
+exhaustive census) and the exhaustive E[g_P] spectrum census is run at suite `s1` only.
+The heavier suites `s2`, `s3`, `s4` of `wave82b_full_chowla_audit_4pt_probe.py`, the
+default-parameter F_2 rank census and the odd-dual census are NOT part of this runner
+and must be invoked explicitly.
 """
 
 import os
@@ -37,6 +44,7 @@ def main() -> int:
         ("Part 4: Full-Space L1-Plancherel & 4-Point Dichotomy", [py_dir / "wave82a_full_char2_chowla_probe.py"]),
         ("Part 4B: Exhaustive L1 Spectrum Census (Suite 1)", [py_dir / "wave82b_full_chowla_audit_4pt_probe.py", "s1"]),
         ("Part 4C: Odd-Shift Cases C & D (h = T, T^3)", [py_dir / "verify_odd_shifts_caseCD.py"]),
+        ("Part 5: R2 Audit Fix Re-Verification", [py_dir / "verify_fruit1_r2_fixes.py"]),
     ]
     steps = [(i, lbl, args, py_dir) for i, (lbl, args) in enumerate(raw_steps)]
 
