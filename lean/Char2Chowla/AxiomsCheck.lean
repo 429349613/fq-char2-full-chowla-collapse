@@ -397,3 +397,88 @@ axioms above.
 #print axioms Char2Chowla.Part16.squarefull_pair_degree_count
 #print axioms Char2Chowla.Part16.plancherel_prefactor_cancel
 #print axioms Char2Chowla.Part16.double_frob_pure_cube_law_certificate
+
+-- Part 15a: Mod-8 Hensel factorization & infinity-place cancellation (43 headline theorems)
+#print axioms Char2Chowla.Part15a.derivative_frobLift
+#print axioms Char2Chowla.Part15a.frobG_decomp
+#print axioms Char2Chowla.Part15a.henselA2_decomp
+#print axioms Char2Chowla.Part15a.henselA_mul_henselB
+#print axioms Char2Chowla.Part15a.henselA_mul_henselB_mod8
+#print axioms Char2Chowla.Part15a.frobLift_monic
+#print axioms Char2Chowla.Part15a.frobLift_natDegree
+#print axioms Char2Chowla.Part15a.henselA1_natDegree_lt
+#print axioms Char2Chowla.Part15a.henselA2_natDegree_lt
+#print axioms Char2Chowla.Part15a.henselA_monic
+#print axioms Char2Chowla.Part15a.henselA_natDegree
+#print axioms Char2Chowla.Part15a.polyRes_derivative_frobLift_mod8
+#print axioms Char2Chowla.Part15a.signedDisc_mod8_hensel_split
+#print axioms Char2Chowla.Part15a.frobG_natDegree
+#print axioms Char2Chowla.Part15a.frobG_coeff_top
+#print axioms Char2Chowla.Part15a.henselB1_natDegree_le
+#print axioms Char2Chowla.Part15a.henselB1_coeff_top
+#print axioms Char2Chowla.Part15a.companionMat_eq
+#print axioms Char2Chowla.Part15a.trace_aeval_companionMat
+#print axioms Char2Chowla.Part15a.polyRes_henselB_mod4
+#print axioms Char2Chowla.Part15a.trace_henselB1_mod2
+#print axioms Char2Chowla.Part15a.infinity_place_phase_mod4
+#print axioms Char2Chowla.Part15a.polyRes_henselB_odd
+#print axioms Char2Chowla.Part15a.signedDisc13_eq_signedDisc10
+#print axioms Char2Chowla.Part15a.signedDisc13_mod8_hensel_split
+#print axioms Char2Chowla.Part15a.companionMatAux_pow_of_lt
+#print axioms Char2Chowla.Part15a.companionMatAux_pow_entry_eq_of_top_coeff_eq
+#print axioms Char2Chowla.Part15a.aeval_companionMatAux_entry_eq_of_top_coeff_eq
+#print axioms Char2Chowla.Part15a.aeval_companionMatAux_eq_zero_of_gt
+#print axioms Char2Chowla.Part15a.trace_aeval_companionMatAux_eq_of_top_coeff_eq
+#print axioms Char2Chowla.Part15a.aeval_companionMatAux_entry_cast_eq_of_top_coeff_eq
+#print axioms Char2Chowla.Part15a.e2Mat_aeval_companionMatAux_cast_eq
+#print axioms Char2Chowla.Part15a.henselB2_natDegree_le
+#print axioms Char2Chowla.Part15a.frobG_shift
+#print axioms Char2Chowla.Part15a.frobG_shift_natDegree_lt
+#print axioms Char2Chowla.Part15a.hensel_shift
+#print axioms Char2Chowla.Part15a.henselB2_shift_natDegree_le
+#print axioms Char2Chowla.Part15a.frobLift_shift_eq
+#print axioms Char2Chowla.Part15a.frobLift_shift_coeff_eq
+#print axioms Char2Chowla.Part15a.frobLift_shift_coeff_map_eq
+#print axioms Char2Chowla.Part15a.polyRes_henselB_mod8
+#print axioms Char2Chowla.Part15a.infinity_place_resultant_mod8_cancel
+#print axioms Char2Chowla.Part15a.coset_signedDisc_prod_eq_finite_place_mod8
+
+-- Part 15b: Finite-place Euler collapse, pure derivative cubic & polar rank (22 headline theorems)
+#print axioms Char2Chowla.Part15b.frobLift_eq_hensel
+#print axioms Char2Chowla.Part15b.derivative_frobLift
+#print axioms Char2Chowla.Part15b.frobG_decomp
+#print axioms Char2Chowla.Part15b.henselA2_decomp
+#print axioms Char2Chowla.Part15b.henselA1_natDegree_lt
+#print axioms Char2Chowla.Part15b.henselA2_natDegree_lt
+#print axioms Char2Chowla.Part15b.henselA_monic
+#print axioms Char2Chowla.Part15b.henselA_natDegree
+#print axioms Char2Chowla.Part15b.henselA_map_zmod2
+#print axioms Char2Chowla.Part15b.polyRes_A_mod8_trace_e2
+#print axioms Char2Chowla.Part15b.blockLT_trace_and_e2_elimination
+#print axioms Char2Chowla.Part15b.finite_place_polyRes_mod8_quadratic
+#print axioms Char2Chowla.Part15b.finite_place_polar_rank_lower_bound
+#print axioms Char2Chowla.Part15b.polarBilin_nontrivial_example
+#print axioms Char2Chowla.Part15b.finite_place_trace_cubic_polar
+#print axioms Char2Chowla.Part15b.cosetF0_monic
+#print axioms Char2Chowla.Part15b.cosetF0h_monic
+#print axioms Char2Chowla.Part15b.cosetF0_map_zmod2
+#print axioms Char2Chowla.Part15b.cosetF0h_map_zmod2
+#print axioms Char2Chowla.Part15b.cosetF0_isCoprime
+#print axioms Char2Chowla.Part15b.cosetF0h_isCoprime
+#print axioms Char2Chowla.Part15b.finite_place_polyRes_mod8_quadratic_coset_of_bridge
+
+-- Part 15d: Unconditional hcos-free coset Chowla & Dickson sqrt-kernel rewrite (7 headline theorems)
+#print axioms Char2Chowla.Part15d.exists_zmod2_sq_inv
+#print axioms Char2Chowla.Part15d.polarBilin_alt
+#print axioms Char2Chowla.Part15d.polarBilin_rank_eq_two_mul_halfRank
+#print axioms Char2Chowla.Part15d.hcos_discharged_of_euler_bridge
+#print axioms Char2Chowla.Part15d.theorem_1_3_i_zmod2_no_hcos_of_euler_bridge
+#print axioms Char2Chowla.Part15d.two_pow_sub_halfRank_eq_sqrt
+#print axioms Char2Chowla.Part15d.theorem_1_3_i_zmod2_sqrt_kernel_bound_of_euler_bridge
+
+-- Part 15c & Unconditional Theorem 1.3(i) Glue (5 headline theorems -> 413 total)
+#print axioms Char2Chowla.Part15c.finite_place_euler_factor_bridge
+#print axioms Char2Chowla.Part15c.finite_place_polyRes_mod8_quadratic_coset
+#print axioms Char2Chowla.Part15d.euler_factor_bridge_unconditional
+#print axioms Char2Chowla.Part15d.theorem_1_3_i_zmod2_unconditional
+#print axioms Char2Chowla.Part15d.theorem_1_3_i_zmod2_sqrt_kernel_bound_unconditional
