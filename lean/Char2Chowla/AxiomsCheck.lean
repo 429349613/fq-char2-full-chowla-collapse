@@ -3,13 +3,18 @@ import Char2Chowla
 /-!
 # Char2Chowla.AxiomsCheck
 
-Verifies that all 73 headline theorems across Parts 1–5 depend ONLY on Lean's
+Verifies that all 115 headline theorems across Parts 1–8 depend ONLY on Lean's
 standard axioms (`propext`, `Classical.choice`, `Quot.sound`) — zero incomplete
 proofs, zero custom axioms, zero unverified compiler reductions.
 
 Parts 1–4 contribute 50 headline theorems (8 + 12 + 15 + 15); Part 5
 (`Part5Char2PolyBridge`, the `Polynomial (ZMod 2)` bridge and the R2 audit
-guards) contributes 23.
+guards) contributes 23; Part 6 (`Part6StickelbergerDalens`, the Stickelberger–Dalén
+parity bridge) contributes 18; Part 7 (`Part7EndToEndCosetChowla`, the end-to-end
+coset decomposition and Dickson bound) contributes 8; Part 8
+(`Part8WittHenselMod8`, Witt–Hensel mod-8 factorization, infinity-phase sign,
+matrix determinant mod 8, block trace/`e₂`, and characteristic-2 exact-differential
+cancellation) contributes 16.
 
 The release gate `lean/verify_axioms.py` recompiles all parts together with
 these commands and exits `0` only if there are zero errors, zero warnings, zero
@@ -106,3 +111,51 @@ axioms above.
 #print axioms Char2Chowla.Part5.even_degree_split_monic
 #print axioms Char2Chowla.Part5.odd_degree_split_monic
 #print axioms Char2Chowla.Part5.c2_even_branch_window
+
+-- Part 6: The Stickelberger–Dalén Parity Bridge (18 headline theorems)
+#print axioms Char2Chowla.Part6.vanderDet_eq_even_sub_odd
+#print axioms Char2Chowla.Part6.vander_split_identity
+#print axioms Char2Chowla.Part6.odd_lift_disc_mod8_invariant
+#print axioms Char2Chowla.Part6.char2_sq_eq_self_cases
+#print axioms Char2Chowla.Part6.dalen_prod_sq_eq_self
+#print axioms Char2Chowla.Part6.frobenius_cycle_dalen_invariant
+#print axioms Char2Chowla.Part6.frobenius_cycle_dalen_fixed_nonvacuous
+#print axioms Char2Chowla.Part6.frobenius_cycle_dalen_swap_realized
+#print axioms Char2Chowla.Part6.exists_char2_field_prim_cube_root
+#print axioms Char2Chowla.Part6.dalenInv_irreducible
+#print axioms Char2Chowla.Part6.dalenInv_one
+#print axioms Char2Chowla.Part6.dalenInv_mul_of_ne_zero
+#print axioms Char2Chowla.Part6.dalen_multiplicativity_coprime
+#print axioms Char2Chowla.Part6.natDegree_eq_sum_normalizedFactors
+#print axioms Char2Chowla.Part6.dalenInv_eq_natDegree_add_card
+#print axioms Char2Chowla.Part6.stickelberger_dalen_moebius_zmod2
+#print axioms Char2Chowla.Part6.stickelberger_dalen_moebius_zmod2_monic
+#print axioms Char2Chowla.Part6.muZMod2_of_not_squarefree
+
+-- Part 7: End-to-End Coset Decomposition and Dickson Bound over (ZMod 2)[X] (8 headline theorems)
+#print axioms Char2Chowla.Part7.coset_mobius_product_pm_one
+#print axioms Char2Chowla.Part7.coset_mobius_product_eq_zero_of_not_coprime
+#print axioms Char2Chowla.Part7.coset_mobius_sum_dickson_bound
+#print axioms Char2Chowla.Part7.family_Fmd_card_exact
+#print axioms Char2Chowla.Part7.family_Fmd_coset_decomposition
+#print axioms Char2Chowla.Part7.coset_chowla_raw_bound
+#print axioms Char2Chowla.Part7.theorem_1_3_i_zmod2_assembly
+#print axioms Char2Chowla.Part7.theorem_m1_exact
+
+-- Part 8: Witt-Hensel Mod-8 Factorization, Infinity Phase, Det Mod 8, Block e2 & Exact Differentials (16 headline theorems)
+#print axioms Char2Chowla.Part8.coeff_mul_of_natDegree_le
+#print axioms Char2Chowla.Part8.int_lift_deriv_splitting
+#print axioms Char2Chowla.Part8.int_lift_G_coeff_top
+#print axioms Char2Chowla.Part8.hensel_mod8_factorization_exists
+#print axioms Char2Chowla.Part8.hensel_mod8_shift_invariance
+#print axioms Char2Chowla.Part8.hensel_mod8_shift_degree_arith
+#print axioms Char2Chowla.Part8.signed_infinity_phase_mod4
+#print axioms Char2Chowla.Part8.unsigned_infinity_phase_mod4_odd
+#print axioms Char2Chowla.Part8.e2Mat_eq_charpoly_coeff
+#print axioms Char2Chowla.Part8.det_submatrix_add_two_smul_cast
+#print axioms Char2Chowla.Part8.det_one_add_two_X_add_four_Y_mod8
+#print axioms Char2Chowla.Part8.coeff_sq_top_char2
+#print axioms Char2Chowla.Part8.block_lower_tri_same_diag_char2
+#print axioms Char2Chowla.Part8.char2_exact_differential_cancel
+#print axioms Char2Chowla.Part8.char2_exact_differential_cancel_R
+#print axioms Char2Chowla.Part8.char2_squarefull_deriv_cube_vanish

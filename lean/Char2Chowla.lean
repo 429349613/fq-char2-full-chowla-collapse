@@ -3,3 +3,6 @@ import Char2Chowla.Part2DoubleFrobenius
 import Char2Chowla.Part3EvenOrders2s
 import Char2Chowla.Part4FullSpaceL1
 import Char2Chowla.Part5Char2PolyBridge
+import Char2Chowla.Part6StickelbergerDalens
+import Char2Chowla.Part7EndToEndCosetChowla
+import Char2Chowla.Part8WittHenselMod8

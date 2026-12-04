@@ -1,10 +1,10 @@
 # Elementary Full-Space Fixed-$q$ Chowla Cancellation over $\mathbb{F}_{2^r}[T]$
 
-> **Release `v1.1.1` (R4 `SOLID` sign-off).** [Manuscript PDF](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Review and XiaoGuoKuangZhai assessment](XIAOGUO_REVIEW.md). The full analytic proof is in the manuscript, with supporting algebra checked in Lean.
+> **Pinned release `v1.1.1` (R4 `SOLID` sign-off; `main` expands Lean formalization to 115 theorems).** [Manuscript PDF](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Review and XiaoGuoKuangZhai assessment](XIAOGUO_REVIEW.md). The full analytic proof is in the manuscript, with supporting algebra checked in Lean.
 
 Self-contained LaTeX manuscript, pure-stdlib Python verification suite, and a Lean 4.36 formalization of supporting algebra. The main theorem concerns unconditional fixed-$q$ Chowla cancellation in characteristic $2$ for **every power of two $q = 2^r$ ($r \ge 1$), all the way down to the binary field $q = 2$**, for the shift classes specified below. The proof uses Witt-vector algebra, finite-field character sums and generating functions.
 
-> **Scope of the Lean artefact (read this first).** Lean 4.36 verifies **73 supporting algebraic, polynomial-bridge, and finite-sum theorems** (`0 sorry`, standard axioms `[propext, Classical.choice, Quot.sound]`); **the manuscript supplies the analytic Chowla asymptotic proofs.** No Chowla asymptotic in this repository is formalized end to end. See [Lean scope](#lean-436-scope-what-is-and-is-not-certified) below.
+> **Scope of the Lean artefact (read this first).** On `main`, Lean 4.36 verifies **115 supporting algebraic, polynomial-bridge, Stickelberger–Dalén, Witt–Hensel mod-8, coset-assembly, and finite-sum theorems across Parts 1–8** (`0 sorry`, standard axioms `[propext, Classical.choice, Quot.sound]`; the pinned Zenodo `v1.1.1` archive holds the 73-theorem Parts 1–5 snapshot); **the manuscript supplies the analytic Chowla asymptotic proofs.** No Chowla asymptotic in this repository is formalized end to end. See [Lean scope](#lean-436-scope-what-is-and-is-not-certified) below.
 
 ## Plain-Language Overview
 
@@ -99,7 +99,7 @@ python -B -I python/wave78b_char2_rank_probe.py --section f2_odd_dual
 
 ## Lean 4.36 scope: what is and is not certified
 
-The `lean/Char2Chowla` project is built against Mathlib on `leanprover/lean4:v4.36.0`. **Lean 4.36 verifies 73 supporting algebraic, polynomial-bridge, and finite-sum theorems (`0 sorry`, standard axioms); the manuscript supplies the analytic Chowla asymptotic proofs.**
+The `lean/Char2Chowla` project is built against Mathlib on `leanprover/lean4:v4.36.0`. **On `main`, Lean 4.36 verifies 115 supporting algebraic, polynomial-bridge, Stickelberger–Dalén, Witt–Hensel mod-8, coset-assembly, and finite-sum theorems across Parts 1–8 (`0 sorry`, standard axioms); the manuscript supplies the analytic Chowla asymptotic proofs.**
 
 | # | Module | Lean Theorem Name | Formalized Mathematical Content |
 | ---: | :--- | :--- | :--- |
@@ -154,8 +154,11 @@ The `lean/Char2Chowla` project is built against Mathlib on `leanprover/lean4:v4.
 | 49 | `Part4FullSpaceL1` | `odd_degree_box_dimensions` | Exact odd-degree box dimensions $m_A = \lfloor m/2 \rfloor + 1, m_B = \lceil m/2 \rceil$ |
 | 50 | `Part4FullSpaceL1` | `char2_frobenius_split_squarefree_iff_isCoprime` | Perfect-field char-$2$ squarefreeness coprime criterion for both $\mathcal{M}_{2m}$ and $\mathcal{M}_{2m+1}$ |
 | 51–73 | `Part5Char2PolyBridge` | see `lean/Char2Chowla/AxiomsCheck.lean` | Polynomial Möbius on $(\mathbb{Z}/2\mathbb{Z})[X]$; `Fintype` for $\mathcal{M}_n(\mathbb{F}_2)$ and $|\mathcal{M}_n(\mathbb{F}_2)| = 2^n$; existence **and uniqueness** of the Frobenius split $F = F_0^2 + X F_1^2$; char-$2$ strengthening of the $c=0$ partial-fraction degree bound to $2s-2$ (for shift parameters of degree $\le 1$, which is automatic in the application); signed Witt–Hensel phase $(-1)^m(1+2m) \equiv 1 \pmod 4$ for all $m$ and failure of the unsigned factor for odd $m$; the exact $K \le m/3$ exponent comparison; the monic degree-$2m$ correspondence (even branch), the **degree-$2m+1$** odd guard — which certifies the *degree* of the split polynomial only, and does not assert the full odd Frobenius split — and the $1 \le k \le d - \deg h_0$ window |
+| 74–91 | `Part6StickelbergerDalens` | see `lean/Char2Chowla/AxiomsCheck.lean` | Vandermonde determinant parity split, odd-lift discriminant invariance modulo $8$, Frobenius-cycle Dalén invariant (non-vacuously realized over $(\mathbb{Z}/2\mathbb{Z})[X]/(X^2+X+1)$), prime-factor Dalén additivity, and Stickelberger–Dalén parity bridge directly onto `UniqueFactorizationMonoid.moebius` over $(\mathbb{Z}/2\mathbb{Z})[X]$ (18 headline theorems) |
+| 92–99 | `Part7EndToEndCosetChowla` | see `lean/Char2Chowla/AxiomsCheck.lean` | Coprime-coset squarefreeness and off-coset Möbius vanishing, Weyl-differencing Dickson upper bound, exact Frobenius-split family cardinality $2^{m+d+1}$, coset decomposition handling $F_1 = 0$, end-to-end coset Chowla assembly (parameterized by explicit per-coset quadratic collapse `hcos`), and exact $m=1, d=0, h_0=1$ verification (8 headline theorems) |
+| 100–115 | `Part8WittHenselMod8` | see `lean/Char2Chowla/AxiomsCheck.lean` | $\mathbb{Z}[X]$ Frobenius-split derivative lift, Hensel modulo-$8$ factorization existence and shift invariance, signed vs. unsigned infinity-phase mod-$4$ congruence, $\det(I + 2X + 4Y) \bmod 8$ via principal minors/`charpoly`, block-lower-triangular trace and $e_2$ over $\mathbb{Z}/2\mathbb{Z}$, char-$2$ exact-differential cancellations, and $P^{e+1} \mid (F_1')^3$ for squarefull factors (16 headline theorems) |
 
-**What is *not* certified.** No Chowla asymptotic in this repository is formalized end to end. The $2$-adic Witt Hensel–Weierstrass lift and the identification of the infinity-place Artin–Schreier class, the analytic prime-polynomial tail estimates, the smooth-factor $L^1$-Plancherel assembly, and the asymptotic statements of Theorems 1.1–1.3 and Corollary 1.4 are proved in prose in the manuscript and cross-checked computationally in `python/`. Some individual Lean declarations are narrower than their names suggest (e.g. `Part4FullSpaceL1` proves coefficient-level assertions about the Witt ring; the corresponding unit and Hensel-factor conclusions are derived in the manuscript). The bridge from $\mu(F) = (-1)^{\omega(F)}$ on $(\mathbb{Z}/2\mathbb{Z})[X]$ to the local phases used in the manuscript, irreducible counting over $\mathbb{F}_q[T]$, Mertens-type bounds, and the asymptotic layer are not formalized.
+**What is *not* certified.** No Chowla asymptotic in this repository is formalized end to end. While `Part6`–`Part8` certify the Stickelberger–Dalén parity bridge, end-to-end coset assembly conditional on the per-coset quadratic collapse `hcos`, and the Witt–Hensel mod-8 algebraic, matrix, and differential core of Theorem 3.1, the Euler-trace link closing `hcos` unconditionally, the analytic prime-polynomial tail estimates, the smooth-factor $L^1$-Plancherel assembly, and the asymptotic statements of Theorems 1.1–1.3 and Corollary 1.4 are proved in prose in the manuscript and cross-checked computationally in `python/`. Some individual Lean declarations remain narrower than their surrounding prose theorems (e.g. `Part4FullSpaceL1` proves coefficient-level assertions about the Witt ring, and `Part7EndToEndCosetChowla` takes `hcos` as an explicit hypothesis). Irreducible counting over $\mathbb{F}_q[T]$, Mertens-type bounds, and the asymptotic layer are not formalized.
 
 ---
 
@@ -180,8 +183,11 @@ fq-char2-full-chowla-collapse/
 │       ├── Part2DoubleFrobenius.lean            # Part 2 (12 headline theorems)
 │       ├── Part3EvenOrders2s.lean               # Part 3 (15 headline theorems)
 │       ├── Part4FullSpaceL1.lean                # Part 4 (15 headline theorems)
-│       ├── Part5Char2PolyBridge.lean            # Part 5 (polynomial ZMod-2 bridge + audit guards)
-│       └── AxiomsCheck.lean                     # #print axioms audit on all headline theorems
+│       ├── Part5Char2PolyBridge.lean            # Part 5 (polynomial ZMod-2 bridge + audit guards, 23 theorems)
+│       ├── Part6StickelbergerDalens.lean        # Part 6 (Stickelberger–Dalén parity bridge, 18 theorems)
+│       ├── Part7EndToEndCosetChowla.lean        # Part 7 (end-to-end coset Chowla assembly, 8 theorems)
+│       ├── Part8WittHenselMod8.lean             # Part 8 (Witt–Hensel mod-8 & exact differentials, 16 theorems)
+│       └── AxiomsCheck.lean                     # #print axioms audit on all 115 headline theorems
 └── python/
     ├── run_all_fast.py                          # Fast verification runner (8 steps, EXIT=0)
     ├── verify_odd_shifts_caseCD.py              # Theorem 1.1 Cases C & D (h = T, T^3) verifier
@@ -218,6 +224,9 @@ python -B -I lean/verify_axioms.py --mathlib-project <path-to-built-lake-project
 # lake env lean Char2Chowla/Part3EvenOrders2s.lean
 # lake env lean Char2Chowla/Part4FullSpaceL1.lean
 # lake env lean Char2Chowla/Part5Char2PolyBridge.lean
+# lake env lean Char2Chowla/Part6StickelbergerDalens.lean
+# lake env lean Char2Chowla/Part7EndToEndCosetChowla.lean
+# lake env lean Char2Chowla/Part8WittHenselMod8.lean
 # lake env lean Char2Chowla/AxiomsCheck.lean
 
 # 5. Compile LaTeX manuscript
