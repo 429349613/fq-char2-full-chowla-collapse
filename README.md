@@ -1,10 +1,10 @@
 # Elementary Full-Space Fixed-$q$ Chowla Cancellation over $\mathbb{F}_{2^r}[T]$
 
-> **Pinned release `v1.1.1` (R4 `SOLID` sign-off; `main` expands Lean formalization to 115 theorems).** [Manuscript PDF](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Review and XiaoGuoKuangZhai assessment](XIAOGUO_REVIEW.md). The full analytic proof is in the manuscript, with supporting algebra checked in Lean.
+> **Pinned release `v1.1.1` (R4 `SOLID` sign-off; `main` expands Lean formalization to 336 theorems).** [Manuscript PDF](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Review and XiaoGuoKuangZhai assessment](XIAOGUO_REVIEW.md). The full analytic proof is in the manuscript, with supporting algebra, unconditional mod-8 Stickelberger–Swan–Dalén, smooth-factor/four-region analysis, and end-to-end coset & full-space assembly modules checked in Lean.
 
 Self-contained LaTeX manuscript, pure-stdlib Python verification suite, and a Lean 4.36 formalization of supporting algebra. The main theorem concerns unconditional fixed-$q$ Chowla cancellation in characteristic $2$ for **every power of two $q = 2^r$ ($r \ge 1$), all the way down to the binary field $q = 2$**, for the shift classes specified below. The proof uses Witt-vector algebra, finite-field character sums and generating functions.
 
-> **Scope of the Lean artefact (read this first).** On `main`, Lean 4.36 verifies **115 supporting algebraic, polynomial-bridge, Stickelberger–Dalén, Witt–Hensel mod-8, coset-assembly, and finite-sum theorems across Parts 1–8** (`0 sorry`, standard axioms `[propext, Classical.choice, Quot.sound]`; the pinned Zenodo `v1.1.1` archive holds the 73-theorem Parts 1–5 snapshot); **the manuscript supplies the analytic Chowla asymptotic proofs.** No Chowla asymptotic in this repository is formalized end to end. See [Lean scope](#lean-436-scope-what-is-and-is-not-certified) below.
+> **Scope of the Lean artefact (read this first).** On `main`, Lean 4.36 verifies **336 headline theorems across Parts 1–14 and Part 16** (`0 sorry`, standard axioms `[propext, Classical.choice, Quot.sound]`; the pinned Zenodo `v1.1.1` archive holds the 73-theorem Parts 1–5 snapshot). Together with `Part9`–`Part14` (kernel moments, resultant Stickelberger bridge, Euler trace, CRT Plancherel, unconditional mod-8 Stickelberger–Swan–Dalén over `ℤ[X]`, smooth-factor/Rankin/four-region asymptotic balancing), `Part16` delivers end-to-end assemblies for Theorem 1.1 (`-1/6+ε` even & odd) and Theorem 1.2 (`-1/4+ε`) conditional on explicit geometric stratum counts and per-fibre bounds, while `Part7` takes the coset quadraticity certificate `hcos` on the corrected bulk range (`Part15` discharging `hcos` unconditionally is in progress). See [Lean scope](#lean-436-scope-what-is-and-is-not-certified) below.
 
 ## Plain-Language Overview
 
@@ -99,7 +99,7 @@ python -B -I python/wave78b_char2_rank_probe.py --section f2_odd_dual
 
 ## Lean 4.36 scope: what is and is not certified
 
-The `lean/Char2Chowla` project is built against Mathlib on `leanprover/lean4:v4.36.0`. **On `main`, Lean 4.36 verifies 115 supporting algebraic, polynomial-bridge, Stickelberger–Dalén, Witt–Hensel mod-8, coset-assembly, and finite-sum theorems across Parts 1–8 (`0 sorry`, standard axioms); the manuscript supplies the analytic Chowla asymptotic proofs.**
+The `lean/Char2Chowla` project is built against Mathlib on `leanprover/lean4:v4.36.0`. **On `main`, Lean 4.36 verifies 336 headline theorems across Parts 1–14 and Part 16 (`0 sorry`, standard axioms: `323` using `{propext, Classical.choice, Quot.sound}`, `10` using `{propext, Quot.sound}`, `3` using `{propext}`).**
 
 | # | Module | Lean Theorem Name | Formalized Mathematical Content |
 | ---: | :--- | :--- | :--- |
@@ -157,8 +157,15 @@ The `lean/Char2Chowla` project is built against Mathlib on `leanprover/lean4:v4.
 | 74–91 | `Part6StickelbergerDalens` | see `lean/Char2Chowla/AxiomsCheck.lean` | Vandermonde determinant parity split, odd-lift discriminant invariance modulo $8$, Frobenius-cycle Dalén invariant (non-vacuously realized over $(\mathbb{Z}/2\mathbb{Z})[X]/(X^2+X+1)$), prime-factor Dalén additivity, and Stickelberger–Dalén parity bridge directly onto `UniqueFactorizationMonoid.moebius` over $(\mathbb{Z}/2\mathbb{Z})[X]$ (18 headline theorems) |
 | 92–99 | `Part7EndToEndCosetChowla` | see `lean/Char2Chowla/AxiomsCheck.lean` | Coprime-coset squarefreeness and off-coset Möbius vanishing, Weyl-differencing Dickson upper bound, exact Frobenius-split family cardinality $2^{m+d+1}$, coset decomposition handling $F_1 = 0$, end-to-end coset Chowla assembly (parameterized by explicit per-coset quadratic collapse `hcos`), and exact $m=1, d=0, h_0=1$ verification (8 headline theorems) |
 | 100–115 | `Part8WittHenselMod8` | see `lean/Char2Chowla/AxiomsCheck.lean` | $\mathbb{Z}[X]$ Frobenius-split derivative lift, Hensel modulo-$8$ factorization existence and shift invariance, signed vs. unsigned infinity-phase mod-$4$ congruence, $\det(I + 2X + 4Y) \bmod 8$ via principal minors/`charpoly`, block-lower-triangular trace and $e_2$ over $\mathbb{Z}/2\mathbb{Z}$, char-$2$ exact-differential cancellations, and $P^{e+1} \mid (F_1')^3$ for squarefull factors (16 headline theorems) |
+| 116–137 | `Part9KernelMomentAndFullSpace` | see `lean/Char2Chowla/AxiomsCheck.lean` | Kernel-moment degree exponent and divisor-moment domination, squarefull pair degree counts, Dickson Cauchy–Schwarz assembly, Rankin prime-sum tail, `V2` parallelogram moments and hypercube Parseval $L^1$ bound, full-space exponent balancing (22 theorems) |
+| 138–164 | `Part10StickelbergerResultantBridge` | see `lean/Char2Chowla/AxiomsCheck.lean` | Companion-matrix resultant `polyRes`, mod-$N$ reduction invariance, multiplicativity and swap identities, oddness under mod-$2$ coprimality, and Stickelberger–Swan mod-$8$ factorization bridge (27 theorems) |
+| 165–208 | `Part11EulerTraceAndResidueCollapse` | see `lean/Char2Chowla/AxiomsCheck.lean` | Companion-matrix Euler trace formula `euler_trace_formula_companion`, `resInf`, char-$2$ exact-differential vanishing, partial-fraction residue sum, `finitePlaceCubic`, and Step 3 finite-place quadratic collapse (44 theorems) |
+| 209–274 | `Part12DoubleFrobeniusAndCRTPlancherel` | see `lean/Char2Chowla/AxiomsCheck.lean` | Residue trace pairing orthogonal complements $U_H^\perp$ / $U_{T,H}^\perp$ and exact $q^{2h}$ Plancherel prefactor cancellation, surjective CRT frequency projection & uniform-fibre $L^1$ average, Double-Frobenius Euler trace split, IBP square identity, pure-cube Artin–Schreier law, and higher-multiplicity divisibility (66 theorems) |
+| 275–293 | `Part13StickelbergerMod8Unconditional` | see `lean/Char2Chowla/AxiomsCheck.lean` | Unconditional Stickelberger–Swan–Dalén theorem modulo $8$ over $\mathbb{Z}[X]$ via universal Vandermonde symmetric splitting (`MvPolynomial.esymmAlgEquiv`), mod-$8$ lift invariance, `AdjoinRoot p` Frobenius cycle, and `stickelberger_moebius_from_signedDisc_mod8` (19 theorems) |
+| 294–299 | `Part14SmoothFactorAndFourRegionAssembly` | see `lean/Char2Chowla/AxiomsCheck.lean` | Weighted smooth-factor average (Lemma 5.2), Rankin smooth squarefree tail (Lemma 5.3), deterministic Regions I–IV error budget, and Theorem 1.1 / 1.2 asymptotic exponent balancing ($-1/6 + \varepsilon$ and $-1/4 + \varepsilon$) with Case C/D box normalization (6 headline theorems) |
+| 300–336 | `Part16EndToEndFullSpaceChowla` | see `lean/Char2Chowla/AxiomsCheck.lean` | End-to-end Frobenius box bijection `frobSplitEquiv`, deterministic four-region full-space partition (`full_space_four_region_partition`), Region IV CRT-Plancherel fibre bound (`region_IV_crt_plancherel_fiber_bound`), Theorem 1.1 even & odd degree assemblies (`-1/6+\varepsilon`), and Theorem 1.2 4-point parallelogram assembly (`-1/4+\varepsilon`) (37 theorems) |
 
-**What is *not* certified.** No Chowla asymptotic in this repository is formalized end to end. While `Part6`–`Part8` certify the Stickelberger–Dalén parity bridge, end-to-end coset assembly conditional on the per-coset quadratic collapse `hcos`, and the Witt–Hensel mod-8 algebraic, matrix, and differential core of Theorem 3.1, the Euler-trace link closing `hcos` unconditionally, the analytic prime-polynomial tail estimates, the smooth-factor $L^1$-Plancherel assembly, and the asymptotic statements of Theorems 1.1–1.3 and Corollary 1.4 are proved in prose in the manuscript and cross-checked computationally in `python/`. Some individual Lean declarations remain narrower than their surrounding prose theorems (e.g. `Part4FullSpaceL1` proves coefficient-level assertions about the Witt ring, and `Part7EndToEndCosetChowla` takes `hcos` as an explicit hypothesis). Irreducible counting over $\mathbb{F}_q[T]$, Mertens-type bounds, and the asymptotic layer are not formalized.
+**What is *not* certified.** While `Part1`–`Part14` and `Part16` verify the Stickelberger–Swan–Dalén mod-8 parity law unconditionally over $\mathbb{Z}[X]$, the Witt–Hensel / Euler-trace / Double-Frobenius / smooth-factor / four-region balancing machinery, and the end-to-end conditional assemblies for Theorem 1.1, Theorem 1.2, and Theorem 1.3(i), two final bridges remain open in Lean: `Part7.theorem_1_3_i_zmod2_assembly` takes the coset quadraticity certificate `hcos` on the corrected bulk range ($F_1 \neq 0$, $D \le \deg F_1 \le d$) as an explicit hypothesis (`Part15` discharging `hcos` unconditionally is under active development), and `Part16` takes the geometric irreducible/squarefull stratum counts and local per-fibre bounds as explicit minimal hypotheses. Those analytic prime-counting and per-fibre estimates are proved in prose in `paper/main.tex` and cross-checked in `python/`.
 
 ---
 
@@ -172,6 +179,7 @@ fq-char2-full-chowla-collapse/
 ├── .gitignore
 ├── paper/
 │   ├── main.tex                                 # Complete publication-ready LaTeX manuscript
+│   ├── main.pdf                                 # Compiled PDF manuscript
 │   └── refs.bib                                 # 15 verified published / archival references
 ├── lean/
 │   ├── lean-toolchain                           # leanprover/lean4:v4.36.0
@@ -187,7 +195,14 @@ fq-char2-full-chowla-collapse/
 │       ├── Part6StickelbergerDalens.lean        # Part 6 (Stickelberger–Dalén parity bridge, 18 theorems)
 │       ├── Part7EndToEndCosetChowla.lean        # Part 7 (end-to-end coset Chowla assembly, 8 theorems)
 │       ├── Part8WittHenselMod8.lean             # Part 8 (Witt–Hensel mod-8 & exact differentials, 16 theorems)
-│       └── AxiomsCheck.lean                     # #print axioms audit on all 115 headline theorems
+│       ├── Part9KernelMomentAndFullSpace.lean   # Part 9 (kernel/divisor moments, hypercube L1, 22 theorems)
+│       ├── Part10StickelbergerResultantBridge.lean # Part 10 (companion resultant & Stickelberger bridge, 27 theorems)
+│       ├── Part11EulerTraceAndResidueCollapse.lean # Part 11 (Euler trace & Step 3 residue collapse, 44 theorems)
+│       ├── Part12DoubleFrobeniusAndCRTPlancherel.lean # Part 12 (Double-Frobenius & CRT Plancherel, 66 theorems)
+│       ├── Part13StickelbergerMod8Unconditional.lean  # Part 13 (unconditional mod-8 Stickelberger-Swan-Dalén, 19 theorems)
+│       ├── Part14SmoothFactorAndFourRegionAssembly.lean # Part 14 (smooth average, Rankin, 4-region balancing, 6 theorems)
+│       ├── Part16EndToEndFullSpaceChowla.lean   # Part 16 (end-to-end Thm 1.1 & 1.2 full-space assembly, 37 theorems)
+│       └── AxiomsCheck.lean                     # #print axioms audit on all 336 headline theorems
 └── python/
     ├── run_all_fast.py                          # Fast verification runner (8 steps, EXIT=0)
     ├── verify_odd_shifts_caseCD.py              # Theorem 1.1 Cases C & D (h = T, T^3) verifier

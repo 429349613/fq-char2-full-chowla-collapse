@@ -578,7 +578,7 @@ theorem alternating_rank_even_aux :
         omega
       -- Restrict B to W
       let B_W : LinearMap.BilinForm (ZMod 2) W :=
-        ((B.comp W.subtype).flip.comp W.subtype).flip
+        LinearMap.flip (LinearMap.comp (LinearMap.flip (LinearMap.comp B W.subtype)) W.subtype)
       have hBW_apply : ∀ x y : W, B_W x y = B x.1 y.1 := fun _ _ => rfl
       have hBW_alt : ∀ x : W, B_W x x = 0 := fun x => halt x.1
       have hker_le_W : LinearMap.ker B ≤ W := by

@@ -3,7 +3,7 @@ import Char2Chowla
 /-!
 # Char2Chowla.AxiomsCheck
 
-Verifies that all 115 headline theorems across Parts 1–8 depend ONLY on Lean's
+Verifies that all 137 headline theorems across Parts 1–9 depend ONLY on Lean's
 standard axioms (`propext`, `Classical.choice`, `Quot.sound`) — zero incomplete
 proofs, zero custom axioms, zero unverified compiler reductions.
 
@@ -14,7 +14,10 @@ parity bridge) contributes 18; Part 7 (`Part7EndToEndCosetChowla`, the end-to-en
 coset decomposition and Dickson bound) contributes 8; Part 8
 (`Part8WittHenselMod8`, Witt–Hensel mod-8 factorization, infinity-phase sign,
 matrix determinant mod 8, block trace/`e₂`, and characteristic-2 exact-differential
-cancellation) contributes 16.
+cancellation) contributes 16; Part 9 (`Part9KernelMomentAndFullSpace`, extended
+all-`c` kernel-moment bound, real-exponent divisor-moment bound, bulk+tail
+assembly, Euler-product positivity, prime-count & Rankin bounds, `V₂` hypercube
+moments, and exponent balancing) contributes 22.
 
 The release gate `lean/verify_axioms.py` recompiles all parts together with
 these commands and exits `0` only if there are zero errors, zero warnings, zero
@@ -159,3 +162,238 @@ axioms above.
 #print axioms Char2Chowla.Part8.char2_exact_differential_cancel
 #print axioms Char2Chowla.Part8.char2_exact_differential_cancel_R
 #print axioms Char2Chowla.Part8.char2_squarefull_deriv_cube_vanish
+
+-- Part 9: Kernel-Moment, Divisor-Moment, Bulk+Tail Assembly, Euler Positivity & Full-Space Analytic Core (22 headline theorems)
+#print axioms Char2Chowla.Part9.quadratic_roots_card_le_two
+#print axioms Char2Chowla.Part9.char2_prod_quadratic_roots_card_le_two
+#print axioms Char2Chowla.Part9.sum_pow_two_sub_card_eq_three_pow
+#print axioms Char2Chowla.Part9.kernel_moment_degree_exponent_le
+#print axioms Char2Chowla.Part9.all_c_kernel_moment_bound
+#print axioms Char2Chowla.Part9.rising_binom_ge_base
+#print axioms Char2Chowla.Part9.omega_pow_le_rising_binom_prod
+#print axioms Char2Chowla.Part9.le_choose_add_sub_one
+#print axioms Char2Chowla.Part9.divisor_moment_weight_domination
+#print axioms Char2Chowla.Part9.nat_divisor_moment_coeff_bound
+#print axioms Char2Chowla.Part9.nat_divisor_moment_coeff_bound_fintype
+#print axioms Char2Chowla.Part9.squarefull_pair_degree_count_bound
+#print axioms Char2Chowla.Part9.coset_cauchy_schwarz_sqrt
+#print axioms Char2Chowla.Part9.dickson_cs_kernel_moment_assembly
+#print axioms Char2Chowla.Part9.admissible_euler_factor_pos
+#print axioms Char2Chowla.Part9.admissible_euler_product_pos
+#print axioms Char2Chowla.Part9.prime_count_upper_and_lower_from_mobius_sum
+#print axioms Char2Chowla.Part9.harmonic_le_one_add_log
+#print axioms Char2Chowla.Part9.rankin_exp_prime_sum_bound
+#print axioms Char2Chowla.Part9.char2_V2_moment_vanishing_and_const
+#print axioms Char2Chowla.Part9.hypercube_subspace_parseval_l1_bound
+#print axioms Char2Chowla.Part9.full_space_exponent_balancing
+
+-- Part 10: Companion-Matrix Resultant Calculus and Stickelberger–Swan–Dalén Mod-8 Bridge (27 headline theorems)
+#print axioms Char2Chowla.Part10.companionMatAux_apply
+#print axioms Char2Chowla.Part10.charmatrix_apply
+#print axioms Char2Chowla.Part10.companionMat_charpoly_eq
+#print axioms Char2Chowla.Part10.map_scalar_matrix
+#print axioms Char2Chowla.Part10.map_aeval_matrix
+#print axioms Char2Chowla.Part10.polyRes_mul_right
+#print axioms Char2Chowla.Part10.polyRes_one_right
+#print axioms Char2Chowla.Part10.polyRes_C_right
+#print axioms Char2Chowla.Part10.polyRes_X_sub_C_right
+#print axioms Char2Chowla.Part10.polyRes_modEq_of_modEq
+#print axioms Char2Chowla.Part10.reindexAlgEquiv_apply_eq
+#print axioms Char2Chowla.Part10.polyRes_cast_eq
+#print axioms Char2Chowla.Part10.aeval_companionMat_self
+#print axioms Char2Chowla.Part10.polyRes_add_mul_left
+#print axioms Char2Chowla.Part10.polyRes_of_splits
+#print axioms Char2Chowla.Part10.polyRes_eq_resultant_of_splits
+#print axioms Char2Chowla.Part10.polyRes_eq_resultant_field
+#print axioms Char2Chowla.Part10.polyRes_eq_resultant
+#print axioms Char2Chowla.Part10.polyRes_mul_left
+#print axioms Char2Chowla.Part10.polyRes_swap_monic
+#print axioms Char2Chowla.Part10.polyRes_swap_even_deg
+#print axioms Char2Chowla.Part10.signedDisc_mul
+#print axioms Char2Chowla.Part10.polyRes_odd_of_isCoprime_zmod2
+#print axioms Char2Chowla.Part10.disc_mul_mod8_of_coprime_zmod2
+#print axioms Char2Chowla.Part10.signedDisc_of_natDegree_le_one
+#print axioms Char2Chowla.Part10.stickelberger_swan_mod8_of_factorization
+#print axioms Char2Chowla.Part10.dalenInv_moebius
+
+-- Part 11: Companion-Matrix Euler Trace, Residues on P^1 & Theorem 3.1 Step 3 Collapse (44 headline theorems)
+#print axioms Char2Chowla.Part11.coeff_finset_sum
+#print axioms Char2Chowla.Part11.coeff_smul_eq
+#print axioms Char2Chowla.Part11.nontrivial_of_one_le_natDegree
+#print axioms Char2Chowla.Part11.ne_zero_of_one_le_natDegree
+#print axioms Char2Chowla.Part11.ne_one_of_one_le_natDegree
+#print axioms Char2Chowla.Part11.modByMonic_eq_self_of_natDegree_lt
+#print axioms Char2Chowla.Part11.redPow_eq_self
+#print axioms Char2Chowla.Part11.coeff_redPow_of_lt
+#print axioms Char2Chowla.Part11.coeff_redPow_self
+#print axioms Char2Chowla.Part11.natDegree_redPow_lt
+#print axioms Char2Chowla.Part11.redPow_add
+#print axioms Char2Chowla.Part11.sum_coeff_redPow_eq_zero
+#print axioms Char2Chowla.Part11.companionMat_apply
+#print axioms Char2Chowla.Part11.companionMat_apply_ite
+#print axioms Char2Chowla.Part11.sum_ite_subdiag
+#print axioms Char2Chowla.Part11.sum_ite_last
+#print axioms Char2Chowla.Part11.X_mul_modByMonic
+#print axioms Char2Chowla.Part11.coeff_redPow_succ
+#print axioms Char2Chowla.Part11.companionMat_pow_apply
+#print axioms Char2Chowla.Part11.trace_companionMat_pow
+#print axioms Char2Chowla.Part11.sum_range_add_coeff
+#print axioms Char2Chowla.Part11.sum_diagSum_eq
+#print axioms Char2Chowla.Part11.sum_derivTrace_eq
+#print axioms Char2Chowla.Part11.diagSum_add
+#print axioms Char2Chowla.Part11.derivTrace_add
+#print axioms Char2Chowla.Part11.diagSum_eq_derivTrace
+#print axioms Char2Chowla.Part11.derivTrace_eq_coeff
+#print axioms Char2Chowla.Part11.euler_trace_formula_companion
+#print axioms Char2Chowla.Part11.resInf_eq_coeff
+#print axioms Char2Chowla.Part11.resInf_add
+#print axioms Char2Chowla.Part11.resInf_smul
+#print axioms Char2Chowla.Part11.resInf_zero
+#print axioms Char2Chowla.Part11.resInf_eq_zero_of_natDegree_add_two_le
+#print axioms Char2Chowla.Part11.coeff_mul_of_le
+#print axioms Char2Chowla.Part11.derivative_derivative_eq_zero_char2
+#print axioms Char2Chowla.Part11.sq_add_char2
+#print axioms Char2Chowla.Part11.resInf_derivative_sq_eq_zero_char2
+#print axioms Char2Chowla.Part11.local_residue_sum_partial_fraction
+#print axioms Char2Chowla.Part11.char2_deriv_frob_coset
+#print axioms Char2Chowla.Part11.dvd_pow_derivative_cube_of_sq
+#print axioms Char2Chowla.Part11.char2_polar_cubic
+#print axioms Char2Chowla.Part11.char2_third_diff_cubic
+#print axioms Char2Chowla.Part11.coset_finite_place_quadratic_collapse_step3
+#print axioms Char2Chowla.Part11.polar_form_eq_sum_local_residues
+
+-- Part 12: Double-Frobenius Localization & Polynomial CRT 2D Walsh-Plancherel (66 headline theorems)
+#print axioms Char2Chowla.Part12.natDegree_lt_of_mem_degreeLT
+#print axioms Char2Chowla.Part12.eq_zero_of_dvd_of_mem_degreeLT
+#print axioms Char2Chowla.Part12.dvd_of_mk_eq
+#print axioms Char2Chowla.Part12.mk_injective_of_degreeLT_le
+#print axioms Char2Chowla.Part12.mk_injective_on_degreeLT
+#print axioms Char2Chowla.Part12.coeff_mul_eq_zero
+#print axioms Char2Chowla.Part12.degree_mul_lt_of_mem_degreeLT
+#print axioms Char2Chowla.Part12.mk_mkRep
+#print axioms Char2Chowla.Part12.mk_modByMonic
+#print axioms Char2Chowla.Part12.smul_mk
+#print axioms Char2Chowla.Part12.mem_degreeLT_modByMonic
+#print axioms Char2Chowla.Part12.resCoeff_add
+#print axioms Char2Chowla.Part12.modByMonic_C_mul
+#print axioms Char2Chowla.Part12.resCoeff_C_mul
+#print axioms Char2Chowla.Part12.resCoeff_eq_of_dvd_sub
+#print axioms Char2Chowla.Part12.resCoeff_eq_of_mk_eq
+#print axioms Char2Chowla.Part12.pairQ_comm
+#print axioms Char2Chowla.Part12.pairQ_mk_left
+#print axioms Char2Chowla.Part12.pairQ_mk_mk
+#print axioms Char2Chowla.Part12.pairQ_add_left
+#print axioms Char2Chowla.Part12.pairQ_smul_left
+#print axioms Char2Chowla.Part12.pairQ_add_right
+#print axioms Char2Chowla.Part12.pairQ_smul_right
+#print axioms Char2Chowla.Part12.pairQ_zero_right
+#print axioms Char2Chowla.Part12.pairBilin_apply
+#print axioms Char2Chowla.Part12.pairQ_nondegenerate
+#print axioms Char2Chowla.Part12.finrank_degreeLT
+#print axioms Char2Chowla.Part12.card_degreeLT
+#print axioms Char2Chowla.Part12.subboxMap_apply
+#print axioms Char2Chowla.Part12.invMulMap_apply
+#print axioms Char2Chowla.Part12.subboxMap_injective
+#print axioms Char2Chowla.Part12.exists_mul_inv_mk
+#print axioms Char2Chowla.Part12.invMulMap_injective
+#print axioms Char2Chowla.Part12.orthogonal_complement_subbox
+#print axioms Char2Chowla.Part12.card_subbox_range
+#print axioms Char2Chowla.Part12.finrank_subbox_range
+#print axioms Char2Chowla.Part12.subbox_injective_and_card
+#print axioms Char2Chowla.Part12.finrank_orthoSub_subbox
+#print axioms Char2Chowla.Part12.orthogonal_complement_subbox_shift
+#print axioms Char2Chowla.Part12.plancherel_2d_prefactor_exact_cancel
+#print axioms Char2Chowla.Part12.plancherel_2d_prefactor_exact_cancel_nat
+#print axioms Char2Chowla.Part12.freqMap_apply
+#print axioms Char2Chowla.Part12.freqMap_surjective
+#print axioms Char2Chowla.Part12.card_kernel_fiber
+#print axioms Char2Chowla.Part12.card_fiber_freqMap
+#print axioms Char2Chowla.Part12.crt_freq_projection_surjective
+#print axioms Char2Chowla.Part12.card_fiber_freqMap2
+#print axioms Char2Chowla.Part12.prod_le_prod_of_nonneg
+#print axioms Char2Chowla.Part12.crt_product_local_l1_average
+#print axioms Char2Chowla.Part12.toFr_add
+#print axioms Char2Chowla.Part12.toFr_mul
+#print axioms Char2Chowla.Part12.toFr_pow
+#print axioms Char2Chowla.Part12.toFr_ne_zero
+#print axioms Char2Chowla.Part12.char2_nat_cast_eq_zero
+#print axioms Char2Chowla.Part12.derivative_pow_of_dvd_two
+#print axioms Char2Chowla.Part12.div_eq_mul_div
+#print axioms Char2Chowla.Part12.pow_dvd_of_pow_two_mul_dvd_sq
+#print axioms Char2Chowla.Part12.double_frob_euler_numerator_split
+#print axioms Char2Chowla.Part12.double_frob_euler_split_fraction
+#print axioms Char2Chowla.Part12.double_frob_ibp_square
+#print axioms Char2Chowla.Part12.double_frob_ibp_square_fraction
+#print axioms Char2Chowla.Part12.double_frob_pure_cube_artin_schreier
+#print axioms Char2Chowla.Part12.double_frob_pure_cube_law
+#print axioms Char2Chowla.Part12.double_frob_local_residue_integrand_split
+#print axioms Char2Chowla.Part12.double_frob_higher_multiplicity_even
+#print axioms Char2Chowla.Part12.double_frob_higher_multiplicity_odd
+
+-- Part 13: Unconditional Stickelberger–Swan–Dalén Mod-8 Discriminant Theorem (19 headline theorems)
+#print axioms Char2Chowla.Part13.rename_vanderTerm
+#print axioms Char2Chowla.Part13.rename_vanderSum
+#print axioms Char2Chowla.Part13.rename_vanderEven
+#print axioms Char2Chowla.Part13.rename_vanderOdd
+#print axioms Char2Chowla.Part13.isSymmetric_vanderEven_add_vanderOdd
+#print axioms Char2Chowla.Part13.isSymmetric_vanderEven_mul_vanderOdd
+#print axioms Char2Chowla.Part13.vander_split_symm_poly
+#print axioms Char2Chowla.Part13.eval_vanderEven_sub_vanderOdd
+#print axioms Char2Chowla.Part13.eval_vanderEven_sub_vanderOdd_eq_prod
+#print axioms Char2Chowla.Part13.signedDiscAux_prod_X_sub_C
+#print axioms Char2Chowla.Part13.symmS_spec
+#print axioms Char2Chowla.Part13.symmP_spec
+#print axioms Char2Chowla.Part13.vander_split_sq
+#print axioms Char2Chowla.Part13.signedDisc_eq_sq_sub_four_mul
+#print axioms Char2Chowla.Part13.odd_signedDisc_of_squarefree_mod2
+#print axioms Char2Chowla.Part13.signedDisc_mod8_lift_invariant
+#print axioms Char2Chowla.Part13.stickelberger_irreducible_mod8
+#print axioms Char2Chowla.Part13.stickelberger_swan_mod8_unconditional
+#print axioms Char2Chowla.Part13.stickelberger_moebius_from_signedDisc_mod8
+
+-- Part 14: Smooth-Factor Generating Function, Rankin Tail & Theorem 1.1 4-Region Assembly (6 headline theorems)
+#print axioms Char2Chowla.Part14.prime_poly_reciprocal_sum_lower
+#print axioms Char2Chowla.Part14.euler_coeff_domination_and_gen_fn_tail
+#print axioms Char2Chowla.Part14.smooth_factor_average_bound
+#print axioms Char2Chowla.Part14.rankin_smooth_squarefree_tail
+#print axioms Char2Chowla.Part14.region_I_II_III_IV_weights_sum
+#print axioms Char2Chowla.Part14.theorem_1_1_exponent_balancing_asymptotic
+
+-- Part16EndToEndFullSpaceChowla (37)
+#print axioms Char2Chowla.Part16.split0_monic_and_deg
+#print axioms Char2Chowla.Part16.split1_mem_degreeLT
+#print axioms Char2Chowla.Part16.natDegree_lt_of_mem_degreeLT
+#print axioms Char2Chowla.Part16.full_space_sum_frobenius_prod
+#print axioms Char2Chowla.Part16.full_space_sum_frobenius
+#print axioms Char2Chowla.Part16.fullSpaceCorr_even_frobenius
+#print axioms Char2Chowla.Part16.four_region_split
+#print axioms Char2Chowla.Part16.full_space_four_region_partition
+#print axioms Char2Chowla.Part16.four_region_budget
+#print axioms Char2Chowla.Part16.card_degreeLT_zmod2
+#print axioms Char2Chowla.Part16.card_monic_deg_zmod2
+#print axioms Char2Chowla.Part16.pure_square_tail_bound
+#print axioms Char2Chowla.Part16.region_I_weight_bound
+#print axioms Char2Chowla.Part16.region_II_weight_bound
+#print axioms Char2Chowla.Part16.region_III_tail_bound
+#print axioms Char2Chowla.Part16.region_IV_weight_bound
+#print axioms Char2Chowla.Part16.plancherel_normalization_identity
+#print axioms Char2Chowla.Part16.local_l1_two_thirds
+#print axioms Char2Chowla.Part16.local_l1_parallelogram_half
+#print axioms Char2Chowla.Part16.parallelogram_moment_certificate
+#print axioms Char2Chowla.Part16.saving_exponents
+#print axioms Char2Chowla.Part16.region_IV_crt_plancherel_fiber_bound
+#print axioms Char2Chowla.Part16.smooth_factor_average_two_thirds
+#print axioms Char2Chowla.Part16.smooth_factor_average_half
+#print axioms Char2Chowla.Part16.rankin_squarefree_tail_bound
+#print axioms Char2Chowla.Part16.four_region_assembly
+#print axioms Char2Chowla.Part16.theorem_1_1_full_space_even_assembly
+#print axioms Char2Chowla.Part16.theorem_1_1_full_space_odd_assembly
+#print axioms Char2Chowla.Part16.theorem_1_2_parallelogram_assembly
+#print axioms Char2Chowla.Part16.box_poly_squarefree
+#print axioms Char2Chowla.Part16.affine_subbox_net_exponent
+#print axioms Char2Chowla.Part16.local_2d_walsh_bound
+#print axioms Char2Chowla.Part16.local_2d_walsh_crt_factorization
+#print axioms Char2Chowla.Part16.box_congruence_lift
+#print axioms Char2Chowla.Part16.squarefull_pair_degree_count
+#print axioms Char2Chowla.Part16.plancherel_prefactor_cancel
+#print axioms Char2Chowla.Part16.double_frob_pure_cube_law_certificate

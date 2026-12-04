@@ -356,7 +356,7 @@ Write $\alpha_1, \dots, \alpha_{2m}$ for the roots of $\widetilde{F}$ and $\alph
 \[
 \Res_T(\widetilde{F}, B) \;=\; \prod_{i=1}^{2m} B(\alpha_i) \;\equiv\; 1 + 2\sum_i B_1(\alpha_i) + 4\Bigl(\sum_i B_2(\alpha_i) + e_2(B_1(\alpha_i))\Bigr) \pmod{8}.
 \]
-From the Hensel congruence $G \equiv B_1 \widetilde{F}_1^2 + A_1 \pmod 2$ with $\deg A_1 < 2d$ and $\deg B_1 \le 2k - 1$, the top coefficient of $B_1$ modulo~$2$ is $m$ (the leading coefficient of $G = \widetilde{F}_0\widetilde{F}_0' + T\widetilde{F}_1\widetilde{F}_1'$ at degree $2m - 1$), while $p_{2k-1}(\widetilde{F}) = 1$ and $p_j(\widetilde{F}) = 0$ for $0 \le j \le 2k - 2$ (because $F'/F = F_1^2/F = O(T^{-2k})$ in $\Fq[T]$). Hence $\sum_i B_1(\alpha_i) = m$ and therefore
+From the Hensel congruence $G \equiv B_1 \widetilde{F}_1^2 + A_1 \pmod 2$ with $\deg A_1 < 2d$ and $\deg B_1 \le 2k - 1$, the top coefficient of $B_1$ modulo~$2$ is $m$ (the leading coefficient of $G = \widetilde{F}_0\widetilde{F}_0' + T\widetilde{F}_1\widetilde{F}_1'$ at degree $2m - 1$), while $p_{2k-1}(\widetilde{F}) \equiv 1 \pmod 2$ and $p_j(\widetilde{F}) \equiv 0 \pmod 2$ for $0 \le j \le 2k - 2$ (because $F'/F = F_1^2/F = O(T^{-2k})$ in $\Fq[T]$). Hence $\sum_i B_1(\alpha_i) \equiv m \pmod 2$ and therefore
 \[
 \Res_T(\widetilde{F}, B) \;\equiv\; 1 + 2m \pmod{4}.
 \]
@@ -397,7 +397,7 @@ Consequently $4\Tr_E(Y) \equiv 0 \pmod{8}$, eliminating $A_2$ identically, $\Tr_
 \[
 e_2(M_X) \;\equiv\; \Bigl(\Tr_{\Fq[T]/(F_1)/\Fq}(X_0)\Bigr)^2 \pmod{2}, \qquad X_0 \equiv \frac{(R' + F_1' Q)(Q^2 + T)}{R} \pmod{F_1}.
 \]
-By Euler's trace formula $\Tr_{W[T]/(A)/W}(X) = \Res_\infty(\frac{A' X}{A}\, dT)$, since $A' \equiv 2(\widetilde{F}_1 \widetilde{F}_1' + A_1') \pmod{4}$ and $F_1 F_1' + A_1' \equiv F_1 F_1' + G' \equiv (R')^2 + (F_1')^2(Q^2 + T) \pmod{F_1^2}$ (formalized in \path{char2_hensel_derivative_identity}), dividing by~$2$ and reducing mod~$2$ yields
+By Euler's trace formula $\Tr_{W[T]/(A)/W}(X) = -\Res_\infty(\frac{A' X}{A}\, dT) = \sum_{v \text{ finite}} \Res_v(\frac{A' X}{A}\, dT)$ (under the standard convention $\Res_\infty(f(T)\,dT) = -[T^{-1}]f(T)$, so $\Res_\infty + \sum_{v \text{ finite}} \Res_v = 0$), since $A' \equiv 2(\widetilde{F}_1 \widetilde{F}_1' + A_1') \pmod{4}$ and $F_1 F_1' + A_1' \equiv F_1 F_1' + G' \equiv (R')^2 + (F_1')^2(Q^2 + T) \pmod{F_1^2}$ (formalized in \path{char2_hensel_derivative_identity}), dividing by~$2$ and reducing mod~$2$ yields
 \[
 \frac{1}{2}\Tr_E(X) \;\equiv\; \sum_{v \mid F_1} \Res_v\!\left(\frac{\bigl((R')^2 + (F_1')^2(Q^2 + T)\bigr) X}{F_1^2}\, dT\right) \pmod{2}.
 \]

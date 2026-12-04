@@ -779,12 +779,13 @@ private lemma abs_mu_le_one (F : (ZMod 2)[X]) : |muZMod2 F| ≤ 1 := by
   · rw [mu_of_not_squarefree F h]; simp
 
 open Classical in
-/-- The unnormalized assembly: per-coset Dickson bounds on the bulk `deg F₁ ≤ D` plus the
-trivial bound `2^m` on the tail `D < deg F₁`. -/
+/-- The unnormalized assembly: per-coset Dickson bounds on the bulk `F₁ ≠ 0 ∧ D ≤ deg F₁ ≤ d`
+plus the trivial bound `2^m` on the lower-degree tail `F₁ = 0 ∨ deg F₁ < D`. -/
 theorem coset_chowla_raw_bound
     (m d D : ℕ) (hd : d < m) (h₀ : (ZMod 2)[X]) (hh₀ : h₀ ≠ 0)
     (ρ : (ZMod 2)[X] → (ZMod 2)[X] → ℕ)
-    (hcos : ∀ (F₁ R : (ZMod 2)[X]), F₁.natDegree ≤ D →
+    (hcos : ∀ (F₁ R : (ZMod 2)[X]), F₁ ≠ 0 → D ≤ F₁.natDegree → F₁.natDegree ≤ d →
+      R ∈ Polynomial.degreeLT (ZMod 2) F₁.natDegree →
       IsCoprime R F₁ → IsCoprime (R + h₀) F₁ →
       ∃ (q : Polynomial.degreeLT (ZMod 2) (m - F₁.natDegree) → ZMod 2)
         (B : LinearMap.BilinForm (ZMod 2) (Polynomial.degreeLT (ZMod 2) (m - F₁.natDegree))),
@@ -797,13 +798,15 @@ theorem coset_chowla_raw_bound
             if q Q = 0 then 1 else -1)) :
     |(∑ F : FamilyFmd m d, (muZMod2 F.1 * muZMod2 (F.1 + h₀ ^ 2) : ℝ))|
       ≤ (∑ F₁ ∈ Finset.univ.filter
-            (fun F₁ : Polynomial.degreeLT (ZMod 2) (d + 1) => F₁.1.natDegree ≤ D),
+            (fun F₁ : Polynomial.degreeLT (ZMod 2) (d + 1) =>
+              F₁.1 ≠ 0 ∧ D ≤ F₁.1.natDegree),
           ∑ R ∈ Finset.univ.filter
               (fun R : Polynomial.degreeLT (ZMod 2) F₁.1.natDegree =>
                 IsCoprime R.1 F₁.1 ∧ IsCoprime (R.1 + h₀) F₁.1),
             (2 : ℝ) ^ (m - F₁.1.natDegree - ρ F₁.1 R.1)) +
         (∑ _F₁ ∈ Finset.univ.filter
-            (fun F₁ : Polynomial.degreeLT (ZMod 2) (d + 1) => D < F₁.1.natDegree),
+            (fun F₁ : Polynomial.degreeLT (ZMod 2) (d + 1) =>
+              F₁.1 = 0 ∨ F₁.1.natDegree < D),
           (2 : ℝ) ^ m) := by
   have hdecomp := family_Fmd_coset_decomposition m d hd h₀ hh₀
   have hcast : (∑ F : FamilyFmd m d, (muZMod2 F.1 * muZMod2 (F.1 + h₀ ^ 2) : ℝ))
@@ -824,19 +827,22 @@ theorem coset_chowla_raw_bound
             ((muZMod2 (cosetPolyMonic m F₁.1 R.1 Q.1) *
               muZMod2 (cosetPolyMonic m F₁.1 R.1 Q.1 + h₀ ^ 2) : ℤ) : ℝ))
       = (∑ F₁ ∈ Finset.univ.filter
-            (fun F₁ : Polynomial.degreeLT (ZMod 2) (d + 1) => F₁.1.natDegree ≤ D),
+            (fun F₁ : Polynomial.degreeLT (ZMod 2) (d + 1) =>
+              F₁.1 ≠ 0 ∧ D ≤ F₁.1.natDegree),
           ∑ R : Polynomial.degreeLT (ZMod 2) F₁.1.natDegree,
             ∑ Q : Polynomial.degreeLT (ZMod 2) (m - F₁.1.natDegree),
               ((muZMod2 (cosetPolyMonic m F₁.1 R.1 Q.1) *
                 muZMod2 (cosetPolyMonic m F₁.1 R.1 Q.1 + h₀ ^ 2) : ℤ) : ℝ)) +
         (∑ F₁ ∈ Finset.univ.filter
-            (fun F₁ : Polynomial.degreeLT (ZMod 2) (d + 1) => ¬ F₁.1.natDegree ≤ D),
+            (fun F₁ : Polynomial.degreeLT (ZMod 2) (d + 1) =>
+              ¬ (F₁.1 ≠ 0 ∧ D ≤ F₁.1.natDegree)),
           ∑ R : Polynomial.degreeLT (ZMod 2) F₁.1.natDegree,
             ∑ Q : Polynomial.degreeLT (ZMod 2) (m - F₁.1.natDegree),
               ((muZMod2 (cosetPolyMonic m F₁.1 R.1 Q.1) *
                 muZMod2 (cosetPolyMonic m F₁.1 R.1 Q.1 + h₀ ^ 2) : ℤ) : ℝ)) :=
     (Finset.sum_filter_add_sum_filter_not _ _ _).symm
-  have hbulk : ∀ F₁ : Polynomial.degreeLT (ZMod 2) (d + 1), F₁.1.natDegree ≤ D →
+  have hbulk : ∀ F₁ : Polynomial.degreeLT (ZMod 2) (d + 1),
+      (F₁.1 ≠ 0 ∧ D ≤ F₁.1.natDegree) →
       |∑ R : Polynomial.degreeLT (ZMod 2) F₁.1.natDegree,
         ∑ Q : Polynomial.degreeLT (ZMod 2) (m - F₁.1.natDegree),
           ((muZMod2 (cosetPolyMonic m F₁.1 R.1 Q.1) *
@@ -846,6 +852,9 @@ theorem coset_chowla_raw_bound
               IsCoprime R.1 F₁.1 ∧ IsCoprime (R.1 + h₀) F₁.1),
           (2 : ℝ) ^ (m - F₁.1.natDegree - ρ F₁.1 R.1) := by
     intro F₁ hdeg
+    have hFdeg : F₁.1.natDegree ≤ d := by
+      have h1 := natDegree_lt_of_degree_lt (by omega) (Polynomial.mem_degreeLT.mp F₁.2)
+      omega
     calc |∑ R : Polynomial.degreeLT (ZMod 2) F₁.1.natDegree,
             ∑ Q : Polynomial.degreeLT (ZMod 2) (m - F₁.1.natDegree),
               ((muZMod2 (cosetPolyMonic m F₁.1 R.1 Q.1) *
@@ -860,7 +869,8 @@ theorem coset_chowla_raw_bound
               then (2 : ℝ) ^ (m - F₁.1.natDegree - ρ F₁.1 R.1) else 0) := by
             refine Finset.sum_le_sum (fun R _ => ?_)
             split_ifs with hgood
-            · obtain ⟨q, B, hB, halt, hrank, hq⟩ := hcos F₁.1 R.1 hdeg hgood.1 hgood.2
+            · obtain ⟨q, B, hB, halt, hrank, hq⟩ :=
+                hcos F₁.1 R.1 hdeg.1 hdeg.2 hFdeg R.2 hgood.1 hgood.2
               exact coset_mobius_sum_dickson_bound (m - F₁.1.natDegree) (ρ F₁.1 R.1) q B
                 hB halt hrank
                 (fun Q => muZMod2 (cosetPolyMonic m F₁.1 R.1 Q.1) *
@@ -932,91 +942,108 @@ theorem coset_chowla_raw_bound
             congr 1; omega
   rw [hsplit]
   calc |(∑ F₁ ∈ Finset.univ.filter
-              (fun F₁ : Polynomial.degreeLT (ZMod 2) (d + 1) => F₁.1.natDegree ≤ D),
+              (fun F₁ : Polynomial.degreeLT (ZMod 2) (d + 1) =>
+                F₁.1 ≠ 0 ∧ D ≤ F₁.1.natDegree),
             ∑ R : Polynomial.degreeLT (ZMod 2) F₁.1.natDegree,
               ∑ Q : Polynomial.degreeLT (ZMod 2) (m - F₁.1.natDegree),
                 ((muZMod2 (cosetPolyMonic m F₁.1 R.1 Q.1) *
                   muZMod2 (cosetPolyMonic m F₁.1 R.1 Q.1 + h₀ ^ 2) : ℤ) : ℝ)) +
           (∑ F₁ ∈ Finset.univ.filter
-              (fun F₁ : Polynomial.degreeLT (ZMod 2) (d + 1) => ¬ F₁.1.natDegree ≤ D),
+              (fun F₁ : Polynomial.degreeLT (ZMod 2) (d + 1) =>
+                ¬ (F₁.1 ≠ 0 ∧ D ≤ F₁.1.natDegree)),
             ∑ R : Polynomial.degreeLT (ZMod 2) F₁.1.natDegree,
               ∑ Q : Polynomial.degreeLT (ZMod 2) (m - F₁.1.natDegree),
                 ((muZMod2 (cosetPolyMonic m F₁.1 R.1 Q.1) *
                   muZMod2 (cosetPolyMonic m F₁.1 R.1 Q.1 + h₀ ^ 2) : ℤ) : ℝ))|
       ≤ |∑ F₁ ∈ Finset.univ.filter
-              (fun F₁ : Polynomial.degreeLT (ZMod 2) (d + 1) => F₁.1.natDegree ≤ D),
+              (fun F₁ : Polynomial.degreeLT (ZMod 2) (d + 1) =>
+                F₁.1 ≠ 0 ∧ D ≤ F₁.1.natDegree),
             ∑ R : Polynomial.degreeLT (ZMod 2) F₁.1.natDegree,
               ∑ Q : Polynomial.degreeLT (ZMod 2) (m - F₁.1.natDegree),
                 ((muZMod2 (cosetPolyMonic m F₁.1 R.1 Q.1) *
                   muZMod2 (cosetPolyMonic m F₁.1 R.1 Q.1 + h₀ ^ 2) : ℤ) : ℝ)| +
         |∑ F₁ ∈ Finset.univ.filter
-              (fun F₁ : Polynomial.degreeLT (ZMod 2) (d + 1) => ¬ F₁.1.natDegree ≤ D),
+              (fun F₁ : Polynomial.degreeLT (ZMod 2) (d + 1) =>
+                ¬ (F₁.1 ≠ 0 ∧ D ≤ F₁.1.natDegree)),
             ∑ R : Polynomial.degreeLT (ZMod 2) F₁.1.natDegree,
               ∑ Q : Polynomial.degreeLT (ZMod 2) (m - F₁.1.natDegree),
                 ((muZMod2 (cosetPolyMonic m F₁.1 R.1 Q.1) *
                   muZMod2 (cosetPolyMonic m F₁.1 R.1 Q.1 + h₀ ^ 2) : ℤ) : ℝ)| := abs_add_le _ _
     _ ≤ (∑ F₁ ∈ Finset.univ.filter
-              (fun F₁ : Polynomial.degreeLT (ZMod 2) (d + 1) => F₁.1.natDegree ≤ D),
+              (fun F₁ : Polynomial.degreeLT (ZMod 2) (d + 1) =>
+                F₁.1 ≠ 0 ∧ D ≤ F₁.1.natDegree),
             ∑ R ∈ Finset.univ.filter
                 (fun R : Polynomial.degreeLT (ZMod 2) F₁.1.natDegree =>
                   IsCoprime R.1 F₁.1 ∧ IsCoprime (R.1 + h₀) F₁.1),
               (2 : ℝ) ^ (m - F₁.1.natDegree - ρ F₁.1 R.1)) +
           (∑ F₁ ∈ Finset.univ.filter
-              (fun F₁ : Polynomial.degreeLT (ZMod 2) (d + 1) => D < F₁.1.natDegree),
+              (fun F₁ : Polynomial.degreeLT (ZMod 2) (d + 1) =>
+                F₁.1 = 0 ∨ F₁.1.natDegree < D),
             (2 : ℝ) ^ m) := by
         refine add_le_add ?_ ?_
         · calc |∑ F₁ ∈ Finset.univ.filter
-                    (fun F₁ : Polynomial.degreeLT (ZMod 2) (d + 1) => F₁.1.natDegree ≤ D),
+                    (fun F₁ : Polynomial.degreeLT (ZMod 2) (d + 1) =>
+                      F₁.1 ≠ 0 ∧ D ≤ F₁.1.natDegree),
                   ∑ R : Polynomial.degreeLT (ZMod 2) F₁.1.natDegree,
                     ∑ Q : Polynomial.degreeLT (ZMod 2) (m - F₁.1.natDegree),
                       ((muZMod2 (cosetPolyMonic m F₁.1 R.1 Q.1) *
                         muZMod2 (cosetPolyMonic m F₁.1 R.1 Q.1 + h₀ ^ 2) : ℤ) : ℝ)|
               ≤ ∑ F₁ ∈ Finset.univ.filter
-                    (fun F₁ : Polynomial.degreeLT (ZMod 2) (d + 1) => F₁.1.natDegree ≤ D),
+                    (fun F₁ : Polynomial.degreeLT (ZMod 2) (d + 1) =>
+                      F₁.1 ≠ 0 ∧ D ≤ F₁.1.natDegree),
                   |∑ R : Polynomial.degreeLT (ZMod 2) F₁.1.natDegree,
                     ∑ Q : Polynomial.degreeLT (ZMod 2) (m - F₁.1.natDegree),
                       ((muZMod2 (cosetPolyMonic m F₁.1 R.1 Q.1) *
                         muZMod2 (cosetPolyMonic m F₁.1 R.1 Q.1 + h₀ ^ 2) : ℤ) : ℝ)| :=
                   Finset.abs_sum_le_sum_abs _ _
             _ ≤ ∑ F₁ ∈ Finset.univ.filter
-                    (fun F₁ : Polynomial.degreeLT (ZMod 2) (d + 1) => F₁.1.natDegree ≤ D),
+                    (fun F₁ : Polynomial.degreeLT (ZMod 2) (d + 1) =>
+                      F₁.1 ≠ 0 ∧ D ≤ F₁.1.natDegree),
                   ∑ R ∈ Finset.univ.filter
                       (fun R : Polynomial.degreeLT (ZMod 2) F₁.1.natDegree =>
                         IsCoprime R.1 F₁.1 ∧ IsCoprime (R.1 + h₀) F₁.1),
                     (2 : ℝ) ^ (m - F₁.1.natDegree - ρ F₁.1 R.1) :=
                   Finset.sum_le_sum (fun F₁ hF => hbulk F₁ (Finset.mem_filter.mp hF).2)
         · calc |∑ F₁ ∈ Finset.univ.filter
-                    (fun F₁ : Polynomial.degreeLT (ZMod 2) (d + 1) => ¬ F₁.1.natDegree ≤ D),
+                    (fun F₁ : Polynomial.degreeLT (ZMod 2) (d + 1) =>
+                      ¬ (F₁.1 ≠ 0 ∧ D ≤ F₁.1.natDegree)),
                   ∑ R : Polynomial.degreeLT (ZMod 2) F₁.1.natDegree,
                     ∑ Q : Polynomial.degreeLT (ZMod 2) (m - F₁.1.natDegree),
                       ((muZMod2 (cosetPolyMonic m F₁.1 R.1 Q.1) *
                         muZMod2 (cosetPolyMonic m F₁.1 R.1 Q.1 + h₀ ^ 2) : ℤ) : ℝ)|
               ≤ ∑ F₁ ∈ Finset.univ.filter
-                    (fun F₁ : Polynomial.degreeLT (ZMod 2) (d + 1) => ¬ F₁.1.natDegree ≤ D),
+                    (fun F₁ : Polynomial.degreeLT (ZMod 2) (d + 1) =>
+                      ¬ (F₁.1 ≠ 0 ∧ D ≤ F₁.1.natDegree)),
                   |∑ R : Polynomial.degreeLT (ZMod 2) F₁.1.natDegree,
                     ∑ Q : Polynomial.degreeLT (ZMod 2) (m - F₁.1.natDegree),
                       ((muZMod2 (cosetPolyMonic m F₁.1 R.1 Q.1) *
                         muZMod2 (cosetPolyMonic m F₁.1 R.1 Q.1 + h₀ ^ 2) : ℤ) : ℝ)| :=
                   Finset.abs_sum_le_sum_abs _ _
             _ ≤ ∑ F₁ ∈ Finset.univ.filter
-                    (fun F₁ : Polynomial.degreeLT (ZMod 2) (d + 1) => ¬ F₁.1.natDegree ≤ D),
+                    (fun F₁ : Polynomial.degreeLT (ZMod 2) (d + 1) =>
+                      ¬ (F₁.1 ≠ 0 ∧ D ≤ F₁.1.natDegree)),
                   (2 : ℝ) ^ m :=
                   Finset.sum_le_sum (fun F₁ _ => htail F₁)
             _ = ∑ F₁ ∈ Finset.univ.filter
-                    (fun F₁ : Polynomial.degreeLT (ZMod 2) (d + 1) => D < F₁.1.natDegree),
+                    (fun F₁ : Polynomial.degreeLT (ZMod 2) (d + 1) =>
+                      F₁.1 = 0 ∨ F₁.1.natDegree < D),
                   (2 : ℝ) ^ m :=
-                  Finset.sum_congr (by ext F₁; simp [Finset.mem_filter, not_le]) (fun _ _ => rfl)
+                  Finset.sum_congr
+                    (by ext F₁; simp only [Finset.mem_filter, Finset.mem_univ, true_and, ne_eq,
+                      not_and_or, not_not, not_le])
+                    (fun _ _ => rfl)
 
 open Classical in
 set_option linter.unusedVariables false in
 /-- **Headline 5.**  Normalized Theorem 1.3(i)-type bound: the two-point correlation over
 `F_{m,d}(𝔽₂)`, normalized by `|F_{m,d}(𝔽₂)| = 2^{m+d+1}`, is bounded by the assembled
-per-coset Dickson bounds (bulk `deg F₁ ≤ D`) plus the trivial tail `2^m` per `F₁` of degree
-`> D`. -/
+per-coset Dickson bounds on the bulk `F₁ ≠ 0 ∧ D ≤ deg F₁ ≤ d` (matching Theorem 3.1 when
+`2 * D ≥ m + deg h₀`) plus the trivial lower-degree tail `2^m` per `F₁ = 0 ∨ deg F₁ < D`. -/
 theorem theorem_1_3_i_zmod2_assembly
     (m d D : ℕ) (hd : d < m) (h₀ : (ZMod 2)[X]) (hh₀ : h₀ ≠ 0)
     (ρ : (ZMod 2)[X] → (ZMod 2)[X] → ℕ)
-    (hcos : ∀ (F₁ R : (ZMod 2)[X]), F₁.natDegree ≤ D →
+    (hcos : ∀ (F₁ R : (ZMod 2)[X]), F₁ ≠ 0 → D ≤ F₁.natDegree → F₁.natDegree ≤ d →
+      R ∈ Polynomial.degreeLT (ZMod 2) F₁.natDegree →
       IsCoprime R F₁ → IsCoprime (R + h₀) F₁ →
       ∃ (q : Polynomial.degreeLT (ZMod 2) (m - F₁.natDegree) → ZMod 2)
         (B : LinearMap.BilinForm (ZMod 2) (Polynomial.degreeLT (ZMod 2) (m - F₁.natDegree))),
@@ -1031,13 +1058,15 @@ theorem theorem_1_3_i_zmod2_assembly
         (∑ F : FamilyFmd m d, (muZMod2 F.1 * muZMod2 (F.1 + h₀ ^ 2) : ℝ))|
       ≤ (1 / (2 : ℝ) ^ (m + d + 1)) *
         ((∑ F₁ ∈ Finset.univ.filter
-              (fun F₁ : Polynomial.degreeLT (ZMod 2) (d + 1) => F₁.1.natDegree ≤ D),
+              (fun F₁ : Polynomial.degreeLT (ZMod 2) (d + 1) =>
+                F₁.1 ≠ 0 ∧ D ≤ F₁.1.natDegree),
             ∑ R ∈ Finset.univ.filter
                 (fun R : Polynomial.degreeLT (ZMod 2) F₁.1.natDegree =>
                   IsCoprime R.1 F₁.1 ∧ IsCoprime (R.1 + h₀) F₁.1),
               (2 : ℝ) ^ (m - F₁.1.natDegree - ρ F₁.1 R.1)) +
           (∑ _F₁ ∈ Finset.univ.filter
-              (fun F₁ : Polynomial.degreeLT (ZMod 2) (d + 1) => D < F₁.1.natDegree),
+              (fun F₁ : Polynomial.degreeLT (ZMod 2) (d + 1) =>
+                F₁.1 = 0 ∨ F₁.1.natDegree < D),
             (2 : ℝ) ^ m)) := by
   rw [abs_mul, abs_of_nonneg (by positivity)]
   refine mul_le_mul_of_nonneg_left ?_ (by positivity)

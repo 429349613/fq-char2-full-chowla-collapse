@@ -140,8 +140,13 @@ def split_imports_and_body(text: str):
     return imports, "\n".join(body_lines)
 
 
+def part_sort_key(path: Path):
+    m = re.match(r"Part(\d+)", path.name)
+    return (int(m.group(1)), path.name) if m else (10**9, path.name)
+
+
 def find_parts(lean_dir: Path):
-    parts = sorted((lean_dir / "Char2Chowla").glob(PART_GLOB))
+    parts = sorted((lean_dir / "Char2Chowla").glob(PART_GLOB), key=part_sort_key)
     if not parts:
         raise SystemExit(f"[verify_axioms] no {PART_GLOB} found under "
                          f"{lean_dir / 'Char2Chowla'}")
@@ -174,6 +179,9 @@ def build_merged_source(parts, axiom_names):
         text = strip_bom(part.read_text(encoding="utf-8"))
         imp, body = split_imports_and_body(text)
         for line in imp:
+            mod_name = line.split()[1] if len(line.split()) >= 2 else ""
+            if mod_name == "Char2Chowla" or mod_name.startswith("Char2Chowla."):
+                continue
             if line not in imports:
                 imports.append(line)
         bodies.append(f"/-! ===== {part.name} ===== -/\n{body}")
