@@ -3,10 +3,13 @@ title: "Elementary Full-Space Fixed-q Chowla Cancellation over F_{2^r}[T] via Fr
 message: "If you use this manuscript, pure-Python verification suite, or Lean 4.36 formalization, please cite this package."
 type: software
 authors:
-  - name: "CappuChira"
+  - family-names: "Wang"
+    given-names: "HY"
+    affiliation: "Northeast Agricultural University (NEAU)"
+    email: "mianyuanchaofanhenhaochi@neau.edu.cn"
 license: MIT
-version: "1.1.1"
-date-released: "2026-12-04"
+version: "1.2.0"
+date-released: "2026-12-05"
 keywords:
   - Chowla conjecture
   - function fields
@@ -20,23 +23,23 @@ keywords:
   - formal verification
 abstract: >-
   Self-contained manuscript, pure-stdlib Python verification suite, and a Lean 4.36
-  formalization of supporting algebra. The manuscript proves unconditional fixed-q
-  Chowla cancellation in characteristic 2 down to q = 2 by purely elementary methods
-  (zero l-adic cohomology, zero Weil/Deligne bounds, zero complex analysis). Over 100%
-  of monic polynomials M_n(F_q) (for every q = 2^r including q = 2 and all even and odd
+  formalization of characteristic-2 Chowla cancellation. The manuscript proves
+  unconditional fixed-q Chowla cancellation over F_q[T] for every q = 2^r down to q = 2
+  by purely elementary methods (with no l-adic cohomology or Weil-Deligne bounds for
+  binary Chowla). Over the full space of monic polynomials M_n(F_q) (all even and odd
   n -> infinity), we establish full-space binary Chowla at explicit polynomial rate
-  O_{q, h, eps}(n^(-1/6 + eps)) for every pure even shift h = h_0^2, every pure odd
+  O_{q, h, eps}(n^(-4/9 + eps)) for every pure even shift h = h_0^2, every pure odd
   shift h = T h_1^2, and every affine translate h(T + c) thereof (covering all nonzero
   shifts of degree <= 1), as well as full-space 4-point parallelogram Chowla at rate
-  O(n^(-1/4 + eps)) and 2^d-point hypercube Chowla at rate O(n^(-(1 - 2^(-d/2))/2 + eps)).
+  O_{q, h, eps}(n^(-65/108 + eps)) (unconditionally O(n^(-1/2 + eps)) modulo the local
+  L^infinity bound of Section 5.3) and 2^d-point hypercube Chowla at rate
+  O_{q, V, eps}(n^(-(1 - c_d) + eps)) with c_2 = 43/108 and c_3 = 39299/139968.
   On derivative-bounded Frobenius-split families F_{m, floor(theta m)}(F_q) for every
   theta in (1/2, 1), we establish all even-order 2s-point Chowla correlations at
   exponential rate O(m^(C_s) q^(-min(theta - 1/2, (1 - theta)/2) m)) down to q = 2, all
   2r-th Rademacher moments, and exact 2^(-(L-1)) antipodal sign-pattern equidistribution
-  on simultaneously squarefree tuples. The polynomial-density subfamilies F_{m, m-K}(F_q)
-  have exact density q^(1-K) inside M_{2m}(F_q) and satisfy the two-term bound
-  O(m^2 q^(-(m/2 - K)) + m^(sqrt(6s) - 1) q^(-K/2)) for all 1 <= K <= (m - H_max)/2;
-  the single-term bound O(m^(C_s) q^(-K/2)) is proved only for 1 <= K <= m/3.
-  Lean 4.36 verifies 73 supporting algebraic, polynomial-bridge, and finite-sum
-  theorems (0 sorry, standard axioms); the manuscript supplies the analytic Chowla
-  asymptotic proofs. No Chowla asymptotic in this package is formalized end to end.
+  on simultaneously squarefree tuples. Lean 4.36 verifies 717 headline theorems across
+  Parts 1-17h (0 sorry, standard axioms), including unconditional hcos-free Theorem 1.3(i)
+  and unconditional even-degree F_2[T] Theorem 1.1 at the earlier n^(-1/6 + eps) rate;
+  the upgraded 4/9 exponent, odd-degree/odd-shift/general-q branches, and hypercube bounds
+  are proved in the manuscript and cross-checked in python/.
