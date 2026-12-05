@@ -194,8 +194,8 @@ def build_merged_source(parts, axiom_names):
 # --------------------------------------------------------------------------- #
 # output parsing
 # --------------------------------------------------------------------------- #
-AXIOM_RE = re.compile(r"'([^']+)' depends on axioms: \[([^\]]*)\]")
-NO_AXIOM_RE = re.compile(r"'([^']+)' does not depend on any axioms")
+AXIOM_RE = re.compile(r"'([A-Za-z0-9_.']+)' depends on axioms: \[([^\]]*)\]")
+NO_AXIOM_RE = re.compile(r"'([A-Za-z0-9_.']+)' does not depend on any axioms")
 
 
 def parse_axiom_report(stdout: str):

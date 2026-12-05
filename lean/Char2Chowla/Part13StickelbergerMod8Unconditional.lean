@@ -407,8 +407,8 @@ private theorem aeval_aeval {n : ℕ} {R : Type*} [CommRing R] (v : Fin n → R)
       MvPolynomial.aeval (fun i => MvPolynomial.aeval v (g i)) p := by
   induction p using MvPolynomial.induction_on with
   | C a => simp
-  | add p q hp hq => simp [map_add, hp, hq]
-  | mul_X p i hp => simp [map_mul, MvPolynomial.aeval_X, hp]
+  | add p q hp hq => rw [map_add, map_add, map_add, hp, hq]
+  | mul_X p i hp => rw [map_mul, map_mul, map_mul, MvPolynomial.aeval_X, MvPolynomial.aeval_X, hp]
 
 private theorem aeval_algebraMap {n : ℕ} {R : Type*} [CommRing R] (w : Fin n → ℤ)
     (p : MvPolynomial (Fin n) ℤ) :
