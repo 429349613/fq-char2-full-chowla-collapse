@@ -802,3 +802,18 @@ axioms above.
 #print axioms Char2Chowla.Part17h.inv_two_pow_mul
 #print axioms Char2Chowla.Part17h.theorem_1_1_full_space_even_zmod2_unconditional
 #print axioms Char2Chowla.Part17h.theorem_1_1_full_space_even_deg_zmod2_unconditional
+
+-- Part 18a: Full-Modulus Parseval Unconditional Even-Degree Theorem 1.1 (-1/3+eps) (13 headline theorems -> 730 total)
+#print axioms Char2Chowla.Part18a.sum_resChar_full
+#print axioms Char2Chowla.Part18a.sum_walsh2_sq
+#print axioms Char2Chowla.Part18a.sum_abs_localWalsh_le_cube
+#print axioms Char2Chowla.Part18a.region_IV_fiber_plancherel_bound_fullModulus
+#print axioms Char2Chowla.Part18a.region_IV_stratum_bound_fullModulus
+#print axioms Char2Chowla.Part18a.region_IV_real_bound_fullModulus
+#print axioms Char2Chowla.Part18a.region_III_tail_bound_36
+#print axioms Char2Chowla.Part18a.region_III_real_bound_cutoff_R_full
+#print axioms Char2Chowla.Part18a.four_region_full_space_even_decomposition_full
+#print axioms Char2Chowla.Part18a.weight_sum_fullModulus
+#print axioms Char2Chowla.Part18a.theorem_1_1_full_space_even_zmod2_oneThird
+#print axioms Char2Chowla.Part18a.theorem_1_1_full_space_even_deg_zmod2_oneThird
+#print axioms Char2Chowla.Part18a.theorem_1_1_full_space_even_zmod2_oneThird_two_m

@@ -25,3 +25,4 @@ import Char2Chowla.Part17eRegionIVAndTheorem11Assembly
 import Char2Chowla.Part17fGlobalPhaseClosure
 import Char2Chowla.Part17gRegionIVAndTheorem11Final
 import Char2Chowla.Part17hUnconditionalTheorem11Closure
+import Char2Chowla.Part18aFullModulusParsevalOneThird
