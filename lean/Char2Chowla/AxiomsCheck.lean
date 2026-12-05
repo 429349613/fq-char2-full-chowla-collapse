@@ -817,3 +817,65 @@ axioms above.
 #print axioms Char2Chowla.Part18a.theorem_1_1_full_space_even_zmod2_oneThird
 #print axioms Char2Chowla.Part18a.theorem_1_1_full_space_even_deg_zmod2_oneThird
 #print axioms Char2Chowla.Part18a.theorem_1_1_full_space_even_zmod2_oneThird_two_m
+
+-- Part 18b1: 54-scaled Moment Reduction & S_20/S_21 Classification (17 headline theorems -> 747 total)
+#print axioms Char2Chowla.Part18b1.sum_card_TripSet_eq_USet
+#print axioms Char2Chowla.Part18b1.USet_card_eq
+#print axioms Char2Chowla.Part18b1.sum_phi54_eq_moments
+#print axioms Char2Chowla.Part18b1.sum_phi54_eq_moments_of_013
+#print axioms Char2Chowla.Part18b1.sum_phi54_eq_moments_lines
+#print axioms Char2Chowla.Part18b1.sum_phi_le_five_ninths_lines
+#print axioms Char2Chowla.Part18b1.cubic_third_root
+#print axioms Char2Chowla.Part18b1.Nbc_values
+#print axioms Char2Chowla.Part18b1.Nbc_zero_zero
+#print axioms Char2Chowla.Part18b1.Nbc_zero_of_ne_zero
+#print axioms Char2Chowla.Part18b1.sum_Nbc
+#print axioms Char2Chowla.Part18b1.pair_root_eq
+#print axioms Char2Chowla.Part18b1.pair_b_eq
+#print axioms Char2Chowla.Part18b1.trip_key
+#print axioms Char2Chowla.Part18b1.trip_u_ne
+#print axioms Char2Chowla.Part18b1.sum_fall2Z_Nbc
+#print axioms Char2Chowla.Part18b1.sum_fall2Z_mul_Nbc
+
+-- Part 18b2: Parity-Free Walsh Bridge & Complete Odd-Degree 5/9 Local L^1 Bound (16 headline theorems -> 763 total)
+#print axioms Char2Chowla.Part18b2.artin_schreier_surj_ker_tr
+#print axioms Char2Chowla.Part18b2.walsh_abs_eq_q_mul_root_defect
+#print axioms Char2Chowla.Part18b2.walsh_abs_eq_zero_off_half_space
+#print axioms Char2Chowla.Part18b2.sum_abs_walsh_eq_q_mul_sum_phi
+#print axioms Char2Chowla.Part18b2.trE_one_eq_one_of_odd_deg
+#print axioms Char2Chowla.Part18b2.no_quad_root_of_tr_one
+#print axioms Char2Chowla.Part18b2.pow_three_injective_of_no_quad_root
+#print axioms Char2Chowla.Part18b2.sum_fall2Z_mul_fall2Z_ge
+#print axioms Char2Chowla.Part18b2.lineDefect_le
+#print axioms Char2Chowla.Part18b2.sum_phi_le_five_ninths_of_no_quad_root
+#print axioms Char2Chowla.Part18b2.sum_abs_walsh_nine_le_five_cube
+#print axioms Char2Chowla.Part18b2.local_l1_five_ninths_of_no_quad_root
+#print axioms Char2Chowla.Part18b2.double_frob_simple_prime_local_l1_five_ninths_odd_deg
+#print axioms Char2Chowla.Part18b2.double_frob_simple_prime_local_l1_five_ninths_odd_deg_unnorm
+#print axioms Char2Chowla.Part18b2.walsh_chiP_l1_five_ninths_odd_deg
+#print axioms Char2Chowla.Part18b2.sum_abs_localWalsh_five_ninths_odd_deg
+
+-- Part 18b3: Real-Integer Even-Degree (O4) M_kappa & Parity-Free 5/9 Local L^1 Bound (13 headline theorems -> 776 total)
+#print axioms Char2Chowla.Part18b3.sum_theta0_sq
+#print axioms Char2Chowla.Part18b3.Gval_sq_eq_card
+#print axioms Char2Chowla.Part18b3.six_lineDefect_even
+#print axioms Char2Chowla.Part18b3.nine_cycCount_eq
+#print axioms Char2Chowla.Part18b3.twelve_Mcount_closed_form
+#print axioms Char2Chowla.Part18b3.sum_fall2Z_mul_fall2Z_even
+#print axioms Char2Chowla.Part18b3.nine_sum_phi_even_exact
+#print axioms Char2Chowla.Part18b3.sum_phi_le_five_ninths_sub_q_of_tr_zero
+#print axioms Char2Chowla.Part18b3.double_frob_simple_prime_local_l1_five_ninths_even_deg
+#print axioms Char2Chowla.Part18b3.double_frob_simple_prime_local_l1_five_ninths
+#print axioms Char2Chowla.Part18b3.double_frob_simple_prime_local_l1_five_ninths_unnorm
+#print axioms Char2Chowla.Part18b3.walsh_chiP_l1_five_ninths
+#print axioms Char2Chowla.Part18b3.sum_abs_localWalsh_five_ninths
+
+-- Part 18c: Unconditional Full-Space Even-Degree Theorem 1.1 (-4/9+eps) (8 headline theorems -> 784 total)
+#print axioms Char2Chowla.Part18c.box_factorization_canonical
+#print axioms Char2Chowla.Part18c.localWalsh_bounds_fiveNinths
+#print axioms Char2Chowla.Part18c.region_IV_fiber_plancherel_bound_fiveNinths
+#print axioms Char2Chowla.Part18c.region_IV_stratum_bound_fiveNinths
+#print axioms Char2Chowla.Part18c.region_IV_real_bound_fiveNinths
+#print axioms Char2Chowla.Part18c.theorem_1_1_full_space_even_zmod2_fourNinths
+#print axioms Char2Chowla.Part18c.theorem_1_1_full_space_even_deg_zmod2_fourNinths
+#print axioms Char2Chowla.Part18c.theorem_1_1_full_space_even_zmod2_fourNinths_two_m

@@ -26,3 +26,7 @@ import Char2Chowla.Part17fGlobalPhaseClosure
 import Char2Chowla.Part17gRegionIVAndTheorem11Final
 import Char2Chowla.Part17hUnconditionalTheorem11Closure
 import Char2Chowla.Part18aFullModulusParsevalOneThird
+import Char2Chowla.Part18b1OddDegFiveNinths
+import Char2Chowla.Part18b2OddDegFiveNinthsComplete
+import Char2Chowla.Part18b3EvenDegFiveNinths
+import Char2Chowla.Part18cFourNinthsTheorem
