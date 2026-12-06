@@ -49,6 +49,7 @@ def main() -> int:
         ("Part 5: R2 Audit Fix Re-Verification", [py_dir / "verify_fruit1_r2_fixes.py"]),
         ("Part 6: Sharp Odd-Order & Mixed-Shift Selberg O(m^-2)", [py_dir / "verify_odd_order_and_mixed_slices.py"]),
         ("Part 7: Supercritical 2-Step VdC & Double-Frobenius Odd-Order", [py_dir / "verify_supercritical_and_doublefrob.py"]),
+        ("Part 8: Complete Arbitrary-Shift Char-2 Chowla (3-Step FN)", [py_dir / "verify_arbitrary_shift_chowla.py"]),
     ]
     steps = [(i, lbl, args, py_dir) for i, (lbl, args) in enumerate(raw_steps)]
 

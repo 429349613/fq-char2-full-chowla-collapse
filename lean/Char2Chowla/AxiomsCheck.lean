@@ -1086,3 +1086,87 @@ axioms above.
 #print axioms Char2Chowla.Part22b3.theorem_1_2_i_hypercube_expOne_all_pos
 #print axioms Char2Chowla.Part22b3.theorem_1_2_i_hypercube_basis_expOne_all_pos
 #print axioms Char2Chowla.Part22b3.corollary_1_2_i_parallelogram_4pt_expOne_all_pos
+
+-- Part 23a1: Arbitrary Even-Order 2s Coset Collapse, M0/G0 Split & Dickson Slice Bound (16 headline theorems -> 973 total)
+#print axioms Char2Chowla.Part23a1.sqfreePart_eq_M0_mul_G0
+#print axioms Char2Chowla.Part23a1.isCoprime_M0_G0
+#print axioms Char2Chowla.Part23a1.G0_dvd_shiftDelta
+#print axioms Char2Chowla.Part23a1.G0_natDegree_le_shiftDelta
+#print axioms Char2Chowla.Part23a1.not_dvd_shift_add_of_mem_irredSupp_M0
+#print axioms Char2Chowla.Part23a1.sqfullPart_dvd_derivative_sq
+#print axioms Char2Chowla.Part23a1.coset2s_signedDisc_prod_eq_finite_place_mod8
+#print axioms Char2Chowla.Part23a1.coset_2s_quadratic_collapse
+#print axioms Char2Chowla.Part23a1.polarBilin_2s_eq_sqfreePart
+#print axioms Char2Chowla.Part23a1.polarBilin_2s_vanishes_of_sqfreePart_one
+#print axioms Char2Chowla.Part23a1.polarBilin_2s_split_M0_G0
+#print axioms Char2Chowla.Part23a1.polarBilin_2s_ker_card_le
+#print axioms Char2Chowla.Part23a1.dickson_linear_twist_bound
+#print axioms Char2Chowla.Part23a1.dickson_coeff_zero_slice_bound
+#print axioms Char2Chowla.Part23a1.coset_2s_dickson_bound
+#print axioms Char2Chowla.Part23a1.coset_2s_dickson_slice_bound
+
+-- Part 23a2: Partial-Fraction Fibre Count & Concrete All-c Kernel-Moment Bound Lemma 3.1 (8 headline theorems -> 981 total)
+#print axioms Char2Chowla.Part23a2.partial_fraction_zero_root_card_le_char2
+#print axioms Char2Chowla.Part23a2.derivative_not_dvd_of_squarefree
+#print axioms Char2Chowla.Part23a2.polarBilinMod_eq_pfModM0
+#print axioms Char2Chowla.Part23a2.partial_fraction_mod_M0_fibre_card_le
+#print axioms Char2Chowla.Part23a2.resInf_deriv_mul_sq
+#print axioms Char2Chowla.Part23a2.exists_sq_mod_squarefree
+#print axioms Char2Chowla.Part23a2.polarBilinMod_ker_exists_Z
+#print axioms Char2Chowla.Part23a2.polarBilinMod_all_c_kernel_moment_bound
+
+-- Part 23a3: Real-Exponent Divisor-Moment Bound Lemma 3.2 for Real A >= 1 (5 headline theorems -> 986 total)
+#print axioms Char2Chowla.Part23a3.binomPoly_mul_coeff_eq
+#print axioms Char2Chowla.Part23a3.prod_one_sub_irred_coeff_eq
+#print axioms Char2Chowla.Part23a3.sum_rpow_omega_monicDeg_le_risingBinom
+#print axioms Char2Chowla.Part23a3.risingBinom_le_exp_mul_rpow
+#print axioms Char2Chowla.Part23a3.sum_rpow_omega_monicDeg
+
+-- Part 23b1: Good-Fibre Cauchy-Schwarz Bound & Master Q(0)-Weighted Two-Term Bound (5 headline theorems -> 991 total)
+#print axioms Char2Chowla.Part23b1.isEvenCosetInvariant_univ
+#print axioms Char2Chowla.Part23b1.isEvenCosetInvariant_admissible
+#print axioms Char2Chowla.Part23b1.good_fibre_2s_sum_bound
+#print axioms Char2Chowla.Part23b1.sqfull_heavy_tail_count_bound
+#print axioms Char2Chowla.Part23b1.master_2s_q0_weighted_two_term_bound
+
+-- Part 23b2: Unconditional Theorem 1.3(i)-(ii) over (ZMod 2)[X] (7 headline theorems -> 998 total)
+#print axioms Char2Chowla.Part23b2.even_coset_invariant_sum_decomp_nonzero
+#print axioms Char2Chowla.Part23b2.family_Fmd_subfamily_card_exact
+#print axioms Char2Chowla.Part23b2.family_Fmd_subfamily_density_exact
+#print axioms Char2Chowla.Part23b2.theorem_1_3_ii_two_term
+#print axioms Char2Chowla.Part23b2.theorem_1_3_ii_single_term
+#print axioms Char2Chowla.Part23b2.theorem_1_3_i_exponential_saving
+#print axioms Char2Chowla.Part23b2.theorem_1_3_i_two_thirds
+
+-- Part 23b3: Unconditional Theorem 1.3(iii) Odd-Shift Dual F^{odd}_{m,d} (11 headline theorems -> 1009 total)
+#print axioms Char2Chowla.Part23b3.family_FmdOdd_card_exact
+#print axioms Char2Chowla.Part23b3.family_FmdOdd_subfamily_density_exact
+#print axioms Char2Chowla.Part23b3.isOddCosetInvariant_univ
+#print axioms Char2Chowla.Part23b3.isOddCosetInvariant_admissible
+#print axioms Char2Chowla.Part23b3.muZMod2_X_mul_eq_neg
+#print axioms Char2Chowla.Part23b3.muZMod2_X_mul_prod_even
+#print axioms Char2Chowla.Part23b3.odd_dual_mul_branch_decomp
+#print axioms Char2Chowla.Part23b3.odd_dual_div_branch_decomp
+#print axioms Char2Chowla.Part23b3.theorem_1_3_iii_odd_dual_two_term
+#print axioms Char2Chowla.Part23b3.theorem_1_3_iii_odd_dual_single_term
+#print axioms Char2Chowla.Part23b3.theorem_1_3_iii_odd_dual_exponential_saving
+
+-- Part 23c1: Unconditional Corollary 1.4(i) Admissible Density & Euler Product c_2(h) > 0 (5 headline theorems -> 1014 total)
+#print axioms Char2Chowla.Part23c1.singularTerm_abs_le
+#print axioms Char2Chowla.Part23c1.c2SingularSeries_eq_euler_limit
+#print axioms Char2Chowla.Part23c1.c2SingularSeries_pos
+#print axioms Char2Chowla.Part23c1.corollary_1_4_i_admissible_density
+#print axioms Char2Chowla.Part23c1.eventually_admissible_density_ge_half
+
+-- Part 23c2: Unconditional Corollary 1.4(ii)-(v) Rademacher Moments, Kurtosis, Antipodal & Sign Changes (11 headline theorems -> 1025 total)
+#print axioms Char2Chowla.Part23c2.evenMomentCoeff_eq_zero_of_two_mul_lt
+#print axioms Char2Chowla.Part23c2.corollary_1_4_ii_even_rademacher_moments
+#print axioms Char2Chowla.Part23c2.rademacherEvenMoment_one
+#print axioms Char2Chowla.Part23c2.rademacherEvenMoment_two
+#print axioms Char2Chowla.Part23c2.rademacherEvenMoment_one_two
+#print axioms Char2Chowla.Part23c2.corollary_1_4_ii_kurtosis_limit
+#print axioms Char2Chowla.Part23c2.corollary_1_4_iii_antipodal_equidistribution
+#print axioms Char2Chowla.Part23c2.corollary_1_4_iii_antipodal_realization_and_extremal
+#print axioms Char2Chowla.Part23c2.corollary_1_4_iv_sign_change_half
+#print axioms Char2Chowla.Part23c2.corollary_1_4_iv_mixed_sign_density
+#print axioms Char2Chowla.Part23c2.corollary_1_4_v_singleton_exact
