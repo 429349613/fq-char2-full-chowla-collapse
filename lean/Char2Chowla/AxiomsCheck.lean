@@ -927,3 +927,30 @@ axioms above.
 #print axioms Char2Chowla.Part19b.good_fibre_trichotomy
 #print axioms Char2Chowla.Part19b.theorem_A_full_space_even_zmod2_expOne
 #print axioms Char2Chowla.Part19b.theorem_A_full_space_even_deg_zmod2_expOne
+
+-- Part 20a1: Odd-Degree Frobenius Parametrization & Double-Frobenius CRT Localization (7 headline theorems -> 833 total)
+#print axioms Char2Chowla.Part20a1.fullSpaceCorr_odd_frobenius
+#print axioms Char2Chowla.Part20a1.abs_oddFibreSum_le_pow
+#print axioms Char2Chowla.Part20a1.odd_henselB_eq
+#print axioms Char2Chowla.Part20a1.odd_signedDisc_prod_eq_finite_place_mod8
+#print axioms Char2Chowla.Part20a1.odd_finite_place_euler_factor_bridge
+#print axioms Char2Chowla.Part20a1.odd_muZMod2_prod_eq_phiDF
+#print axioms Char2Chowla.Part20a1.odd_box_factorization_canonical
+
+-- Part 20a2: Odd-Degree Fibre van der Corput Inequality (6 headline theorems -> 839 total)
+#print axioms Char2Chowla.Part20a2.abs_oddCorrSum_le_pow
+#print axioms Char2Chowla.Part20a2.odd_fibre_vdc_cauchy_schwarz
+#print axioms Char2Chowla.Part20a2.abs_oddCorrSum_le_w8
+#print axioms Char2Chowla.Part20a2.card_oddBadShift_fiber_le
+#print axioms Char2Chowla.Part20a2.proposition_odd_fibre_vdc_sq
+#print axioms Char2Chowla.Part20a2.proposition_odd_fibre_vdc
+
+-- Part 20b: Case B Odd-Degree Exponent-1 Assembly & Combined All-Degree Square-Shift Theorem (8 headline theorems -> 847 total)
+#print axioms Char2Chowla.Part20b.proposition_odd_fibre_vdc
+#print axioms Char2Chowla.Part20b.odd_good_fibre_trichotomy
+#print axioms Char2Chowla.Part20b.odd_region_II_bound
+#print axioms Char2Chowla.Part20b.caseB_odd_fibre_l1_expOne
+#print axioms Char2Chowla.Part20b.theorem_B_full_space_odd_zmod2_expOne
+#print axioms Char2Chowla.Part20b.theorem_B_full_space_odd_deg_zmod2_expOne
+#print axioms Char2Chowla.Part20b.theorem_all_degree_square_shift_zmod2_expOne
+#print axioms Char2Chowla.Part20b.theorem_all_degree_square_shift_zmod2_expOne_all_pos

@@ -33,3 +33,6 @@ import Char2Chowla.Part18cFourNinthsTheorem
 import Char2Chowla.Part19aW8LocalBound
 import Char2Chowla.Part19b1FibreVdCProp3
 import Char2Chowla.Part19bFibreVdCExponentOne
+import Char2Chowla.Part20a1OddLocalization
+import Char2Chowla.Part20a2OddFibreVdC
+import Char2Chowla.Part20bCaseBAndAllDegExpOne
