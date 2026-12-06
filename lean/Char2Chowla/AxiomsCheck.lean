@@ -879,3 +879,51 @@ axioms above.
 #print axioms Char2Chowla.Part18c.theorem_1_1_full_space_even_zmod2_fourNinths
 #print axioms Char2Chowla.Part18c.theorem_1_1_full_space_even_deg_zmod2_fourNinths
 #print axioms Char2Chowla.Part18c.theorem_1_1_full_space_even_zmod2_fourNinths_two_m
+
+-- Part 19a: W(8) Local Walsh Bound for Shifted Double-Frobenius Product (28 headline theorems -> 812 total)
+#print axioms Char2Chowla.Part19a.rt2_sq
+#print axioms Char2Chowla.Part19a.rt4_pow_four
+#print axioms Char2Chowla.Part19a.rt8_pow_eight
+#print axioms Char2Chowla.Part19a.rt2_mul
+#print axioms Char2Chowla.Part19a.rt2_add
+#print axioms Char2Chowla.Part19a.rt2_ne_zero
+#print axioms Char2Chowla.Part19a.rt8_ne_zero
+#print axioms Char2Chowla.Part19a.tr_rt2
+#print axioms Char2Chowla.Part19a.tr_rt4
+#print axioms Char2Chowla.Part19a.tr_mul_sq
+#print axioms Char2Chowla.Part19a.tr_mul_pow_four
+#print axioms Char2Chowla.Part19a.card_filter_eval_eq_zero_le
+#print axioms Char2Chowla.Part19a.card_le_mul_of_fiber_bound
+#print axioms Char2Chowla.Part19a.chiXY_shift_hbar
+#print axioms Char2Chowla.Part19a.gXY_shift_hbar
+#print axioms Char2Chowla.Part19a.abs_walshShift_eq_abs_walshXY
+#print axioms Char2Chowla.Part19a.walshXY_abs_le_four_card_zero
+#print axioms Char2Chowla.Part19a.walshShift_abs_le_four_card
+#print axioms Char2Chowla.Part19a.linPoly_eq_prod
+#print axioms Char2Chowla.Part19a.linPoly_ne_zero_iff
+#print axioms Char2Chowla.Part19a.four_term_sheared_cube
+#print axioms Char2Chowla.Part19a.tr_mul_linPoly
+#print axioms Char2Chowla.Part19a.card_linAdj_cubic_le_twelve
+#print axioms Char2Chowla.Part19a.walshShift_abs_le_eight_card_generic
+#print axioms Char2Chowla.Part19a.walshShift_abs_le_eight_card
+#print axioms Char2Chowla.Part19a.chiPShift_modByMonic
+#print axioms Char2Chowla.Part19a.abs_chiPShift_le_one
+#print axioms Char2Chowla.Part19a.abs_localWalsh_chiPShift_le_eight
+
+-- Part 19b1: Fibre van der Corput (Proposition 3) & Divisor Moment at z = 5 (10 headline theorems -> 822 total)
+#print axioms Char2Chowla.Part19b1.fibreSum_cast_eq
+#print axioms Char2Chowla.Part19b1.abs_fibreSum_le_pow
+#print axioms Char2Chowla.Part19b1.abs_corrSum_le_pow
+#print axioms Char2Chowla.Part19b1.split_Fa_Fb_props
+#print axioms Char2Chowla.Part19b1.fibre_vdc_cauchy_schwarz
+#print axioms Char2Chowla.Part19b1.abs_corrSum_le_w8
+#print axioms Char2Chowla.Part19b1.card_badShift_fiber_le
+#print axioms Char2Chowla.Part19b1.proposition_3_fibre_vdc_sq
+#print axioms Char2Chowla.Part19b1.proposition_3_fibre_vdc
+#print axioms Char2Chowla.Part19b1.sum_five_pow_omega_monicDeg
+
+-- Part 19b: Section 5 Assembly & Unconditional Exponent 1 Theorem A (NO eps) (4 headline theorems -> 826 total)
+#print axioms Char2Chowla.Part19b.proposition_3_fibre_vdc
+#print axioms Char2Chowla.Part19b.good_fibre_trichotomy
+#print axioms Char2Chowla.Part19b.theorem_A_full_space_even_zmod2_expOne
+#print axioms Char2Chowla.Part19b.theorem_A_full_space_even_deg_zmod2_expOne

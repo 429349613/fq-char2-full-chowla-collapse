@@ -2416,6 +2416,7 @@ private theorem param_exp_bounds_oneThird (h₀ : (ZMod 2)[X]) {ε : ℝ} {m : �
   · exact le_trans (Nat.le_ceil _)
       (by exact_mod_cast le_trans (le_paramThresholdOneThird_exp49 h₀ ε) hm)
 
+set_option maxHeartbeats 400000 in
 /-- **All the asymptotic parameter inequalities for `h* = m / 8`.** -/
 private theorem param_facts_oneThird (h₀ : (ZMod 2)[X]) {ε : ℝ} (hε : 0 < ε) {m : ℕ}
     (hm : paramThresholdOneThird h₀ ε ≤ m) {R : ℝ} {y hstar K : ℕ}

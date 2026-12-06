@@ -30,3 +30,6 @@ import Char2Chowla.Part18b1OddDegFiveNinths
 import Char2Chowla.Part18b2OddDegFiveNinthsComplete
 import Char2Chowla.Part18b3EvenDegFiveNinths
 import Char2Chowla.Part18cFourNinthsTheorem
+import Char2Chowla.Part19aW8LocalBound
+import Char2Chowla.Part19b1FibreVdCProp3
+import Char2Chowla.Part19bFibreVdCExponentOne
