@@ -63,12 +63,12 @@
 
 \begin{abstract}
 We prove unconditional fixed-$q$ Chowla cancellation over polynomial rings $\Fq[T]$ of characteristic~$2$ for \emph{every} power of two $q = 2^r$ ($r \ge 1$), \emph{all the way down to the binary field $q = 2$}, using Witt-vector algebra, finite-field character sums, and elementary generating functions (with no $\ell$-adic cohomology or Weil--Deligne bounds for binary Chowla).
-Over the full space of monic polynomials $\M_n(\Fq)$ (for all even and odd degrees $n \to \infty$), we establish binary Chowla cancellation with explicit polynomial decay in the degree $n$, namely $O_{q, h, \varepsilon}(n^{-4/9 + \varepsilon})$, for every pure even shift $h = h_0^2$, every pure odd shift $h = T h_1^2$, and every affine translate $h(T + c)$ thereof---covering in particular \emph{every} nonzero shift of degree $\le 1$ (Theorem~\ref{thm:full-binary}).
-Assuming the post-shear reduction and local $L^\infty$ bound of Section~\ref{sec:full-space} for $2^d$-point hypercube spectra, we obtain for $4$-point parallelogram tuples $(0, \delta_1^2, \delta_2^2, (\delta_1 + \delta_2)^2)$ the full-space rate $O_{q, \bfh, \varepsilon}(n^{-65/108 + \varepsilon})$ (unconditionally $O_{q,\bfh,\varepsilon}(n^{-1/2+\varepsilon})$ modulo the local $L^\infty$ bound), extending to $2^d$-point square hypercubes at rate $O_{q, \mathcal{V}, \varepsilon}(n^{-(1 - c_d) + \varepsilon})$ with $c_2 = \frac{43}{108}$ and $c_3 = \frac{39299}{139968}$ (Theorem~\ref{thm:full-parallelogram}).
+Over the full space of monic polynomials $\M_n(\Fq)$ (for all even and odd degrees $n \to \infty$), we establish binary Chowla cancellation with explicit polynomial decay in the degree $n$: namely the optimal single-fibre exponent~$1$, $O_{q, h_0}(n^{-1})$ with no $\varepsilon$ loss, in Case~A ($n = 2m$ even, $h(T) = h_0(T+c)^2$), and $O_{q, h, \varepsilon}(n^{-4/9 + \varepsilon})$ in Cases~B--D (odd degree $n = 2m + 1$ and odd shifts $h(T) = (T + c) h_1(T + c)^2$), covering in particular \emph{every} nonzero shift of degree $\le 1$ (Theorem~\ref{thm:full-binary}).
+We obtain for $4$-point parallelogram tuples $(0, \delta_1^2, \delta_2^2, (\delta_1 + \delta_2)^2)$ the full-space rate $O_{q, \bfh, \varepsilon}(n^{-65/108 + \varepsilon})$, extending to $2^d$-point square hypercubes at rate $O_{q, \mathcal{V}, \varepsilon}(n^{-(1 - c_d) + \varepsilon})$ with $c_2 = \frac{43}{108}$ and $c_3 = \frac{39299}{139968}$ (Theorem~\ref{thm:full-parallelogram}); the proof rests on an unconditional post-shear reduction that evaluates the local $2^d$-point hypercube spectra in closed form and gives the local $L^\infty$ bound $\|g_P^{(d)}\|_\infty \le 2^{d+1}$, while the limiting constants $c_d$ ($d \ge 2$) use the function-field Chebotarev density theorem.
 On derivative-bounded Frobenius-split families $\cF_{m, \lfloor \theta m \rfloor}(\Fq)$ ($\theta \in (\tfrac{1}{2}, 1)$), we prove exponential saving $O_{q, \bfh, s}(m^{C_s} q^{-\min(\theta - 1/2, (1-\theta)/2) m})$ for \emph{all} even-order $2s$-point Chowla correlations down to $q = 2$ (Theorem~\ref{thm:2s-chowla}), yielding exact convergence of all $2r$-th moments to i.i.d.\ Rademacher moments and full $2^{-(L-1)}$ antipodal sign-pattern equidistribution on simultaneously squarefree tuples (Corollary~\ref{cor:rademacher}). The same theorem covers the polynomial-density subfamilies $\cF_{m, m-K}(\Fq)$, whose \emph{exact} density inside $\M_{2m}(\Fq)$ is $q^{\,1-K}$.
 
-The engine rests on three characteristic-$2$ algebraic discoveries: (i) a Witt--Hensel Frobenius-split quadratic collapse proving that every even-order $2s$-point M\"obius correlation along cosets $F_0 = R + F_1 Q$ collapses to an exact $\Ftwo$-quadratic function of $Q$ (whereas odd-order correlations retain a universal higher-degree infinity-place core); (ii) a Double-Frobenius localization reducing local $2$-point phases at every simple prime $P \parallel F_1$ to a pure cube law whose $2$D Walsh--Hadamard transform evaluates elementarily via cubic root counts, giving exact half-space annihilation, $|\widehat{\chi}_P(u, v)| \le 4 q_P$, and the exact mean $\E[g_P] \le \frac{5}{9} - \frac{1}{9q_P}$ via cubic Gauss and Jacobi sums; and (iii) a full-modulus smooth-factor $L^1$-Plancherel mechanism over $N = D_1 H$ combining Parseval--Cauchy--Schwarz at the squarefull part $H$ ($\sum_\zeta |\widehat{\chi}_H(\zeta)| \le q^{3\deg H}$) with a prime-dependent generating-function estimate, lifting the bulk exponent from $(1-c)/2$ to $1-c$.
-We also document honest scope boundaries (mixed degree-$\ge 2$ shifts, generic non-parallelogram $4$-point tuples, odd-order correlations, and Goldbach slices) and accompany the proofs with a pure-Python verification suite and a Lean~4.36 formalization. Lean~4.36 verifies $\NLean$ headline theorems across \texttt{Parts 1--18a} ($0$ \texttt{sorry}, standard axioms), including unconditional \texttt{hcos}-free Theorem~\ref{thm:2s-chowla}(i) over $\Ftwo[T]$ and unconditional even-degree $\Ftwo[T]$ Theorem~\ref{thm:full-binary} at the full-modulus Parseval $n^{-1/3+\varepsilon}$ rate (\texttt{Part18a}); the further upgrade to $4/9$ via Proposition~\ref{prop:exact-walsh-mean}, odd-degree/odd-shift/general-$q$ branches, and Theorem~\ref{thm:full-parallelogram} are proved in this manuscript and cross-checked in \texttt{python/}.
+The engine rests on four characteristic-$2$ algebraic discoveries: (i) a Witt--Hensel Frobenius-split quadratic collapse proving that every even-order $2s$-point M\"obius correlation along cosets $F_0 = R + F_1 Q$ collapses to an exact $\Ftwo$-quadratic function of $Q$ (whereas odd-order correlations retain a universal higher-degree infinity-place core); (ii) a Double-Frobenius localization reducing local $2$-point phases at every simple prime $P \parallel F_1$ to a pure cube law whose $2$D Walsh--Hadamard transform evaluates elementarily via cubic root counts, giving exact half-space annihilation, $|\widehat{\chi}_P(u, v)| \le 4 q_P$, and the exact mean $\E[g_P] \le \frac{5}{9} - \frac{1}{9q_P}$ via cubic Gauss and Jacobi sums; (iii) a full-modulus smooth-factor $L^1$-Plancherel mechanism over $N = D_1 H$ combining Parseval--Cauchy--Schwarz at the squarefull part $H$ ($\sum_\zeta |\widehat{\chi}_H(\zeta)| \le q^{3\deg H}$) with a prime-dependent generating-function estimate, lifting the bulk exponent from $(1-c)/2$ to $1-c$; and (iv) a fibrewise $q$-analogue of van der Corput's inequality paired with an elementary $8 q_P$ bound for shifted local characters, lifting Case~A unconditionally to $O_{q, h_0}(n^{-1})$.
+We also document honest scope boundaries (mixed degree-$\ge 2$ shifts, generic non-parallelogram $4$-point tuples, odd-order correlations, Goldbach slices, and the prime-fibre P\'olya--Vinogradov threshold for exponent~$1$) and accompany the proofs with a pure-Python verification suite and a Lean~4.36 formalization. Lean~4.36 verifies $\NLean$ headline theorems across \texttt{Parts 1--18c} ($0$ \texttt{sorry}, standard axioms), including unconditional \texttt{hcos}-free Theorem~\ref{thm:2s-chowla}(i) over $\Ftwo[T]$ (\texttt{Part15d}) and the unconditional case $n = 2m$, $h = h_0^2$ of Theorem~\ref{thm:full-binary} over $\Ftwo[T]$ at rate $n^{-4/9+\varepsilon}$ (\texttt{Part18c}); the further Case~A upgrade to exponent~$1$ via fibre van der Corput, the odd-degree, odd-shift and general-$q$ branches of Theorem~\ref{thm:full-binary}, and Theorem~\ref{thm:full-parallelogram} (including the post-shear reduction for hypercube spectra) are proved in prose in this manuscript and cross-checked in \texttt{python/}.
 \end{abstract}
 
 \maketitle
@@ -100,7 +100,7 @@ Every polynomial $F \in \Fq[T]$ admits a unique decomposition
 F(T) \;=\; F_0(T)^2 + T\, F_1(T)^2, \qquad F'(T) \;=\; F_1(T)^2,
 \end{equation}
 and because $\Fq$ is perfect, $F$ is squarefree if and only if $\gcd(F_0, F_1) = 1$.
-Analyzing the Stickelberger--Dal\'en--Swan--Berlekamp $2$-adic Witt discriminant~\cite{Stickelberger1897,Dalen1955,Swan1962,Berlekamp1976} along this Frobenius splitting reveals a striking algebraic collapse that yields unconditional fixed-$q$ Chowla theorems down to $q = 2$ by completely elementary arguments.
+Analyzing the Stickelberger--Dal\'en--Swan--Berlekamp $2$-adic Witt discriminant~\cite{Stickelberger1897,Dalen1955,Swan1962,Berlekamp1976} along this Frobenius splitting reveals a striking algebraic collapse that yields unconditional fixed-$q$ Chowla theorems down to $q = 2$ by elementary arguments (the hypercube limiting constants $c_d$, $d \ge 2$, of Theorem~\ref{thm:full-parallelogram} additionally use the function-field Chebotarev density theorem; Theorem~\ref{thm:full-binary} and its exponent-$1$ Case~A strengthening are completely elementary).
 
 \subsection{Main Full-Space Theorems over $\M_n(\Fq)$}
 
@@ -111,42 +111,54 @@ Let $q = 2^r$ ($r \ge 1$, including $q = 2$), let $\varepsilon > 0$, and let $h 
 h(T) \;=\; h_0(T + c)^2 \qquad \text{or} \qquad h(T) \;=\; (T + c)\, h_1(T + c)^2
 \]
 for some $c \in \Fq$ and nonzero $h_0, h_1 \in \Fq[T]$ (in particular, \emph{every} nonzero shift of degree $\le 1$, such as $h = 1, T, T + 1$ over $\Ftwo[T]$).
-Then for \emph{all} integers $n \to \infty$ (both even $n = 2m$ and odd $n = 2m + 1$),
+Then:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \emph{Case~A ($n = 2m$ even, pure even shift $h(T) = h_0(T + c)^2$):} There is a constant $C = C(q, h_0) > 0$ such that for every $m \ge 1$,
+\begin{equation}
+\label{eq:full-binary-exp1}
+\frac{1}{q^{2m}} \left|\sum_{F \in \M_{2m}(\Fq)} \mu(F)\,\mu\bigl(F + h_0(T+c)^2\bigr)\right| \;\le\; \frac{C}{m} \;\ll_{q, h_0}\; n^{-1},
+\end{equation}
+with no $\varepsilon$ loss.
+\item \emph{Cases~B--D (odd degree $n = 2m + 1$, or odd shifts $h(T) = (T+c) h_1(T+c)^2$):} For \emph{all} integers $n \to \infty$,
 \begin{equation}
 \label{eq:full-binary-bound}
 \frac{1}{q^n} \left|\sum_{F \in \M_n(\Fq)} \mu(F)\,\mu(F + h)\right| \;\ll_{q, h, \varepsilon}\; n^{-\frac{4}{9} + \varepsilon}.
 \end{equation}
+\end{enumerate}
 \end{theorem}
 
-\begin{remark}[Exponent progression, full-modulus Parseval, and decay scale]
-Since $|\M_n(\Fq)| = q^n$, a bound of shape $O(n^{-c+\varepsilon})$ is \emph{polynomial decay in the degree $n$} (logarithmic in the norm $q^n$, not power saving in $q^n$), whereas the fixed-derivative coset bound $O(m^{C_s} q^{-\delta(\theta) m})$ of Theorem~\ref{thm:2s-chowla}(i) is exponential in~$m$.
-For Theorem~\ref{thm:full-binary}, pure half-space Parseval Cauchy--Schwarz ($\E[g_P] < 1/\sqrt{2}$, Lemma~\ref{lem:local-l1}(iii)) and integrality-sharpened half-space Parseval ($\E[g_P] \le \frac{2}{3}(1 - q_P^{-1})$, Lemma~\ref{lem:local-l1}(iv)) give exponents $\frac{1 - 1/\sqrt{2}}{2} \approx 0.1464$ and $\frac{1}{6}$ under class decomposition modulo the squarefull part $H$ of $F_1$. Replacing class decomposition by full-modulus Parseval over $N = D_1 H$ (Section~\ref{sec:full-space}) doubles the exponent from $(1-c)/2$ to $1-c$ (lifting $1/6 \to 1/3$ using Lemma~\ref{lem:local-l1}(iv) alone), and the exact local Walsh mean $\E[g_P] \le \frac{5}{9} - \frac{1}{9q_P}$ of Proposition~\ref{prop:exact-walsh-mean} yields $1 - \frac{5}{9} = \frac{4}{9}$, summarized in Table~\ref{tab:exponents}.
+\begin{remark}[Exponent progression, full-modulus Parseval, fibre van der Corput, and decay scale]
+Since $|\M_n(\Fq)| = q^n$, bounds of shape $O(n^{-c+\varepsilon})$ or $O(n^{-1})$ are \emph{polynomial decay in the degree $n$} (logarithmic in the norm $q^n$, not power saving in $q^n$), whereas the fixed-derivative coset bound $O(m^{C_s} q^{-\delta(\theta) m})$ of Theorem~\ref{thm:2s-chowla}(i) is exponential in~$m$.
+For Theorem~\ref{thm:full-binary}, pure half-space Parseval Cauchy--Schwarz ($\E[g_P] < 1/\sqrt{2}$, Lemma~\ref{lem:local-l1}(iii)) and integrality-sharpened half-space Parseval ($\E[g_P] \le \frac{2}{3}(1 - q_P^{-1})$, Lemma~\ref{lem:local-l1}(iv)) give exponents $\frac{1 - 1/\sqrt{2}}{2} \approx 0.1464$ and $\frac{1}{6}$ under class decomposition modulo the squarefull part $H$ of $F_1$. Replacing class decomposition by full-modulus Parseval over $N = D_1 H$ (Section~\ref{sec:full-space}) doubles the exponent from $(1-c)/2$ to $1-c$ (lifting $1/6 \to 1/3$ using Lemma~\ref{lem:local-l1}(iv) alone), and the exact local Walsh mean $\E[g_P] \le \frac{5}{9} - \frac{1}{9q_P}$ of Proposition~\ref{prop:exact-walsh-mean} yields $1 - \frac{5}{9} = \frac{4}{9}$. In Case~A ($n = 2m$, $h = h_0(T+c)^2$), a fibrewise van der Corput step paired with the sharp $8 q_P$ shifted-character bound eliminates Proposition~\ref{prop:exact-walsh-mean} and Lemmas~\ref{lem:gen-fn}--\ref{lem:rankin-tail} and achieves exponent~$1$ ($O_{q, h_0}(n^{-1})$) with no $\varepsilon$ loss; see Table~\ref{tab:exponents}.
 \end{remark}
 
 \begin{table}[ht]
 \centering
-\caption{Exponents of $n^{-(\cdot)+\varepsilon}$ in Theorems~\ref{thm:full-binary} and~\ref{thm:full-parallelogram}: class decomposition mod $H$ ($(1-c)/2$) versus full-modulus Parseval ($1-c$). Theorem~\ref{thm:full-parallelogram} uses the post-shear reduction and local $L^\infty$ bound of Section~\ref{sec:full-space} (and Proposition~\ref{prop:hypercube-mean} for $c_d$).}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Exponents of $n^{-(\cdot)}$ in Theorems~\ref{thm:full-binary} and~\ref{thm:full-parallelogram}: class decomposition mod $H$ ($(1-c)/2$), full-modulus Parseval ($1-c$), and fibre van der Corput. Theorem~\ref{thm:full-parallelogram} uses the post-shear reduction of \S\ref{sec:full-space} and Proposition~\ref{prop:hypercube-mean} for $c_d$.}
 \label{tab:exponents}
 \begin{tabular}{@{}lllll@{}}
 \toprule
-Statement & Local constant $c$ & Source of $c$ & Class mod $H$, $\frac{1-c}{2}$ & Full-modulus Parseval, $1-c$ \\
+Statement & Local parameter & Source & Class mod $H$ & Full mod.\ / vdC \\
 \midrule
-Theorem~\ref{thm:full-binary} & $2^{-1/2} \approx 0.7071$ & Lemma~\ref{lem:local-l1}(iii) & $0.1464$ & $0.2929$ \\
-Theorem~\ref{thm:full-binary} & $2/3$ & Lemma~\ref{lem:local-l1}(iv) & $1/6$ & $1/3$ \\
-Theorem~\ref{thm:full-binary} & $5/9$ & Proposition~\ref{prop:exact-walsh-mean} & $2/9$ & $\mathbf{4/9}$ \\
+Thm~\ref{thm:full-binary} & $2^{-1/2} \approx 0.7071$ & Lem.~\ref{lem:local-l1}(iii) & $0.1464 - \varepsilon$ & $0.2929 - \varepsilon$ \\
+Thm~\ref{thm:full-binary} & $2/3$ & Lem.~\ref{lem:local-l1}(iv) & $1/6 - \varepsilon$ & $1/3 - \varepsilon$ \\
+Thm~\ref{thm:full-binary}(b) (B--D) & $5/9$ & Prop.~\ref{prop:exact-walsh-mean} & $2/9 - \varepsilon$ & $\mathbf{4/9 - \varepsilon}$ \\
+Thm~\ref{thm:full-binary}(a) (A) & $\|g_\delta\|_\infty \le 8 q_P$ & Lem.~\ref{lem:W8}, Prop.~\ref{prop:fibre-vdc} & --- & $\mathbf{1}$ (no $\varepsilon$) \\
 \midrule
-Theorem~\ref{thm:full-parallelogram}(i), $d = 2$ & $1/2$ & Cauchy--Schwarz & $1/4$ & $1/2$ \\
-Theorem~\ref{thm:full-parallelogram}(i), $d = 2$ & $c_2 = 43/108$ & Proposition~\ref{prop:hypercube-mean} & $65/216 \approx 0.3009$ & $\mathbf{65/108 \approx 0.6019}$ \\
-Theorem~\ref{thm:full-parallelogram}(ii), $d = 3$ & $2^{-3/2} \approx 0.3536$ & Cauchy--Schwarz & $0.3232$ & $0.6464$ \\
-Theorem~\ref{thm:full-parallelogram}(ii), $d = 3$ & $c_3 = 39299/139968$ & Proposition~\ref{prop:hypercube-mean} & $0.3596$ & $\mathbf{100669/139968 \approx 0.7192}$ \\
-Theorem~\ref{thm:full-parallelogram}(ii), any $d$ & $c_d$ & Proposition~\ref{prop:hypercube-mean} & $(1-c_d)/2$ & $\mathbf{1-c_d}$ \\
+Thm~\ref{thm:full-parallelogram}(i), $d = 2$ & $1/2$ & Cauchy--Schwarz & $1/4 - \varepsilon$ & $1/2 - \varepsilon$ \\
+Thm~\ref{thm:full-parallelogram}(i), $d = 2$ & $c_2 = 43/108$ & Prop.~\ref{prop:hypercube-mean} & $65/216 - \varepsilon$ & $\mathbf{65/108 - \varepsilon}$ \\
+Thm~\ref{thm:full-parallelogram}(ii), $d = 3$ & $2^{-3/2} \approx 0.3536$ & Cauchy--Schwarz & $0.3232 - \varepsilon$ & $0.6464 - \varepsilon$ \\
+Thm~\ref{thm:full-parallelogram}(ii), $d = 3$ & $c_3 = 39299/139968$ & Prop.~\ref{prop:hypercube-mean} & $0.3596 - \varepsilon$ & $\mathbf{100669/139968 - \varepsilon}$ \\
+Thm~\ref{thm:full-parallelogram}(ii), any $d$ & $c_d$ & Prop.~\ref{prop:hypercube-mean} & $(1-c_d)/2 - \varepsilon$ & $\mathbf{1-c_d - \varepsilon}$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\begin{theorem}[Full-space $4$-point parallelogram and $2^d$-hypercube Chowla down to $q = 2$]
+\begin{theorem}[Unconditional full-space $4$-point parallelogram and $2^d$-hypercube Chowla down to $q = 2$]
 \label{thm:full-parallelogram}
-Let $q = 2^r$ ($r \ge 1$, including $q = 2$) and $\varepsilon > 0$. Assume the post-shear reduction and local $L^\infty$ bound of Section~\ref{sec:full-space} (verified there for $d \ge 1$ under the linearized-shear coordinate change). Let $X_1, \dots, X_{2^d}$ be i.i.d.\ random variables taking values $0, 1, 3$ with probabilities $\frac{1}{3}, \frac{1}{2}, \frac{1}{6}$, and set
+Let $q = 2^r$ ($r \ge 1$, including $q = 2$) and $\varepsilon > 0$. Let $X_1, \dots, X_{2^d}$ be i.i.d.\ random variables taking values $0, 1, 3$ with probabilities $\frac{1}{3}, \frac{1}{2}, \frac{1}{6}$, and set
 \[
 c_d \;:=\; 2^{-d}\,\E\!\left|\sum_{i=1}^{2^d} X_i - 2^d\right| \qquad \Bigl(c_1 = \frac{5}{9},\quad c_2 = \frac{43}{108},\quad c_3 = \frac{39299}{139968},\quad c_d \sim \sqrt{2/\pi}\,2^{-d/2}\Bigr).
 \]
@@ -154,8 +166,9 @@ c_d \;:=\; 2^{-d}\,\E\!\left|\sum_{i=1}^{2^d} X_i - 2^d\right| \qquad \Bigl(c_1 
 \item For any $\Ftwo$-linearly independent polynomials $\delta_1, \delta_2 \in \Fq[T]$ (forming the $4$-point square parallelogram $\bfh = (0, \delta_1^2, \delta_2^2, (\delta_1 + \delta_2)^2)$, such as $(0, 1, T^2, T^2 + 1)$ over $\Ftwo[T]$) and all $n \to \infty$ (even and odd),
 \begin{equation}
 \label{eq:full-4pt-bound}
-\frac{1}{q^n} \left|\sum_{F \in \M_n(\Fq)} \mu(F)\,\mu(F + \delta_1^2)\,\mu(F + \delta_2^2)\,\mu\bigl(F + (\delta_1 + \delta_2)^2\bigr)\right| \;\ll_{q, \bfh, \varepsilon}\; n^{-\frac{65}{108} + \varepsilon} \qquad \Bigl(\frac{65}{108} = 1 - c_2 \approx 0.6019\Bigr).
+\frac{1}{q^n} \left|\sum_{F \in \M_n(\Fq)} \mu(F)\,\mu(F + \delta_1^2)\,\mu(F + \delta_2^2)\,\mu\bigl(F + (\delta_1 + \delta_2)^2\bigr)\right| \;\ll_{q, \bfh, \varepsilon}\; n^{-\frac{65}{108} + \varepsilon},
 \end{equation}
+where $\frac{65}{108} = 1 - c_2 \approx 0.6019$.
 \item More generally, for any $d$-dimensional $\Ftwo$-subspace $\mathcal{V} \subset \Fq[T]$ ($d \ge 1$, giving the $2^d$-point square hypercube $\{v^2 : v \in \mathcal{V}\}$) and all $n \to \infty$,
 \begin{equation}
 \label{eq:full-hypercube-bound}
@@ -263,7 +276,7 @@ We do \emph{not} claim an individual limit density for a single pattern $\bfeps$
 Section~\ref{sec:collapse} proves the Witt--Hensel Frobenius-split quadratic collapse for all even orders $2s$, the exact even/odd parity dichotomy, the partial-fraction root-count bound, and the classification of the $M_1 = 1$ rank-$0$ stratum.
 Section~\ref{sec:dickson-2s} proves the extended kernel-moment bound, Theorem~\ref{thm:2s-chowla}, and Corollary~\ref{cor:rademacher}.
 Section~\ref{sec:double-frob} establishes Double-Frobenius localization, the universal non-square shift shear, and the elementary exact $2$D Walsh--Hadamard cubic-root theorem.
-Section~\ref{sec:full-space} proves the smooth-factor $L^1$-Plancherel mechanism and Theorems~\ref{thm:full-binary} and~\ref{thm:full-parallelogram}.
+Section~\ref{sec:full-space} proves the exact local Walsh mean, the full-modulus Parseval mechanism, the fibre van der Corput Case~A exponent-$1$ bound, Theorem~\ref{thm:full-binary}, the post-shear reduction for hypercube spectra, and Theorem~\ref{thm:full-parallelogram}.
 Section~\ref{sec:boundaries} documents the honest scope boundaries and obstructions.
 Section~\ref{sec:verification} summarizes the pure-Python verification census and states precisely what the Lean~4.36 artefact does and does not certify.
 
@@ -699,7 +712,7 @@ In $E=W_3[T]/(A)$ the Hensel equation is $\widetilde S^2=-2A_1-4A_2$, and $\wide
 \frac{\bigl(\beta(F_0')^2+T(S')^2\bigr)T\bigl(F_0F_0'+a^2TSS'\bigr)}{F_0^2 S^2}\,dT\right)\pmod{2}.
 \]
 Replacing $S=F_1/a$ yields the numerator and denominator in the original coordinates: $(\beta(F_0')^2+T(S')^2)/S^2=((F_0')^2+T(F_1')^2)/F_1^2$, and $a^2SS'=F_1F_1'$. This explains why the local formula has no extra leading-coefficient term.
-At every $P^e \parallel F_1$, the cross-term $\Res_P\bigl((\frac{T F_0'}{F_0})^2 \frac{F_1'}{F_1} dT\bigr)$ and the $e_2(M_X)$ term $\Res_P\bigl(\frac{T F_0'}{F_0}\frac{F_1'}{F_1} dT\bigr)$ both vanish when $e$ is even and form $z^2 + z$ when $e$ is odd, cancelling identically under $\Tr_{\Fq/\Ftwo}$!
+At every $P^e \parallel F_1$, the cross-term $\Res_P\bigl((\frac{T F_0'}{F_0})^2 \frac{F_1'}{F_1} dT\bigr)$ and the $e_2(M_X)$ term $\Res_P\bigl(\frac{T F_0'}{F_0}\frac{F_1'}{F_1} dT\bigr)$ both vanish when $e$ is even and form $z^2 + z$ when $e$ is odd, cancelling identically under $\Tr_{\Fq/\Ftwo}$.
 Substituting $F_0 = A^2 + T B^2$, $F_0' = B^2$, $F_1' = D^2$ yields~\eqref{eq:local-res}, and $P^e \mid (A_1 - A_2) \implies P^{2e} \mid (A_1^2 - A_2^2)$ (formalized in \path{double_frobenius_congruence_lift}) proves CRT dependence solely on $(A \bmod P^e, B \bmod P^e)$.
 
 For~(i), $P \parallel F_1 \implies D \not\equiv 0 \pmod{P}$ and $\frac{1}{F_1^2} = \frac{1}{D^2}(\frac{1}{F_1})'$.
@@ -832,15 +845,15 @@ In particular, on the support half-space $S_P$, the law of $g_P$ converges to $(
 \end{proposition}
 
 \begin{proof}
-Set $\xi := D^{1/2}\eta^{-5/4} \in E^\times$ and $N_b(c) := \#\{t \in E : t^3 + b t^2 = c\}$. In Theorem~\ref{thm:walsh-cubic}(ii), writing $s := u h_{00} + v h_{01}$ and $\widetilde{w} := u \sigma^2 + v + h_{01}^2/(\eta D^2)$, the map $(u, v) \mapsto (\widetilde{w}, s)$ has determinant $\eta \neq 0$, and $\gamma \mapsto \gamma^2 + \gamma$ is $2$-to-$1$ onto $\{\Tr(s) = 0\}$. Rescaling $t \mapsto t$ via $b = \eta \widetilde{w}^{1/2} / (\eta^{5/4} D^{-1/2})$ and $c = \gamma D^{1/2}/\eta^{5/4}$ yields $q^2 \E[g_P] = \frac{1}{2}\sum_{b, c \in E} |N_b(c) + N_b(c + \xi) - 2|$. Since $\sum_c N_b(c) = q$ and $|x - 2| = x - 2 + 2(2 - x)_+$, we obtain $q^2 \E[g_P] = 2A + B$, where $A := \#\{(b, c) : N_b(c) + N_b(c + \xi) = 0\}$ and $B := \#\{(b, c) : N_b(c) + N_b(c + \xi) = 1\}$. Scaling $t \mapsto r t$ preserves the sum and replaces $\xi$ by $\xi/r^3$, so the distribution depends only on $q$ and $[\xi] \in E^\times/E^{\times 3}$; for $f$ even, $x^{1/2} = x^{2^{f-1}}$ ($2^{f-1} \equiv 2 \bmod 3$) and $x^{1/4} = x^{2^{f-2}}$ ($2^{f-2} \equiv 1 \bmod 3$) give $[\xi] = [\eta] - [D]$.
+Set $\xi := D^{1/2}\eta^{-5/4} \in E^\times$ and $N_b(c) := \#\{t \in E : t^3 + b t^2 = c\}$. In Theorem~\ref{thm:walsh-cubic}(ii), writing $s := u h_{00} + v h_{01}$ and $\widetilde{w} := u \sigma^2 + v + h_{01}^2/(\eta D^2)$, the map $(u, v) \mapsto (\widetilde{w}, s)$ has determinant $\eta \neq 0$, and $\gamma \mapsto \gamma^2 + \gamma$ is $2$-to-$1$ onto $\{\Tr(s) = 0\}$. Dividing $\widetilde{Z}_{u,v}(t) = \gamma$ by the leading coefficient $\eta^{5/4} D^{-1/2}$, i.e.\ putting $b := \eta \widetilde{w}^{1/2} / (\eta^{5/4} D^{-1/2})$ and $c := \gamma D^{1/2}/\eta^{5/4}$ (so that $(\gamma + 1) D^{1/2} / \eta^{5/4} = c + \xi$, and $(b, c)$ runs over $E^2$ as $(\widetilde{w}, \gamma)$ does), yields $q^2 \E[g_P] = \frac{1}{2}\sum_{b, c \in E} |N_b(c) + N_b(c + \xi) - 2|$. Since $\sum_c N_b(c) = q$ and $|x - 2| = x - 2 + 2(2 - x)_+$, we obtain $q^2 \E[g_P] = 2A + B$, where $A := \#\{(b, c) : N_b(c) + N_b(c + \xi) = 0\}$ and $B := \#\{(b, c) : N_b(c) + N_b(c + \xi) = 1\}$. Scaling $t \mapsto r t$ preserves the sum and replaces $\xi$ by $\xi/r^3$, so the distribution depends only on $q$ and $[\xi] \in E^\times/E^{\times 3}$; for $f$ even, $x^{1/2} = x^{2^{f-1}}$ ($2^{f-1} \equiv 2 \bmod 3$) and $x^{1/4} = x^{2^{f-2}}$ ($2^{f-2} \equiv 1 \bmod 3$) give $[\xi] = [\eta] - [D]$.
 
-For $c \neq 0$, $T^3 + b T^2 + c$ is separable and has $N_b(c) \in \{0, 1, 3\}$, while $N_b(0) = 2 - [b = 0]$. When $f$ is odd, $b \mapsto \xi' := \xi b^{-3}$ permutes $E^\times$, reducing $2A + B$ directly to pairs $(n(a), n(a + \xi'))$ ($a \neq a'$) for $n(a) := N_1(a)$, which takes $0, 1, 3$ on $(q+1)/3$, $(q-2)/2$, $(q-2)/6$ elements ($a \neq 0$) plus $n(0) = 2$, yielding $2Z(Z-1+O) = \frac{5}{9}(q+1)(q-2)$.
+For $c \neq 0$, $T^3 + b T^2 + c$ is separable and has $N_b(c) \in \{0, 1, 3\}$, while $N_b(0) = 2 - [b = 0]$. When $f$ is odd, put $n(a) := N_1(a)$; then $n(0) = 2$, and on $a \neq 0$ the function $n$ takes the values $0, 1, 3$ on $Z := \frac{q+1}{3}$, $O := \frac{q-2}{2}$ and $\frac{q-2}{6}$ elements. For $b \neq 0$, $t \mapsto b t$ gives $N_b(c) = n(c/b^3)$, and $b \mapsto \xi' := \xi b^{-3}$ permutes $E^\times$ (as $3 \nmid q - 1$), so over $b \neq 0$ the pair $(N_b(c), N_b(c + \xi))$ runs once over all pairs $(n(a), n(a'))$ with $a \neq a'$; for $b = 0$, $N_0 \equiv 1$ contributes to neither $A$ nor $B$. Hence $A = Z^2 - Z$, $B = 2 Z O$ and $2A + B = 2 Z(Z - 1 + O) = \frac{5}{9}(q+1)(q-2)$.
 
 For general $f$, put $N_1 := N_b(c)$, $N_2 := N_b(c + \xi)$, $(N)_k := N(N-1)\cdots(N-k+1)$, and $S_{ij} := \sum_{b,c\in E}(N_1)_i(N_2)_j$. On $\{0, 1, 3\}^2$ the polynomial identity
 \[
 2[N_1 = N_2 = 0] + [N_1 + N_2 = 1] \;=\; 2 - N_1 - N_2 + \frac{1}{6}\bigl((N_1)_2 + (N_2)_2 + (N_1)_2 N_2 + N_1(N_2)_2\bigr) - \frac{1}{9}(N_1)_2(N_2)_2
 \]
-holds identically (check the six unordered pairs in $\{0,1,3\}$). Using the pair parametrization $(\tau, s) \in E \times E^\times \mapsto (b, c) = (s + \tau + \tau^2/s, \tau^3 + b\tau^2)$ with fibres of size $(N_b(c))_2$, and writing $t' = \tau + u$, we get $F_b(\tau + u) + F_b(\tau) = \frac{u(u+s)}{s}(\tau^2 + s u)$, immediately giving $S_{00} = S_{10} = q^2$, $S_{20} = S_{11} = q(q-1)$, and $S_{21} = (q-1)(q-2)$. For $S_{22}$, separating $c + \xi = 0$ (whose $W := u^2 + s u$ count reduces to $\Lambda := \#\{x \in E^\times : \Tr(\xi x^3) = 0\} = \frac{q - 2 + \varpi G}{2}$ via Gauss/Jacobi sums~\cite{LidlNiederreiter1997}, where $|G|^2 = q$ and $G = -(-2)^{f/2}$ in the semiprimitive case $2 \equiv -1 \pmod 3$) and substituting $m = s W$ gives a quadratic-root indicator $\psi(R)$ multiplied by $\psi(\frac{m\xi}{(m+\xi)^2})$. Since $\frac{m\xi}{(m+\xi)^2} = x + x^2$ with $x = \frac{\xi}{m+\xi}$, the outer character is identically~$1$, leaving only twisted cubic Jacobi sums and giving $S_{22} = (q - 2)(q - 4) + \varpi(q - 2G)$. Subtracting the explicit line contributions on $c = 0$ and $c = \xi$ (where $\sum_b N_b(\xi) = q - 1$, $\sum_b (N_b(\xi))_2 = 2\Lambda$, and $N_0(\xi) \in \{1, 3\iota, 0\}$) proves part~(i); solving the $6 \times 6$ triangular moment system on $\{c \notin \{0, \xi\}\}$ for the joint counts $p(i, j) = p(j, i)$ ($i, j \in \{0, 1, 3\}$) and adding the lines yields part~(ii). Finally, using only $|G| = \sqrt{q}$, $\frac{5}{9}q^2 - (2A + B)$ equals $\frac{5q+10}{9}$, $\frac{7q+4+6G}{9} \ge \frac{7q - 6\sqrt{q} + 4}{9}$, and $\frac{4q-2-3G}{9} \ge \frac{4q - 3\sqrt{q} - 2}{9}$ in the three cases, each at least $q/9$ for all $q = 2^f \ge 2$ (and $q \ge 4$ when $f$ is even).
+holds identically (check the six unordered pairs in $\{0,1,3\}$). Using the pair parametrization $(\tau, s) \in E \times E^\times \mapsto (b, c) = (s + \tau + \tau^2/s, \tau^3 + b\tau^2)$ with fibres of size $(N_b(c))_2$, and writing $F_b(t) := t^3 + b t^2$ and $t' = \tau + u$, we get $F_b(\tau + u) + F_b(\tau) = \frac{u(u+s)}{s}(\tau^2 + s u)$, immediately giving $S_{00} = S_{10} = q^2$, $S_{20} = S_{11} = q(q-1)$, and $S_{21} = (q-1)(q-2)$. For $S_{22}$, separating $c + \xi = 0$ (whose $W := u^2 + s u$ count reduces to $\Lambda := \#\{x \in E^\times : \Tr(\xi x^3) = 0\} = \frac{q - 2 + \varpi G}{2}$ via Gauss/Jacobi sums~\cite{LidlNiederreiter1997}, where $|G|^2 = q$ and $G = -(-2)^{f/2}$ in the semiprimitive case $2 \equiv -1 \pmod 3$) while for $c + \xi \neq 0$ the number of further roots is $1 + \psi(R)$ with $R = (s\xi W + W^3)/(sW + \xi)^2$; after the substitution $m = sW$, $\psi(R) = \psi\!\bigl(\frac{m\xi}{(m+\xi)^2}\bigr)\psi\!\bigl(\frac{W^3}{(m+\xi)^2}\bigr)$. Since $\frac{m\xi}{(m+\xi)^2} = x + x^2$ with $x = \frac{\xi}{m+\xi}$, the outer character is identically~$1$, leaving only twisted cubic Jacobi sums and giving $S_{22} = (q - 2)(q - 4) + \varpi(q - 2G)$. Subtracting the explicit line contributions on $c = 0$ and $c = \xi$ (where $\sum_b N_b(\xi) = q - 1$, $\sum_b (N_b(\xi))_2 = 2\Lambda$, and $N_0(\xi) = \#\{t : t^3 = \xi\}$, which is $1$ for $f$ odd and $3\iota$ for $f$ even; the two lines also contribute $2(1-\iota)$ to $2A + B$ when $f$ is even from $b = 0$, $N_0(\xi) = 0$, and $0$ when $f$ is odd) proves part~(i); solving the $6 \times 6$ triangular moment system on $\{c \notin \{0, \xi\}\}$ for the joint counts $p(i, j) = p(j, i)$ ($i, j \in \{0, 1, 3\}$) and adding the lines yields part~(ii). Finally, using only $|G| = \sqrt{q}$, $\frac{5}{9}q^2 - (2A + B)$ equals $\frac{5q+10}{9}$, $\frac{7q+4+6G}{9} \ge \frac{7q - 6\sqrt{q} + 4}{9}$, and $\frac{4q-2-3G}{9} \ge \frac{4q - 3\sqrt{q} - 2}{9}$ in the three cases, each at least $q/9$ for all $q = 2^f \ge 2$ (and $q \ge 4$ when $f$ is even).
 \end{proof}
 
 \begin{lemma}[Prime-dependent generating-function bound for the smooth-factor average]
@@ -874,7 +887,7 @@ denote the squarefree product of \emph{all} small-degree prime factors of $F_1$ 
 \end{lemma}
 
 \begin{proof}
-Each squarefree $y$-smooth $D$ of degree $> L$ divides $q^{d - \deg D}$ elements of $\M_d(\Fq)$; applying Rankin's trick to $\sum_{\deg D > L} q^{-\deg D} \le e^{-\alpha L} \prod_{\deg P \le y} (1 + e^{\alpha \deg P} q^{-\deg P})$ and the prime-sum bound of Lemma~\ref{lem:gen-fn} yields the bound.
+Each squarefree $y$-smooth $D$ of degree $> L$ divides $q^{d - \deg D}$ elements of $\M_d(\Fq)$; applying Rankin's trick to $\sum_{\deg D > L} q^{-\deg D} \le e^{-\alpha L} \prod_{\deg P \le y} (1 + e^{\alpha \deg P} q^{-\deg P})$ and the prime-sum bound of Lemma~\ref{lem:gen-fn} (which holds for every $\alpha \in (0, 1]$: if $\alpha < 1/y$, every $j \le y$ lies in the range $j \le 1/\alpha$) yields the bound.
 \end{proof}
 
 \subsection{Full-Modulus Parseval in Region IV and Proof of Theorem~\ref{thm:full-binary}}
@@ -883,7 +896,7 @@ Rather than decomposing the box modulo the squarefull part $H$ of $F_1$ (which f
 
 \begin{lemma}[Full-modulus Fourier analysis and fibre bound]
 \label{lem:full-modulus-fibre}
-Let $q = 2^r$, $F_1 = c_0 M_1 H \in \Fq[T] \setminus \{0\}$ of degree $d \ge 1$ ($c_0 \in \Fq^\times$, $M_1$ monic squarefree, $H$ monic squarefull of degree $h$ with $\gcd(M_1, H) = 1$), and $h_0 \in \Fq[T] \setminus \{0\}$. Set $\mathcal{R} := \Fq[T]/(F_1)$, let $\lambda(z) \in \Fq$ be the $T^{-1}$-coefficient in the Laurent expansion of $z / F_1$ at infinity, and define $\langle x, y \rangle := \Tr_{\Fq/\Ftwo}\lambda(x y)$ on~$\mathcal{R}$. Then:
+Let $q = 2^r$, $F_1 = c_0 M_1 H \in \Fq[T] \setminus \{0\}$ of degree $d \ge 1$ ($c_0 \in \Fq^\times$, $M_1$ monic squarefree, $H$ monic squarefull of degree $h$ with $\gcd(M_1, H) = 1$), and $h_0 \in \Fq[T] \setminus \{0\}$. Set $\mathcal{R} := \Fq[T]/(F_1)$, let $\lambda(z) \in \Fq$ be the $T^{-1}$-coefficient in the Laurent expansion of $z / F_1$ at infinity, and define $\langle x, y \rangle := \Tr_{\Fq/\Ftwo}\lambda(x y)$ on~$\mathcal{R}$. For $x, \zeta \in \mathcal{R}^2$ put $e(x, \zeta) := (-1)^{\langle x_1, \zeta_1 \rangle + \langle x_2, \zeta_2 \rangle}$ and $\widehat{\varphi}(\zeta) := \sum_{x \in \mathcal{R}^2} \varphi(x) e(x, \zeta)$ for $\varphi \colon \mathcal{R}^2 \to \mathbb{C}$. For $P^e \parallel F_1$ let $\lambda_{P^e}$ be as in~\textup{(ii)} below, $\langle a, b \rangle_P := \Tr_{\Fq/\Ftwo} \lambda_{P^e}(ab)$ on $\mathcal{R}_{P^e} := \Fq[T]/(P^e)$, $e_P$ the analogous character on $\mathcal{R}_{P^e}^2$, and $\widehat{\chi}^{(P)}(\zeta) := \sum_{a \in \mathcal{R}_{P^e}^2} \chi(a) e_P(a, \zeta)$ for $\chi \colon \mathcal{R}_{P^e}^2 \to \mathbb{C}$. Then:
 \begin{enumerate}[label=\textup{(\roman*)}]
 \item $\langle \cdot, \cdot \rangle$ is a well-defined nondegenerate symmetric $\Ftwo$-bilinear form on $\mathcal{R}$ (explicitly accommodating non-monic $\mathrm{lc}(F_1) = c_0 \neq 1$), satisfying $V_j^\perp = V_{d - j}$ ($0 \le j \le d$) and $(\tau U)^\perp = \tau^{-1} U^\perp$ for any $\tau \in \mathcal{R}^\times$.
 \item Writing $\lambda_{P^e}(w)$ for the $T^{-1}$-coefficient of $w / P^e$ on $\mathcal{R}_{P^e} := \Fq[T]/(P^e)$ and $w_P := (F_1 / P^e)^{-1} \in \mathcal{R}_{P^e}^\times$, CRT partial fractions give $\langle x, y \rangle = \sum_{P^e \parallel F_1} \langle x_P, w_P y_P \rangle_P$. For any $\chi \colon \mathcal{R}_{P^e}^2 \to \mathbb{C}$ with $|\chi| \le 1$, Parseval and Cauchy--Schwarz give $\sum_{\zeta \in \mathcal{R}_{P^e}^2} |\widehat{\chi}^{(P)}(\zeta)| \le q_P^{3e}$ (with $\sum_{\zeta} |\widehat{\chi}^{(P)}(\zeta)| = q_P^3 \E[g_P]$ and $\sup |\widehat{\chi}^{(P)}| = \sup |\widehat{\chi}_P|$ when $e = 1$).
@@ -896,38 +909,44 @@ Let $q = 2^r$, $F_1 = c_0 M_1 H \in \Fq[T] \setminus \{0\}$ of degree $d \ge 1$ 
 \end{lemma}
 
 \begin{proof}
-For~(i), $\lambda$ vanishes on $F_1 \Fq[T]$; if $y \in \mathcal{R} \setminus \{0\}$ has degree $e < d$, then $x = T^{d - 1 - e}$ gives $\lambda(xy) = \mathrm{lc}(y)/\mathrm{lc}(F_1) \neq 0$, and $\Fq$-linearity gives $\Ftwo$-nondegeneracy. If $x \in V_j$ and $y \in V_{d-j}$ then $\deg(xy) \le d - 2$, so $\lambda(xy) = 0$ and $\dim V_j^\perp = d - j = \dim V_{d-j}$ forces equality. Part~(ii) follows by partial fractions $z / F_1 = g + \sum_{P^e \parallel F_1} r_P / P^e$ ($r_P \equiv w_P z \bmod P^e$), $2$D Parseval $\sum_\zeta |\widehat{\chi}^{(P)}(\zeta)|^2 = |\mathcal{R}_{P^e}|^2 \sum_a |\chi(a)|^2$, and Cauchy--Schwarz over the $q_P^{2e}$ frequencies; at $e = 1$, $\lambda_P = \Tr_{E/\Fq}(\theta_P \cdot)$ rescales frequencies by $\theta_P \in E^\times$.
+For~(i), $\lambda$ vanishes on $F_1 \Fq[T]$; if $y \in \mathcal{R} \setminus \{0\}$ has degree $e < d$, then $x = T^{d - 1 - e}$ gives $\lambda(xy) = \mathrm{lc}(y)/\mathrm{lc}(F_1) \neq 0$, and $\Fq$-linearity gives $\Ftwo$-nondegeneracy. If $x \in V_j$ and $y \in V_{d-j}$ then $\deg(xy) \le d - 2$, so $\lambda(xy) = 0$ and $\dim V_j^\perp = d - j = \dim V_{d-j}$ forces equality. Part~(ii) follows by partial fractions $z / F_1 = g + \sum_{P^e \parallel F_1} r_P / P^e$ ($r_P \equiv w_P z \bmod P^e$), $2$D Parseval $\sum_\zeta |\widehat{\chi}^{(P)}(\zeta)|^2 = |\mathcal{R}_{P^e}|^2 \sum_a |\chi(a)|^2$, and Cauchy--Schwarz over the $q_P^{2e}$ frequencies; at $e = 1$, $\lambda_P = \Tr_{E/\Fq}(\theta_P \cdot)$ rescales frequencies by $\theta_P \in E^\times$ (where $\theta_P$ is defined by $\lambda_P = \Tr_{E/\Fq}(\theta_P \cdot)$, which exists since $\lambda_P \neq 0$ and $E/\Fq$ is separable).
 
-For~(iii), $\deg N \le L_k$ implies $k \le m_B = \lfloor m/2 \rfloor$ and $m_A = \lceil m/2 \rceil \le d$, so $F_0 = A^2 + T B^2 \in \M_m(\Fq)$ reduces injectively into $\mathcal{R}^2$ onto $x_0 + U$ with $U := V_{m_A} \times V_{m_B}$, $|U| = q^m$. By Theorem~\ref{thm:double-frob}, Fourier inversion gives $|S(F_1; m)| \le q^{m - 2d} \sum_{\zeta \in U^\perp} |\widehat{f}(\zeta)|$, where $U^\perp = V_{d - m_A} \times V_{d - m_B}$ has size $q^{2d - m}$ and $\widehat{f}(\zeta) = \prod_{P^e \parallel F_1} \widehat{\chi}_{P^e}^{(P)}(w_P \zeta_P)$. Because $\deg N \le L_k = d - m_A \le d - m_B$, reduction modulo $N$ maps $U^\perp \to (\Fq[T]/N)^2$ surjectively with uniform fibres of size $|U^\perp| q^{-2\deg N}$. Bounding factors with $P \nmid N$ by their suprema ($\le 4 q_P$ on $D_2$, Theorem~\ref{thm:walsh-cubic}(iii); $\le q_P^2$ on $G_0$) and summing over $N$ via CRT gives
+For~(iii), $\deg N \le L_k$ implies $k \le m_B = \lfloor m/2 \rfloor$ and $m_A = \lceil m/2 \rceil \le d$, so $F_0 = A^2 + T B^2 \in \M_m(\Fq)$ reduces injectively into $\mathcal{R}^2$ onto $x_0 + U$ with $U := V_{m_A} \times V_{m_B}$, $|U| = q^m$ (here $x_0 := (\alpha_0, \beta_0) \bmod F_1$, where $F_0 \mapsto (A, B)$ maps $\M_m(\Fq)$ bijectively onto $(\alpha_0 + V_{m_A}) \times (\beta_0 + V_{m_B})$ with $(\alpha_0, \beta_0) = (T^{m/2}, 0)$ for $m$ even and $(0, T^{(m-1)/2})$ for $m$ odd); put $f(x) := \prod_{P^e \parallel F_1} \chi_{P^e, F_1, h_0}(x_{1, P}, x_{2, P})$ on $\mathcal{R}^2$, so that $S(F_1; m) = \sum_{x \in x_0 + U} f(x)$ by Theorem~\ref{thm:double-frob}. Fourier inversion gives $|S(F_1; m)| \le q^{m - 2d} \sum_{\zeta \in U^\perp} |\widehat{f}(\zeta)|$, where $U^\perp = V_{d - m_A} \times V_{d - m_B}$ has size $q^{2d - m}$ and $\widehat{f}(\zeta) = \prod_{P^e \parallel F_1} \widehat{\chi}_{P^e}^{(P)}(w_P \zeta_P)$. Because $\deg N \le L_k = d - m_A \le d - m_B$, reduction modulo $N$ maps $U^\perp \to (\Fq[T]/N)^2$ surjectively with uniform fibres of size $|U^\perp| q^{-2\deg N}$. Bounding factors with $P \nmid N$ by their suprema ($\le 4 q_P$ on $D_2$, Theorem~\ref{thm:walsh-cubic}(iii); $\le q_P^2$ on $G_0$) and summing over $N$ via CRT gives
 \[
-|S(F_1; m)| \;\le\; q^{-2\deg D_1 - 2h} \Bigl(\prod_{P \mid D_1} q_P^3 \E[g_P]\Bigr) \Bigl(\prod_{P^e \parallel H} q_P^{3e}\Bigr)\, 4^{\omega(D_2)} q^{\deg D_2}\, q^{2\deg G_0} \;=\; q^{\deg D_1 + \deg D_2 + \deg G_0 + h} q^{\deg G_0} 4^{\omega(D_2)} \prod_{P \mid D_1} \E[g_P],
+\begin{aligned}
+|S(F_1; m)| &\;\le\; q^{-2\deg D_1 - 2h} \Bigl(\prod_{P \mid D_1} q_P^3 \E[g_P]\Bigr) \Bigl(\prod_{P^e \parallel H} q_P^{3e}\Bigr)\, 4^{\omega(D_2)} q^{\deg D_2}\, q^{2\deg G_0} \\
+&\;=\; q^{\deg D_1 + \deg D_2 + \deg G_0 + h}\, q^{\deg G_0}\, 4^{\omega(D_2)} \prod_{P \mid D_1} \E[g_P],
+\end{aligned}
 \]
 using $q^{m - 2d}|U^\perp| = 1$ and $\deg D_1 + \deg D_2 + \deg G_0 + h = d$.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{thm:full-binary}]
+\begin{proof}[Proof of Theorem~\ref{thm:full-binary}(b) (and the $n^{-4/9+\varepsilon}$ bound in Cases~A--D)]
 By the $\mu$-preserving automorphism $T \mapsto T + c$, it suffices to treat $(n \in \{2m, 2m+1\}) \times (h \in \{h_0^2, T h_1^2\})$. Assume $\mathrm{Loc}(c, \kappa)$: $\E[g_P] \le c + \kappa q_P^{-1}$ for every simple good prime $P \parallel F_1$ ($P \nmid h_0$), with $c \in (0, 1)$ and $\kappa \ge 0$ (by Proposition~\ref{prop:exact-walsh-mean}, $c = \frac{5}{9}, \kappa = 0$ holds; by Lemma~\ref{lem:local-l1}(iv), $c = \frac{2}{3}, \kappa = 0$ holds). Put $c_P := \min(c + \kappa q_P^{-1}, 1) \ge \E[g_P]$.
 
-\emph{Case A ($n = 2m$, $h = h_0^2$).}
+\emph{Case A ($n = 2m$, $h = h_0^2$; $4/9$ route, upgraded to $n^{-1}$ in Subsection~\ref{subsec:caseA-exp1}).}
 Fix $\varepsilon \in (0, 1)$, set $\varepsilon_0 := \frac{\varepsilon}{2\ln 4}$, $R := \varepsilon_0 \ln m$, $y := \lfloor m/R \rfloor$, $\alpha := \frac{\ln R}{y}$, $K_0 := \lceil 2 \log_q m \rceil$, and the \emph{linear} cutoff $h_* := \lfloor m/8 \rfloor$ (so $4^R = m^{\varepsilon/2}$). For $m \ge m_0(q, h_0, \varepsilon)$ large enough, $\alpha \in [1/y, 1]$, $y \ge m/(2R)$, $2K_0 + \deg h_0 \le m$ (giving $k \le d - \deg h_0$), $L_k - h_* \ge 0.36 m$, $d - h \ge 0.86 m$, and $\varepsilon_0(0.36 \ln R - e) \ge 3$. Partition $F_1 \in V_m$ into:
 \begin{itemize}[leftmargin=1.5em]
 \item \emph{Region~0 ($F_1 = 0$):} $F = F_0^2$ has $\deg F_0 = m \ge 1$, so $\mu(F) = 0$ identically (contribution $0$).
 \item \emph{Region~I ($F_1 \neq 0$, $k := m - \deg F_1 > K_0$):} At most $q^{m - K_0}$ choices of $F_1$ with $|S| \le q^m$ contribute $\le q^{-K_0} \le m^{-2}$.
 \item \emph{Region~II ($1 \le k \le K_0$, $h := \deg H > h_*$):} Writing $H = U^2 V^3$ with $V$ squarefree gives $\#\{H \in \M_h : H \text{ sqfull}\} \le C_{\mathrm{sf}} q^{h/2}$ ($C_{\mathrm{sf}} := (1 - q^{-1/2})^{-1}$), so there are $\le (q - 1) C_{\mathrm{sf}} q^{h/2} q^{d - h}$ choices of $F_1$; with $|S| \le q^m$ the normalized contribution is $\le C_{\mathrm{sf}}^2 q^{-(h_*+1)/2} \le C_{\mathrm{sf}}^2 q^{-m/16}$.
 \item \emph{Region~III ($1 \le k \le K_0$, $h \le h_*$, $\deg D_{\mathrm{sm}}^{\mathrm{all}}(F_1) > L_k - h_*$):} Applying Lemma~\ref{lem:rankin-tail} to monic $F_1 / c_0$ with $L = L_k - h_* \ge 0.36 m$ bounds the proportion by $e^e m \exp(-0.36 R \ln R + e R) \le e^e m^{-2}$, contributing $\le e^e m^{-2}$.
-\item \emph{Region~IV ($1 \le k \le K_0$, $h \le h_*$, $\deg D_{\mathrm{sm}}^{\mathrm{all}}(F_1) \le L_k - h_*$):} Here $D_1 \mid D_{\mathrm{sm}}^{\mathrm{all}}(F_1)$ implies $\deg(D_1 H) \le (L_k - h_*) + h_* = L_k$, so Lemma~\ref{lem:full-modulus-fibre}(iii) applies, while $\omega(D_2) < R \implies 4^{\omega(D_2)} \le m^{\varepsilon/2}$. Replacing squarefree $M_1$ coprime to $H$ by all $M \in \M_{d-h}$ (since the weight $\prod_{P \mid M,\, P \nmid h_0,\, \deg P \le y} c_P \ge 0$ is multiplicative on all~$M$) gives
+\item \emph{Region~IV ($1 \le k \le K_0$, $h \le h_*$, $\deg D_{\mathrm{sm}}^{\mathrm{all}}(F_1) \le L_k - h_*$):} Write $M_1 = G_0 D_1 D_2$ with $G_0 := \gcd(M_1, h_0)$, $D_1 := \prod_{P \mid M_1,\, P \nmid h_0,\, \deg P \le y} P$ and $D_2 := \prod_{P \mid M_1,\, P \nmid h_0,\, \deg P > y} P$. Every prime of $D_2$ has degree $\ge y + 1 > m/R$ and $\deg D_2 < m$, so $\omega(D_2) < R$. Here $D_1 \mid D_{\mathrm{sm}}^{\mathrm{all}}(F_1)$ implies $\deg(D_1 H) \le (L_k - h_*) + h_* = L_k$, so Lemma~\ref{lem:full-modulus-fibre}(iii) applies, while $\omega(D_2) < R \implies 4^{\omega(D_2)} \le m^{\varepsilon/2}$. Define $\mathcal{E}_n := \E_{M \in \M_n(\Fq)}\bigl[\prod_{P \mid M,\, P \nmid h_0,\, \deg P \le y} c_P\bigr]$ and write $\mathcal{E}_{d-h}, \mathcal{E}_{m-h}$. Replacing squarefree $M_1$ coprime to $H$ by all $M \in \M_{d-h}$ (since the weight $\prod_{P \mid M,\, P \nmid h_0,\, \deg P \le y} c_P \ge 0$ is multiplicative on all~$M$) gives
 \[
-\text{Contrib.\ IV} \;\le\; q^{-2m} \sum_{k=1}^{K_0} \sum_{h=0}^{h_*} (q - 1) C_{\mathrm{sf}} q^{h/2} q^{d - h} \E_{d-h} \cdot q^{d + \deg h_0} m^{\varepsilon/2} \;=\; (q-1) C_{\mathrm{sf}} q^{\deg h_0} m^{\varepsilon/2} \sum_{k=1}^{K_0} q^{-2k} \sum_{h=0}^{h_*} q^{-h/2} \E_{d-h}.
+\begin{aligned}
+\text{Contrib.\ IV} &\;\le\; q^{-2m} \sum_{k=1}^{K_0} \sum_{h=0}^{h_*} (q - 1) C_{\mathrm{sf}} q^{h/2} q^{d - h} \mathcal{E}_{d-h} \cdot q^{d + \deg h_0} m^{\varepsilon/2} \\
+&\;=\; (q-1) C_{\mathrm{sf}} q^{\deg h_0} m^{\varepsilon/2} \sum_{k=1}^{K_0} q^{-2k} \sum_{h=0}^{h_*} q^{-h/2} \mathcal{E}_{d-h}.
+\end{aligned}
 \]
-Note the sign flip in the $H$-exponent: Region~IV now carries $q^{-h/2}$ instead of $q^{+h/2}$ (so the $h$-sum converges unconditionally!). By Lemma~\ref{lem:gen-fn} with $d_1 = d - h \ge 0.86 m$ and the RIII bound, $\E_{d-h} \le K_1 y^{-(1-c)} + e^e m^{-2}$, yielding $\text{Contrib.\ IV} \ll_{q, h_0, c, \kappa, \varepsilon} m^{-(1 - c) + \varepsilon}$.
+Note the sign flip in the $H$-exponent: Region~IV now carries $q^{-h/2}$ instead of $q^{+h/2}$ (so the $h$-sum converges). By Lemma~\ref{lem:gen-fn} with $d_1 = d - h \ge 0.86 m$ and the RIII bound, $\mathcal{E}_{d-h} \le K_1 y^{-(1-c)} + e^e m^{-2}$, yielding $\text{Contrib.\ IV} \ll_{q, h_0, c, \kappa, \varepsilon} m^{-(1 - c) + \varepsilon}$.
 \end{itemize}
 Combining Regions 0--IV with $c = 5/9, \kappa = 0$ proves Case~A with rate $O_{q, h_0, \varepsilon}(m^{-4/9 + \varepsilon})$.
 
 \emph{Case B ($n = 2m + 1$, $h = h_0^2$).}
-Write $F = F_0^2 + T F_1^2 \in \M_{2m+1}(\Fq)$ with $F_1 \in \M_m(\Fq)$ ($d = m$) and $F_0 = A^2 + T B^2 \in V_{m+1}$. The linear box is $U' := V_{m'_A} \times V_{m'_B}$ with $m'_A = \lfloor m/2 \rfloor + 1$, $m'_B = \lceil m/2 \rceil$, $|U'| = q^{m+1}$, and surjectivity threshold $L' := \min(m - m'_A, m - m'_B) = \lceil m/2 \rceil - 1$ (\path{odd_degree_box_dimensions}). Since $|U'||U'^\perp| = q^{m+1} q^{2m - (m+1)} = |\mathcal{R}|^2$ and the odd-degree branch of Theorem~\ref{thm:double-frob} needs only $\deg h_0 < m$ (no $k$-restriction, Region~I empty), Lemma~\ref{lem:full-modulus-fibre}(iii) holds with $L'$ in place of $L_k$, yielding $|S_{\mathrm{odd}}(F_1)| \le q^m q^{\deg G_0} 4^{\omega(D_2)} \prod_{P \mid D_1} \E[g_P]$ whenever $\deg(D_1 H) \le L'$. Under normalization $q^{-(2m+1)}$, RII contributes $\le C_{\mathrm{sf}}^2 q^{-m/16}$, RIII (cutoff $L' - h_* \ge 0.36m$) contributes $\le e^e m^{-2}$, and RIV contributes $q^{-2m-1} \sum_{h \le h_*} C_{\mathrm{sf}} q^{h/2} q^{m-h} \E_{m-h} q^{m+\deg h_0} m^{\varepsilon/2} \le C_{\mathrm{sf}}^2 q^{\deg h_0 - 1} m^{\varepsilon/2}(K_1 y^{-(1-c)} + e^e m^{-2})$, giving $O_{q, h_0, \varepsilon}(m^{-4/9 + \varepsilon})$.
+Write $F = F_0^2 + T F_1^2 \in \M_{2m+1}(\Fq)$ with $F_1 \in \M_m(\Fq)$ ($d = m$) and $F_0 = A^2 + T B^2 \in V_{m+1}$. The linear box is $U' := V_{m'_A} \times V_{m'_B}$ with $m'_A = \lfloor m/2 \rfloor + 1$, $m'_B = \lceil m/2 \rceil$, $|U'| = q^{m+1}$, and surjectivity threshold $L' := \min(m - m'_A, m - m'_B) = \lceil m/2 \rceil - 1$ (\path{odd_degree_box_dimensions}). Since $|U'||U'^\perp| = q^{m+1} q^{2m - (m+1)} = |\mathcal{R}|^2$ and the odd-degree branch of Theorem~\ref{thm:double-frob} needs only $\deg h_0 < m$ (no $k$-restriction, Region~I empty), Lemma~\ref{lem:full-modulus-fibre}(iii) holds with $L'$ in place of $L_k$, yielding $|S_{\mathrm{odd}}(F_1)| \le q^m q^{\deg G_0} 4^{\omega(D_2)} \prod_{P \mid D_1} \E[g_P]$ whenever $\deg(D_1 H) \le L'$. Under normalization $q^{-(2m+1)}$, RII contributes $\le C_{\mathrm{sf}}^2 q^{-m/16}$, RIII (cutoff $L' - h_* \ge 0.36m$) contributes $\le e^e m^{-2}$, and RIV contributes $q^{-2m-1} \sum_{h \le h_*} C_{\mathrm{sf}} q^{h/2} q^{m-h} \mathcal{E}_{m-h} q^{m+\deg h_0} m^{\varepsilon/2} \le C_{\mathrm{sf}}^2 q^{\deg h_0 - 1} m^{\varepsilon/2}(K_1 y^{-(1-c)} + e^e m^{-2})$, giving $O_{q, h_0, \varepsilon}(m^{-4/9 + \varepsilon})$.
 
 \emph{Restricted boxes and Cases C, D ($h = T h_1^2$).}
-Suppose $T \nmid F_1$ and the $A$-range is restricted by $A(0) = a_0$ ($a_0 \in \Fq$). Putting $U_T := T V_{m_A - 1} \times V_{m_B}$ (and $m'_A - 1$ in Case~B), since $T \in \mathcal{R}^\times$, Lemma~\ref{lem:full-modulus-fibre}(i) gives $U_T^\perp = T^{-1} V_{d - m_A + 1} \times V_{d - m_B}$, so $|U_T||U_T^\perp| = |\mathcal{R}|^2$ and reduction modulo $N$ remains surjective onto $(\Fq[T]/N)^2$ whenever $\deg N \le L_k$ (resp.\ $L'$); thus~\eqref{eq:full-modulus-fibre} holds verbatim! Now split $F = F_0^2 + T F_1^2$:
+Suppose $T \nmid F_1$ and the $A$-range is restricted by $A(0) = a_0$ ($a_0 \in \Fq$). Putting $U_T := T V_{m_A - 1} \times V_{m_B}$ (and $m'_A - 1$ in Case~B), since $T \in \mathcal{R}^\times$, Lemma~\ref{lem:full-modulus-fibre}(i) gives $U_T^\perp = T^{-1} V_{d - m_A + 1} \times V_{d - m_B}$, so $|U_T||U_T^\perp| = |\mathcal{R}|^2$ and reduction modulo $N$ remains surjective onto $(\Fq[T]/N)^2$ whenever $\deg N \le L_k$ (resp.\ $L'$); thus~\eqref{eq:full-modulus-fibre} holds verbatim. Now split $F = F_0^2 + T F_1^2$:
 \begin{itemize}[leftmargin=1.5em]
 \item If $T \nmid F_0$, then $\mu(F)\mu(F + T h_1^2) = \mu(F^\sharp)\mu(F^\sharp + (T h_1)^2)$ where $F^\sharp := T F = (T F_1)^2 + T F_0^2$ has $A^\sharp(0) = 0$ and derivative part $F_1^\sharp = F_0$ with $T \nmid F_1^\sharp$---an instance of Case~A (parameter $m+1$) in Case~C ($n=2m+1$), or Case~B (parameter $m$) in Case~D ($n=2m$).
 \item If $F_0 = T G_0$, then $F = T(F_1^2 + T G_0^2)$ and $F + T h_1^2 = T((F_1 + h_1)^2 + T G_0^2)$, so $\mu(F)\mu(F + T h_1^2) = \mathbf{1}[F_1(0) \notin \{0, h_1(0)\}]\,\mu(F^*)\mu(F^* + h_1^2)$ for $F^* := F_1^2 + T G_0^2$ (automatic when $T \mid G_0$, and a union of $\le q$ conditions $A^*(0) = a_0$ when $T \nmid G_0$)---an instance of Case~A (parameter $m$) in Case~C, or Case~B (parameter $m-1$) in Case~D.
@@ -935,24 +954,247 @@ Suppose $T \nmid F_1$ and the $A$-range is restricted by $A(0) = a_0$ ($a_0 \in 
 Because $T \nmid F_1^{\mathrm{target}}$ whenever a restriction is active, the restricted-box bound applies in Region~IV, Regions~I--III only tighten, and summing over $\le q$ choices of $a_0$ (with $q^{\pm 1}$ normalization ratios) leaves the rate $O_{q, h_1, \varepsilon}(n^{-4/9 + \varepsilon})$ unchanged. Applying $T \mapsto T + c'$ covers $(T + c') h_1(T + c')^2$.
 \end{proof}
 
-\begin{remark}[Single-fibre $L^1$ ceiling]
-Without exploiting cross-$F_1$ cancellation in $\sum_{F_1} S(F_1; m)$, substituting the exact asymptotics $\E[g_P] = \frac{5}{9} - \frac{\beta_P}{q_P} + O(q_P^{-3/2})$ ($\beta_P \in \{\frac{5}{9}, \frac{7}{9}, \frac{4}{9}\}$) prime by prime alters Lemma~\ref{lem:gen-fn} only by a convergent constant factor, so $1 - \frac{5}{9} = \frac{4}{9}$ is the natural limit of the single-fibre $L^1$ method.
+\begin{remark}[Limit of the $L^1$ bound]
+\label{rem:single-fibre-limit}
+Substituting the exact asymptotics $\E[g_P] = \frac{5}{9} - \frac{\beta_P}{q_P} + O(q_P^{-3/2})$ ($\beta_P \in \{\frac{5}{9}, \frac{7}{9}, \frac{4}{9}\}$) prime by prime alters Lemma~\ref{lem:gen-fn} only by a convergent constant factor, so $1 - \frac{5}{9} = \frac{4}{9}$ appears to be the limit of bounds of the form~\eqref{eq:full-modulus-fibre} (a heuristic remark, not used anywhere). It is not a limit for bounds of single fibres: a van der Corput step inside each fibre gives $n^{-1}$ in Case~A, proved unconditionally below.
 \end{remark}
 
-\subsection{Hypercube Spectra and Proof of Theorem~\ref{thm:full-parallelogram}}
+\subsection{Exponent $1$ in Case~A via Fibre van der Corput}
+\label{subsec:caseA-exp1}
 
-Let $\mathcal{V} \subset \Fq[T]$ be a $d$-dimensional $\Ftwo$-subspace ($N_V := 2^d$), and write
+We now prove Theorem~\ref{thm:full-binary}(a) ($O_{q, h_0}(n^{-1})$ with no $\varepsilon$ loss in Case~A, $n = 2m$, $h = h_0(T+c)^2$). Notably, the proof uses only Double-Frobenius localization (Theorem~\ref{thm:double-frob}) and the pure cube law~\eqref{eq:pure-cube}, together with Lemma~\ref{lem:full-modulus-fibre}(i)--(ii), and does not require Proposition~\ref{prop:exact-walsh-mean} or Lemmas~\ref{lem:gen-fn}--\ref{lem:rankin-tail}.
+
+Let $P$ be a good simple prime of $F_1$, with $E := \Fq[T]/(P)$, $q_P := |E| = q^{\deg P}$, $\psi(z) := (-1)^{\Tr_{E/\Ftwo}(z)}$, $\sigma := T^{1/4} \bmod P$, $D \in E^\times$, $h_{00}, h_{01}, \eta := h_{00} + \sigma^2 h_{01} \neq 0$, and $\chi_P = \chi_{P, F_1, h_0}$ as in~\eqref{eq:pure-cube}, and set $\bar{h} := (h_{00}, h_{01}) \bmod P \in E^2 \setminus \{0\}$. For $\delta = (\delta_1, \delta_2) \in E^2$, define the shifted local character
+\[
+g_\delta(a) \;:=\; \chi_P(a)\,\chi_P(a + \delta) \quad (a \in E^2), \qquad \widehat{g_\delta}(\zeta) \;:=\; \sum_{a \in E^2} g_\delta(a)\,\psi(\zeta \cdot a),
+\]
+where $\zeta \cdot a := \zeta_1 a_1 + \zeta_2 a_2$ and $\delta_u := \delta_1 + \sigma^2 \delta_2$.
+
+\begin{lemma}[Shifted local character bound $W(8)$]
+\label{lem:W8}
+For every $\delta \in E^2 \setminus \{0, \bar{h}\}$, $\max_\zeta |\widehat{g_\delta}(\zeta)| \le 8 q_P$. If moreover $\delta_u \in \{0, \eta\}$, then $\max_\zeta |\widehat{g_\delta}(\zeta)| \le 4 q_P$. For $\delta \in \{0, \bar{h}\}$ only the trivial bound $|\widehat{g_\delta}| \le q_P^2$ holds. The statement holds for arbitrary $\sigma \in E$, $D \in E^\times$, and $h_{00}, h_{01} \in E$ with $\eta \neq 0$.
+\end{lemma}
+
+\begin{proof}
+Use the affine bijection $x = a_1 + \sigma^2 a_2$, $y = a_2 + \sigma D$ on $E^2$. A translation $a \mapsto a + s$ becomes $(x, y) \mapsto (x + s_1 + \sigma^2 s_2, y + s_2)$, so $\bar{h} \mapsto (\eta, h_{01})$ and $\delta \mapsto (\delta_u, \delta_2)$. In these coordinates $\Phi_0 = y^3 / (D^2 x)$, and $\chi_P(a + \bar{h}) = \chi_P(a)$, including the zero set $x \in \{0, \eta\}$. Since $\zeta_1 a_1 + \zeta_2 a_2 = \zeta_1 x + w(y + \sigma D)$ with $w := \zeta_1 \sigma^2 + \zeta_2$, a frequency $\zeta$ gives the linear phase $\Tr_{E/\Ftwo}(\zeta_1 x + w y)$ plus a constant.
+
+\emph{Case $\delta_u \notin \{0, \eta\}$.} Then $V_\delta := \{0, \eta, \delta_u, \delta_u + \eta\}$ is a $2$-dimensional $\Ftwo$-subspace of~$E$. Let $\lambda(X) = c_0 X + c_1 X^2$ be the unique $\Ftwo$-linear polynomial with $\lambda(\eta) = h_{01}$ and $\lambda(\delta_u) = \delta_2$; the determinant of this system is $\eta \delta_u(\eta + \delta_u) \neq 0$. The four translates of $\chi_P$ entering $g_\delta$ are translations by $(v, \lambda(v))$, $v \in V_\delta$. Hence $g_\delta = 0$ on $x \in V_\delta$, and $g_\delta = \psi(\Psi)$ on $x \notin V_\delta$, with $\Psi = D^{-2} \sum_{v \in V_\delta} (y + \lambda(v))^3/(x + v)$. The shear $y = z + \lambda(x)$ gives $y + \lambda(v) = z + \lambda(x + v)$. Put $L(X) := \prod_{v \in V_\delta}(X + v) = X^4 + \ell_1 X^2 + \ell_0 X$, where $\ell_0 = \eta \delta_u(\eta + \delta_u) \neq 0$. For $x \notin V_\delta$ we have $\sum_v (x + v)^j = 0$ for $j = 0, 1, 2, 4$, $\sum_v (x + v)^3 = \ell_0$, $\sum_v (x + v)^5 = \sum_v v^5$ (since $(x + v)^5 = (x^4 + v^4)(x + v)$), and $\sum_v (x + v)^{-1} = \ell_0 / L(x)$. Expanding $(z + \lambda(X))^3/X$ with $\lambda(X)/X = c_0 + c_1 X$ gives
+\[
+\Psi \;=\; \frac{\ell_0}{D^2}\,\frac{z^3}{L(x)} + \frac{c_1^2 \ell_0}{D^2}\, z + k_0, \qquad k_0 \in E \text{ independent of } (x, z).
+\]
+Since $\Tr(w \lambda(x)) = \Tr((w c_0 + (w c_1)^{1/2}) x)$, the linear phase becomes $\Tr(\widetilde{u} x + \widetilde{w} z)$ plus a constant, with $\widetilde{u} = \zeta_1 + w c_0 + (w c_1)^{1/2}$ and $\widetilde{w} = w + c_1^2 \ell_0 D^{-2}$; the map $(\zeta_1, \zeta_2) \mapsto (\widetilde{u}, \widetilde{w})$ is a bijection. For $x \notin V_\delta$ substitute $z = t^8 L(x)$ ($t \in E$, a bijection). With $\gamma := \ell_0/D^2$,
+\[
+\Tr\!\left(\gamma \frac{z^3}{L(x)} + \widetilde{w} z\right) \;=\; \Tr\bigl(Y(t) L(x)\bigr) \;=\; \Tr\bigl(L^*(Y(t))\, x\bigr),
+\]
+where $Y(t) := \gamma^{1/2} t^{12} + \widetilde{w} t^8 = (\gamma^{1/8} t^3 + \widetilde{w}^{1/4} t^2)^4$ and $L^*(Y) = \ell_0 Y + (\ell_1 Y)^{1/2} + Y^{1/4}$ is the trace adjoint of~$L$; $\operatorname{Im} L^* = V_\delta^\perp$ and $|\ker L^*| = 4$. Summing first over $x \notin V_\delta$ and then over $t \in E$,
+\[
+|\widehat{g_\delta}(\zeta)| \;=\; q_P \bigl|\#\{t \in E : L^*(Y(t)) = \widetilde{u}\} - 4\bigr| \cdot \mathbf{1}[\widetilde{u} \in V_\delta^\perp].
+\]
+The equation $L^*(Y) = \widetilde{u}$ has at most $4$ solutions $Y$. Each $Y = s^4$ gives the cubic equation $\gamma^{1/8} t^3 + \widetilde{w}^{1/4} t^2 = s$ with at most $3$ roots. So the count lies in $[0, 12]$ and $|\widehat{g_\delta}(\zeta)| \le 8 q_P$.
+
+\emph{Case $\delta_u = 0$, $\delta_2 = s \neq 0$.} For fixed $x \notin \{0, \eta\}$ we have $y^3 + (y + s)^3 = s y^2 + s^2 y + s^3$ and $\Tr(\gamma' y^2) = \Tr(\gamma'^{1/2} y)$. So the phase of $g_\delta$ is $\Tr(\beta(x) y) + c(x)$, with
+\[
+\beta(x) \;=\; (s/D^2)^{1/2}\bigl(x^{-1/2} + (x + \eta)^{-1/2}\bigr) + (s^2/D^2)\bigl(x^{-1} + (x + \eta)^{-1}\bigr).
+\]
+Summing over $y \in E$ gives $|\widehat{g_\delta}(\zeta)| \le q_P \#\{x \notin \{0, \eta\} : \beta(x) = w\}$. With $v = x^{1/2}$, $e = \eta^{1/2}$, and $W = 1/(v(v + e))$, we get $\beta = (s/D^2)^{1/2} e W + (s^2/D^2) e^2 W^2$, a quadratic in $W$ with leading coefficient $s^2 e^2 / D^2 \neq 0$. It has at most $2$ roots, none equal to $0$, and each gives at most $2$ values of $v$. Hence $|\widehat{g_\delta}(\zeta)| \le 4 q_P$.
+
+\emph{Case $\delta_u = \eta$, $\delta \neq \bar{h}$.} By $\bar{h}$-invariance $g_\delta = g_{\delta + \bar{h}}$, and $\delta + \bar{h}$ has $u$-component $0$ and second component $\delta_2 + h_{01} \neq 0$, which is the previous case.
+
+\emph{Small fields.} For $q_P \le 4$ the lemma is trivial: if $q_P = 2$ then $\{0, \eta\} = E$ and $\chi_P \equiv 0$; if $q_P = 4$, then $V_\delta = E$ in the first case so $g_\delta \equiv 0$, and in the other cases $|\widehat{g_\delta}| \le \#\supp g_\delta \le 2 q_P$.
+\end{proof}
+
+\begin{proposition}[Fibre van der Corput bound]
+\label{prop:fibre-vdc}
+Let $1 \le k := m - d \le d - \deg h_0$, and write $F_1 = F_a F_b$ with $\gcd(F_a, F_b) = 1$, where $F_b$ is a monic squarefree product of distinct good simple primes of $F_1$ (the leading scalar $c_0$ is placed in $F_a$). Put $d_a := \deg F_a$, $d_b := \deg F_b$, $\omega_b := \omega(F_b)$, and assume $d_b \ge m_A := \lceil m/2 \rceil$. Then $d_a \le m_B - k$ ($m_B := \lfloor m/2 \rfloor$), and
+\[
+|S(F_1; m)|^2 \;\le\; 2 \cdot 16^{\omega_b}\, q^{2m - k - d_a} + 2 \cdot 24^{\omega_b}\, q^{m + 2 d_a}.
+\]
+Consequently,
+\[
+|S(F_1; m)| \;\le\; 2 \cdot 24^{\omega_b / 2}\, q^m \Bigl(q^{-(k + d_a)/2} + q^{-(m - 2 d_a)/2}\Bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+Since $d = d_a + d_b$, $d_a = d - d_b \le m - k - m_A = m_B - k$.
+
+\emph{Step 1 (localization).} Since $1 \le k \le d - \deg h_0$ and $d \ge d_b \ge m_A$, Theorem~\ref{thm:double-frob} and the box bijection $F_0 \mapsto (A, B)$ of Lemma~\ref{lem:full-modulus-fibre}(iii) give $S(F_1; m) = \sum_{x \in x_0 + U} f(x)$ with $f = f_a f_b$, where $f_a := \prod_{P^e \parallel F_a} \chi_{P^e}$ and $f_b := \prod_{P \mid F_b} \chi_P$. By CRT, $f_a$ depends only on $x \bmod F_a$, $f_b$ depends only on $x \bmod F_b$, and $|f_a| \le 1$.
+
+\emph{Step 2 (shifts).} Put $\mathcal{T} := V_{m_A - d_a} \times V_{m_B - d_a}$ (both indices are $\ge k \ge 1$) and $Y := F_a \mathcal{T} \subseteq U$, so $|Y| = |\mathcal{T}| = q^{m - 2 d_a}$. The box $x_0 + U$ is invariant under translation by $Y$, and $f_a(x + y) = f_a(x)$ for $y \in Y$. Hence $S = |Y|^{-1} \sum_{x \in x_0 + U} f_a(x) \sum_{y \in Y} f_b(x + y)$. Cauchy--Schwarz with $\sum_x |f_a(x)|^2 \le |U|$, followed by the substitution $x \mapsto x + y$, yields
+\[
+|S|^2 \;\le\; \frac{|U|}{|Y|} \sum_{\delta \in Y} C(\delta), \qquad C(\delta) \;:=\; \sum_{x \in x_0 + U} f_b(x)\,f_b(x + \delta).
+\]
+
+\emph{Step 3 (completion modulo $F_b$).} The function $G_\delta(x) := f_b(x) f_b(x + \delta) = \prod_{P \mid F_b} g_{P, \delta_P}(x \bmod P)$ depends only on $x \bmod F_b$, where $\delta_P := \delta \bmod P$ and $g_{P, \delta_P}$ is as in Lemma~\ref{lem:W8}. Since $d_b \ge m_A \ge m_B$, reduction modulo $F_b$ is injective on $U$; its image is an $\Fq$-subspace of $\mathcal{R}_{F_b}^2$ with annihilator $V_{d_b - m_A} \times V_{d_b - m_B}$ by Lemma~\ref{lem:full-modulus-fibre}(i). By Fourier inversion on $\mathcal{R}_{F_b}^2$ together with Lemma~\ref{lem:full-modulus-fibre}(ii) and Lemma~\ref{lem:W8},
+\[
+|C(\delta)| \;\le\; \max_\zeta |\widehat{G_\delta}(\zeta)| \;=\; \prod_{P \mid F_b} \max_\zeta |\widehat{g_{P, \delta_P}}(\zeta)| \;\le\; 8^{\omega_b}\, q^{d_b}\, q^{\deg \Gamma_t}.
+\]
+Here $\delta = F_a t$ with $t \in \mathcal{T}$, $\tau := F_a^{-1} \bar{h} \bmod F_b$ (componentwise), and $\Gamma_t := \prod \{P \mid F_b : t \equiv 0 \text{ or } t \equiv \tau \pmod{P}\}$: indeed $\delta_P = 0 \iff t \equiv 0$ and $\delta_P = \bar{h} \iff t \equiv \tau \pmod{P}$, at which primes we use $q_P^2$, and elsewhere $8 q_P$. We also have the trivial bound $|C(\delta)| \le |U| = q^m$.
+
+\emph{Step 4 (counting).} For $Q \mid F_b$ let $N(Q) := \#\{t \in \mathcal{T} : Q \mid \Gamma_t\}$. The condition $Q \mid \Gamma_t$ places $t \bmod Q$ in a set of $2^{\omega(Q)}$ classes of $(\Fq[T]/Q)^2$. Write $\mathcal{T} = V_\alpha \times V_\beta$ with $\alpha = m_A - d_a$, $\beta = m_B - d_a$, so $\alpha - \beta \in \{0, 1\}$. A residue class mod $Q$ contains $q^{\alpha - \deg Q}$ elements of $V_\alpha$ if $\alpha \ge \deg Q$, and at most $1$ otherwise; if $\alpha \ge \deg Q > \beta$ then $\alpha = \deg Q$. Hence every class contains at most $\max(|\mathcal{T}| q^{-2\deg Q}, 1)$ elements of $\mathcal{T}$, so
+\[
+N(Q) \;\le\; 2^{\omega(Q)}\bigl(|\mathcal{T}|\, q^{-2\deg Q} + 1\bigr).
+\]
+Put $\Delta := m - d_b = k + d_a \ge 1$ and $\Pi := \prod_{P \mid F_b}(1 + 2/q_P) \le 2^{\omega_b}$. Since $\Gamma_t$ is squarefree, $q^{\deg \Gamma_t} = \sum_{Q \mid \Gamma_t} \prod_{P \mid Q}(q_P - 1) \le \sum_{Q \mid \Gamma_t} q^{\deg Q}$, whence
+\[
+\sum_{t : \deg \Gamma_t \le \Delta} q^{\deg \Gamma_t} \;\le\; \sum_{Q \mid F_b,\, \deg Q \le \Delta} q^{\deg Q} N(Q) \;\le\; |\mathcal{T}|\, \Pi + 3^{\omega_b} q^{\Delta},
+\]
+and since each $t$ has exactly one $\Gamma_t$,
+\[
+\#\{t \in \mathcal{T} : \deg \Gamma_t > \Delta\} \;\le\; \sum_{Q \mid F_b,\, \deg Q > \Delta} N(Q) \;\le\; |\mathcal{T}|\, q^{-\Delta} \Pi + 3^{\omega_b}.
+\]
+Combining with Step 3 and $d_b + \Delta = m$ gives
+\[
+\sum_{\delta \in Y} |C(\delta)| \;\le\; 8^{\omega_b} q^{d_b}\bigl(|\mathcal{T}|\Pi + 3^{\omega_b} q^\Delta\bigr) + q^m\bigl(|\mathcal{T}| q^{-\Delta} \Pi + 3^{\omega_b}\bigr) \;\le\; 2 \cdot 8^{\omega_b} \Pi\, q^{d_b} |\mathcal{T}| + 2 \cdot 24^{\omega_b} q^m.
+\]
+Multiplying by $|U|/|Y| = q^{2d_a}$ and using $8^{\omega_b}\Pi \le 16^{\omega_b}$, $q^{2d_a}|\mathcal{T}| = q^m$, and $m + d_b = 2m - k - d_a$ yields the first inequality; the second follows from $\sqrt{a + b} \le \sqrt{a} + \sqrt{b}$ and $\sqrt{2} \cdot 16^{\omega_b/2} \le 2 \cdot 24^{\omega_b/2}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:full-binary}(a) (exponent $1$ in Case~A)]
+By $T \mapsto T + c$ it suffices to take $h = h_0^2$. For $m \ge 2$ define
+\[
+K_0 \;:=\; \lceil 2\log_q m \rceil, \qquad h_* \;:=\; \lfloor m/8 \rfloor, \qquad j_0 \;:=\; \lceil 12 \log_q m \rceil, \qquad \Lambda \;:=\; m_B - K_0 - j_0.
+\]
+Choose $m_0 = m_0(q, h_0)$ large enough that for all $m \ge m_0$: \textup{(C1)} $2K_0 + \deg h_0 \le m$ (so $1 \le k \le K_0 \implies k \le d - \deg h_0$); \textup{(C2)} $h_* + \deg h_0 < \Lambda$; \textup{(C3)} $m \ge 16$ and $3(\Lambda - j_0 + 1) > m - 1$ (in particular $j_0 < m/12 + 1 \le m/3$ and $\Lambda - j_0 \ge m/4$); \textup{(C4)} $m - K_0 - j_0 \ge m/2$; and \textup{(C5)} $j_0 \le \Lambda$. For $m < m_0$ we have $q^{-2m}|\sum \mu(F)\mu(F + h_0^2)| \le 1 \le m_0 / m$.
+
+Assume $m \ge m_0$. As in Case~A above, Region~0 ($F_1 = 0$) contributes $0$, Region~I ($k > K_0$) contributes at most $q^{-K_0} \le m^{-2}$, and Region~II ($1 \le k \le K_0$, $h > h_*$) contributes at most $C_{\mathrm{sf}}^2 q^{-m/16}$ (all independent of $\varepsilon$). For the remaining range $1 \le k \le K_0$ and $h \le h_*$, condition~\textup{(C1)} ensures Theorem~\ref{thm:double-frob} applies. Put $F_G := c_0 H G_0$; then $\deg F_G \le h_* + \deg h_0 < \Lambda$ by~\textup{(C2)}. Let $p_1, \dots, p_s$ be the good simple primes of $F_1$, ordered by $\deg p_1 \le \dots \le \deg p_s$, and put $s_i := \deg(F_G p_1 \cdots p_i)$ for $0 \le i \le s$, so $s_0 < \Lambda$ and $s_s = d \ge m - K_0 > \Lambda$.
+
+\emph{Case~(i): some $s_i \in [j_0, \Lambda]$.} Put $F_a := F_G p_1 \cdots p_i$ and $F_b := p_{i+1} \cdots p_s$. Then $d_a = s_i \in [j_0, \Lambda]$, $d_b = d - d_a \ge m - K_0 - \Lambda = m_A + j_0$, and $m - 2 d_a \ge m - 2\Lambda \ge 2 K_0 + 2 j_0$. Proposition~\ref{prop:fibre-vdc} gives $|S(F_1; m)| \le 4 \cdot 24^{\omega_b/2} q^{m - j_0/2}$ with $\omega_b \le \omega(F_1)$. Since $z^{\omega(F)} \le \tau_z(F)$ for real $z \ge 1$ (where $\tau_z(P^e) = \binom{z+e-1}{e} \ge z$ and $\sum_{F \in \M_d} \tau_z(F) = q^d \binom{d+z-1}{d}$), taking $z = \sqrt{24}$ and using $q^{-j_0/2} \le m^{-6}$ bounds the total Case~(i) contribution by
+\[
+\frac{1}{q^{2m}} \sum_{k=1}^{K_0} (q - 1) q^{m - k} \binom{m + \sqrt{24} - 1}{m} 4 q^{m - j_0/2} \;\ll\; m^{\sqrt{24} - 1}\, m^{-6} \;\le\; m^{-2}.
+\]
+
+\emph{Case~(ii): no $s_i$ lies in $[j_0, \Lambda]$.} Then $s_0 < j_0$. Let $i^*$ be the least index with $s_{i^*} \ge j_0$; then $s_{i^*} > \Lambda$. Put $R := F_G p_1 \cdots p_{i^* - 1}$, so $i := \deg R = s_{i^* - 1} < j_0$. Every subsequent prime has degree $> \Lambda - \deg R \ge \Lambda - j_0 + 1$, so~\textup{(C3)} implies that at most two such primes fit into degree $d < m$.
+\begin{itemize}[leftmargin=1.5em]
+\item \emph{Subcase~(ii-a): $F_1 = R P$ with one prime $P$ ($\deg P = d - i$).} Applying Proposition~\ref{prop:fibre-vdc} with $F_a = R$, $F_b = P$, $\omega_b = 1$ (since $d_b = d - i \ge m - K_0 - j_0 \ge m_A$ by~\textup{(C4)}, and $i < j_0 \le m/3 \implies m - 2i \ge i$) gives $|S(F_1; m)| \le 2\sqrt{24}\, q^m(q^{-(k+i)/2} + q^{-(m-2i)/2}) \le 20\, q^m q^{-i/2}$. For fixed $k$ and $i$ there are at most $(q - 1) q^i I_q(d - i) \le (q - 1) q^d / (d - i)$ such $F_1$, and $d - i \ge m/2$ by~\textup{(C4)}. Using $(q - 1)\sum_{k \ge 1} q^{-k} = 1$, their normalized contribution is at most
+\[
+20(q - 1) \sum_{k \ge 1} q^{-k} \sum_{i \ge 0} \frac{q^{-i/2}}{d - i} \;\le\; \frac{40}{(1 - q^{-1/2})\, m}.
+\]
+\item \emph{Subcase~(ii-b): $F_1 = R P_1 P_2$ with two primes.} Both prime degrees lie in $(\Lambda - i, d - \Lambda)$, so $\deg P_1$ lies in an interval of length at most $2K_0 + 3j_0 + 1$, and both have degree $\ge \Lambda - i \ge m/4$. Hence there are at most $\sum_{i < j_0} (q - 1) q^i (2K_0 + 3j_0 + 1) q^{d - i} (4/m)^2$ such $F_1$; with $|S| \le q^m$ they contribute at most $16 j_0 (2K_0 + 3j_0 + 1) m^{-2} \ll (\log m)^2 m^{-2}$.
+\end{itemize}
+Summing Regions~0--II and Cases~(i), (ii-a), (ii-b) yields $q^{-2m} |\sum_{F \in \M_{2m}(\Fq)} \mu(F)\mu(F + h_0^2)| \ll_{q, h_0} m^{-1}$, establishing Theorem~\ref{thm:full-binary}(a).
+\end{proof}
+
+\subsection{Hypercube Spectra and Unconditional Proof of Theorem~\ref{thm:full-parallelogram}}
+
+Let $\mathcal{V} \subset \Fq[T]$ be a $d$-dimensional $\Ftwo$-subspace ($d \ge 1$, $N := N_V := 2^d$), and write
 \[
 S_{\mathcal{V}}(F_1; m) \;:=\; \sum_{F_0 \in \M_m(\Fq)} \prod_{v \in \mathcal{V}} \mu\bigl((F_0 + v)^2 + T F_1^2\bigr).
 \]
-For a good simple prime $P \parallel F_1$ with $P \nmid \prod_{v \neq 0} v$, let $V \subset E := \mathbb{F}_{q_P}$ be the image of $\{v_0 + \sigma^2 v_1 : v = v_0^2 + T v_1^2 \in \mathcal{V}\}$ ($|V| = N_V$), put $L_V(X) := \prod_{\eta \in V}(X + \eta) = \sum_{j=0}^d \ell_j X^{2^j}$ ($\ell_d = 1, \ell_0 \neq 0$), and $L_V^*(Y) := \sum_{j=0}^d (\ell_j Y)^{2^{-j}}$ (trace adjoint $\Tr(Y L_V(x)) = \Tr(L_V^*(Y) x)$). Let $\chi_P^{\mathcal{V}}(a, b) := (-1)^{\sum_{v \in \mathcal{V}} \psi_{P, F_1}(a + v_0, b + v_1)}$ (zero-extended) and $g_P^{(d)}(u, v) := |\widehat{\chi}_P^{\mathcal{V}}(u, v)| / q_P$.
+Fix a good simple prime $P$ for $\mathcal{V}$: $P \parallel F_1$ and $P \nmid \prod_{\nu \in \mathcal{V} \setminus \{0\}} \nu$. Set $E := \Fq[T]/(P)$, $q_P := |E| = q^{\deg P}$, $\Tr := \Tr_{E/\Ftwo}$, $\psi(x) := (-1)^{\Tr x}$, and $\sigma := T^{1/4} \bmod P$; write $F_1 = C^2 + T D^2$ (with $D \not\equiv 0 \pmod{P}$). To avoid clashing with the frequency variable~$v$, write elements of $\mathcal{V}$ as $\nu = \nu_0^2 + T \nu_1^2$. Since the Frobenius-split map $\nu \mapsto (\nu_0, \nu_1)$ is $\Ftwo$-linear, set
+\[
+\eta_\nu \;:=\; \nu_0 + \sigma^2 \nu_1, \qquad r_\nu \;:=\; \nu_0 \bmod P, \qquad s_\nu \;:=\; \nu_1 \bmod P \qquad (\text{in } E).
+\]
+Then $\eta_\nu^2 \equiv \nu \pmod{P}$, so $\eta_\nu = 0 \iff P \mid \nu$. Thus $\nu \mapsto \eta_\nu$ is injective on $\mathcal{V}$, and $V := \{\eta_\nu : \nu \in \mathcal{V}\}$ is a $d$-dimensional $\Ftwo$-subspace of $E$ (in particular $N \le q_P$). For $\eta = \eta_\nu \in V$ write $s(\eta) := s_\nu$ and $r(\eta) := r_\nu$; these maps $V \to E$ are $\Ftwo$-linear and satisfy
+\begin{equation}
+\label{eq:r-s-eta}
+r(\eta) + \sigma^2 s(\eta) \;=\; \eta \qquad (\eta \in V).
+\end{equation}
+For $a, b \in E$, define the zero-extended local hypercube character $\chi_P^{\mathcal{V}}(a, b) := \prod_{\nu \in \mathcal{V}'} \chi_P^{(\delta_1)}(a + r_\nu, b + s_\nu)$ (where $\delta_1 \in \mathcal{V} \setminus \{0\}$ and $\mathcal{V} = \mathcal{V}' \sqcup (\mathcal{V}' + \delta_1)$), its $2$D Walsh--Hadamard transform $\widehat{\chi}^{(d)}(u, v) := \widehat{\chi}_P^{\mathcal{V}}(u, v) := \sum_{a, b \in E} \chi_P^{\mathcal{V}}(a, b)\,\psi(u a + v b)$, and $g_P^{(d)}(u, v) := |\widehat{\chi}^{(d)}(u, v)| / q_P$.
+
+\begin{lemma}[Local hypercube character]
+\label{lem:hypercube-char}
+For $(a, b) \in E^2$ put $x := a + \sigma^2 b$. Then
+\[
+\chi_P^{\mathcal{V}}(a, b) \;=\;
+\begin{cases}
+0, & x \in V, \\[3pt]
+\psi\!\left(\displaystyle\sum_{\eta \in V} \frac{(b + s(\eta) + \sigma D)^3}{D^2 (x + \eta)}\right), & x \notin V.
+\end{cases}
+\]
+\end{lemma}
+
+\begin{proof}
+By Theorem~\ref{thm:double-frob}, $\chi_P^{(\delta_1)}(A, B) = (-1)^{\psi_P(A, B) + \psi_P(A + r_{\delta_1}, B + s_{\delta_1})}$ with zero-extension whenever the base polynomial or its shift is divisible by~$P$. Since $G = A_G^2 + T B_G^2 \equiv (A_G + \sigma^2 B_G)^2 \pmod{P}$, the zero set of the factor at $(A, B) = (a + r_\nu, b + s_\nu)$ is $\{A + \sigma^2 B \in \{0, \eta_{\delta_1}\}\} = \{x + \eta_\nu \in \{0, \eta_{\delta_1}\}\} = \{x \in \{\eta_\nu, \eta_{\nu + \delta_1}\}\}$ by~\eqref{eq:r-s-eta} and linearity. As $\nu$ runs over $\mathcal{V}'$, $\nu$ and $\nu + \delta_1$ cover $\mathcal{V}$, so $\chi_P^{\mathcal{V}}(a, b) = 0 \iff x \in V$. For $x \notin V$, every argument $x + \eta$ is nonzero, so~\eqref{eq:pure-cube} applies to every factor and linearity gives $(r_\nu + r_{\delta_1}, s_\nu + s_{\delta_1}) = (r_{\nu+\delta_1}, s_{\nu+\delta_1})$, yielding the stated sum.
+\end{proof}
+
+Let $L_V(X) := \prod_{\eta \in V}(X + \eta)$. By~\cite{LidlNiederreiter1997} (Theorem~3.52), $L_V(X) = \sum_{j=0}^d \ell_j X^{2^j}$ is linearized with $\ell_d = 1$ and derivative $\ell_0 \neq 0$ (since the roots are simple); hence $L_V \colon E \to E$ is $\Ftwo$-linear with kernel~$V$ and $L_V(X + x) = L_V(X) + L_V(x)$.
+
+\begin{lemma}[Power sums over cosets and linearized interpolant $\lambda_V$]
+\label{lem:linearized-interpolant}
+Let $\eta_1, \dots, \eta_d$ be an $\Ftwo$-basis of~$V$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For every $x \in E$ and $0 \le j \le N - 1$ (with $0^0 := 1$),
+\[
+p_j(x) \;:=\; \sum_{\eta \in V} (x + \eta)^j \;=\;
+\begin{cases}
+0, & 0 \le j \le N - 2, \\
+\ell_0, & j = N - 1.
+\end{cases}
+\]
+\item There is a unique linearized polynomial $\lambda_V(X) = \sum_{i=0}^{d-1} c_i X^{2^i} \in E[X]$ with $\lambda_V(\eta_k) = s(\eta_k)$ for $1 \le k \le d$; the map $\lambda_V \colon E \to E$ is $\Ftwo$-linear and $\lambda_V|_V = s$.
+\item Defining the trace adjoints $\lambda_V^*(Y) := \sum_{i=0}^{d-1} (c_i Y)^{2^{-i}}$ and $L_V^*(Y) := \sum_{j=0}^d (\ell_j Y)^{2^{-j}}$, one has $\Tr(Y \lambda_V(x)) = \Tr(\lambda_V^*(Y) x)$ and $\Tr(Y L_V(x)) = \Tr(L_V^*(Y) x)$ for all $x, Y \in E$. Moreover $L_V^*$ is $\Ftwo$-linear with $\dim_{\Ftwo} \ker L_V^* = d$ and $\operatorname{Im} L_V^* = V^\perp := \{y \in E : \Tr(y \eta) = 0\;\forall \eta \in V\}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(a), taking the logarithmic derivative in $X$ of $\prod_{\eta \in V}(X + x + \eta) = L_V(X) + L_V(x)$ gives $\sum_{\eta \in V} (X + x + \eta)^{-1} = \ell_0 / (L_V(X) + L_V(x))$. Expanding in $E((X^{-1}))$, the left side is $\sum_{j \ge 0} p_j(x) X^{-j-1}$, while the right side is $\ell_0 X^{-N}(1 + \epsilon)^{-1} = \ell_0 X^{-N} + O(X^{-N-1})$ since $\epsilon = \sum_{k < d} \ell_k X^{2^k - N} + L_V(x) X^{-N} \in X^{-1} E[[X^{-1}]]$; comparing coefficients of $X^{-1}, \dots, X^{-N}$ proves~(a). For~(b), the Moore matrix $(\eta_k^{2^i})_{k, i}$ is nonsingular because $\eta_1, \dots, \eta_d$ are $\Ftwo$-independent~\cite{LidlNiederreiter1997} (Lemma~3.51), and $\lambda_V, s$ are both $\Ftwo$-linear. For~(c), $\Tr(Y c_i x^{2^i}) = \Tr((Y c_i x^{2^i})^{2^{-i}}) = \Tr((c_i Y)^{2^{-i}} x)$ and similarly for $L_V$; since $(x, y) \mapsto \Tr(xy)$ is nondegenerate, $\operatorname{Im} L_V^* = (\ker L_V)^\perp = V^\perp$ and $\dim \ker L_V^* = \dim \ker L_V = d$.
+\end{proof}
+
+\begin{lemma}[Coset sum of the sheared cube]
+\label{lem:sheared-cube}
+Put $c_{-1} := 0$, $\kappa_1 := \ell_0 c_{d-1}^2$, and $\kappa_0 := \ell_0(c_{d-1} c_{d-2}^2 + \ell_{d-1} c_{d-1}^3)$. Then for every $x \in E \setminus V$ and every $z \in E$,
+\begin{equation}
+\label{eq:sheared-cube}
+\sum_{\eta \in V} \frac{\bigl(z + \lambda_V(x + \eta)\bigr)^3}{x + \eta} \;=\; \frac{\ell_0 z^3}{L_V(x)} + \kappa_1 z + \kappa_0.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In characteristic~$2$, $(z + \lambda_V)^3 = z^3 + z^2 \lambda_V + z \lambda_V^2 + \lambda_V^3$. All sums below run over $X \in x + V$ ($X \neq 0$). First, $\sum_X X^{-1} = L_V'(x)/L_V(x) = \ell_0/L_V(x)$. Second, $\lambda_V(X)/X = \sum_i c_i X^{2^i - 1}$ has degree $\le N/2 - 1 \le N - 2$, so $\sum_X \lambda_V(X)/X = 0$ by Lemma~\ref{lem:linearized-interpolant}(a). Third, $\lambda_V(X)^2/X = \sum_i c_i^2 X^{2^{i+1} - 1}$ has every exponent $\le N - 1$ with equality only at $i = d - 1$, giving $\sum_X \lambda_V(X)^2/X = \ell_0 c_{d-1}^2 = \kappa_1$. Finally, $\lambda_V(X)^3/X = \sum_{i, j} c_i c_j^2 X^{e_{ij}}$ with $e_{ij} = 2^i + 2^{j+1} - 1$. When $j \le d - 2$, $e_{ij} \le N - 1$ with equality iff $(i, j) = (d - 1, d - 2)$, contributing $\ell_0 c_{d-1} c_{d-2}^2$. When $j = d - 1$, $e_{ij} = N + 2^i - 1$, and since $X^N = L_V(x) + \sum_{k < d} \ell_k X^{2^k}$ on $x + V$,
+\[
+X^{N + 2^i - 1} \;=\; L_V(x)\, X^{2^i - 1} + \sum_{k < d} \ell_k X^{2^k + 2^i - 1}.
+\]
+Here $2^i - 1 \le N - 2$ and $2^k + 2^i - 1 \le N - 1$ with equality iff $k = i = d - 1$, contributing $\ell_0 \ell_{d-1} c_{d-1}^3$. Summing the four terms gives~\eqref{eq:sheared-cube}.
+\end{proof}
+
+\begin{lemma}[Post-shear reduction, closed form, and local $L^\infty$ bound]
+\label{lem:post-shear}
+For $(u, v) \in E^2$ put $w := u \sigma^2 + v$, $\widetilde{w} := w + \kappa_1 / D^2$, $\widetilde{u} := u + \lambda_V^*(w)$, and $k_0 := w \sigma D + \kappa_0 / D^2$. Also put $\alpha_V := (\ell_0^{1/2} D^{-1})^{1/N}$, $\widehat{L}(Z) := L_V^*(Z^N) = \sum_{j=0}^d \ell_j^{2^{-j}} Z^{2^{d-j}}$, and $Z_{\widetilde{w}}(t) := \alpha_V t^3 + \widetilde{w}^{1/N} t^2$. Then:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The map $(u, v) \mapsto (\widetilde{w}, \widetilde{u})$ is an affine bijection of $E^2$ with $\Ftwo$-linear part.
+\item The map $(a, b) \mapsto (x, z) := \bigl(a + \sigma^2 b,\; b + \sigma D + \lambda_V(a + \sigma^2 b)\bigr)$ is a bijection from $\{(a, b) : a + \sigma^2 b \notin V\}$ onto $(E \setminus V) \times E$, and on this set
+\[
+\Tr\!\left(\sum_{\eta \in V} \frac{(b + s(\eta) + \sigma D)^3}{D^2(x + \eta)} + u a + v b\right) \;=\; \Tr\!\left(k_0 + \frac{\ell_0 z^3}{D^2 L_V(x)} + \widetilde{w} z + \widetilde{u} x\right).
+\]
+\item For every $(u, v) \in E^2$,
+\[
+\widehat{\chi}^{(d)}(u, v) \;=\; \mathbf{1}[\widetilde{u} \in V^\perp]\,\psi(k_0)\, q_P \Bigl(\#\bigl\{t \in E : \widehat{L}(Z_{\widetilde{w}}(t)) = \widetilde{u}\bigr\} - N_V\Bigr).
+\]
+\item Consequently, $g_P^{(d)}(u, v) \in \{0, 1, \dots, 2 N_V\}$ for every $(u, v) \in E^2$, so in particular $\sup_{u, v} |\widehat{\chi}_P^{\mathcal{V}}(u, v)| \le 2 N_V q_P$, and $\widehat{\chi}_P^{\mathcal{V}}$ is supported on the $q_P^2 / N_V$ frequencies with $\widetilde{u} \in V^\perp$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part~(i) is immediate from the $\Ftwo$-linearity of $\lambda_V^*$ (with inverse $w = \widetilde{w} + \kappa_1/D^2$, $u = \widetilde{u} + \lambda_V^*(w)$, $v = w + u \sigma^2$). For~(ii), the inverse map is $b = z + \lambda_V(x) + \sigma D$, $a = x + \sigma^2 b$. Setting $y := b + \sigma D$ gives $u a + v b = u x + w y + w \sigma D$, while $y + s(\eta) = z + \lambda_V(x) + \lambda_V(\eta) = z + \lambda_V(x + \eta)$ by Lemma~\ref{lem:linearized-interpolant}(b). Applying Lemma~\ref{lem:sheared-cube} divided by $D^2$ and $\Tr(w \lambda_V(x)) = \Tr(\lambda_V^*(w) x)$ from Lemma~\ref{lem:linearized-interpolant}(c) proves~(ii).
+
+For~(iii), for fixed $x \notin V$ ($L_V(x) \neq 0$), $t \mapsto z := t^{2N} L_V(x)$ is a bijection of~$E$. Using $\Tr(y^2) = \Tr(y)$ gives
+\[
+\Tr\!\left(\frac{\ell_0 z^3}{D^2 L_V(x)} + \widetilde{w} z\right) \;=\; \Tr\bigl(Y(t) L_V(x)\bigr) \;=\; \Tr\bigl(\widehat{L}(Z_{\widetilde{w}}(t))\, x\bigr),
+\]
+where $Y(t) := \ell_0^{1/2} D^{-1} t^{3N} + \widetilde{w} t^{2N} = Z_{\widetilde{w}}(t)^N$. Putting $\Theta(t) := \widehat{L}(Z_{\widetilde{w}}(t)) + \widetilde{u}$ and summing first over $x \in E \setminus V$ and then over $t \in E$ by Lemma~\ref{lem:hypercube-char},
+\[
+\widehat{\chi}^{(d)}(u, v) \;=\; \psi(k_0) \sum_{t \in E} \sum_{x \in E \setminus V} \psi\bigl(\Theta(t) x\bigr) \;=\; \psi(k_0) \sum_{t \in E} \Bigl(q_P \mathbf{1}[\Theta(t) = 0] - \sum_{\eta \in V} \psi\bigl(\Theta(t) \eta\bigr)\Bigr).
+\]
+Since $\widehat{L}(Z) \in \operatorname{Im} L_V^* = V^\perp$ by Lemma~\ref{lem:linearized-interpolant}(c), $\sum_{\eta \in V} \psi(\Theta(t)\eta) = \sum_{\eta \in V} \psi(\widetilde{u}\eta) = N_V \mathbf{1}[\widetilde{u} \in V^\perp]$; if $\widetilde{u} \notin V^\perp$, then $\Theta(t) \notin V^\perp$ so $\Theta(t) \neq 0$ for all $t$, and both terms vanish.
+
+For~(iv), expanding $\widehat{L}(Z) = \ell_0 Z^N + \sum_{j \ge 1} \ell_j^{2^{-j}} Z^{2^{d-j}}$ and $Z_{\widetilde{w}}(t)^N = \ell_0^{1/2} D^{-1} t^{3N} + \widetilde{w} t^{2N}$ shows that the $t$-degree of $Z_{\widetilde{w}}(t)^{2^{d-j}}$ for $j \ge 1$ is at most $3N/2 < 2N$. Thus
+\[
+\widehat{L}\bigl(Z_{\widetilde{w}}(t)\bigr) - \widetilde{u} \;=\; \frac{\ell_0^{3/2}}{D}\, t^{3N} + \ell_0 \widetilde{w}\, t^{2N} + (\text{terms of degree} \le 3N/2),
+\]
+a nonzero polynomial of exact degree~$3N$ since $\ell_0 \neq 0 \neq D$. It has at most $3N$ roots in~$E$, so $0 \le \#\{t\} \le 3N$ and $|\#\{t\} - N| \le 2N$. Combining with~(i) and~(iii) proves~(iv).
+\end{proof}
 
 \begin{proposition}[Hypercube coset reduction and exact limiting mean $c_d$]
 \label{prop:hypercube-mean}
-Assume the post-shear reduction of Theorem~\ref{thm:full-parallelogram} below (namely, after the bijective change $(a, b) \mapsto (x, z)$ ($x \notin V$), the phase of $\widehat{\chi}_P^{\mathcal{V}}(u, v)$ is $\Tr(k_0 + \ell_0 z^3/(D^2 L_V(x)) + \widetilde{w} z + \widetilde{u} x)$ on the support $\{\widetilde{u} \in V^\perp\}$ with $(u, v) \mapsto (\widetilde{w}, \widetilde{u})$ an affine bijection of $E^2$). Then:
+For every fixed $d \ge 1$ and good simple prime $P \parallel F_1$ ($P \nmid \prod_{\nu \in \mathcal{V} \setminus \{0\}} \nu$), write $N_b(c) := \#\{t \in E : t^3 + b t^2 = c\}$:
 \begin{enumerate}[label=\textup{(\roman*)}]
-\item Let $\alpha_V := (\ell_0^{1/2} D^{-1})^{1/N_V}$, $\widehat{L}(Z) := \sum_{j=0}^d \ell_j^{2^{-j}} Z^{2^{d-j}} = L_V^*(Z^{N_V})$, and $K' := \alpha_V^{-1}\ker\widehat{L}$ ($|K'| = N_V$). Then $\E_{u, v \in E}[g_P^{(d)}(u, v)] = \Phi_d(K') := \frac{1}{N_V q_P^2} \sum_{b, c \in E} \bigl|\sum_{k \in K'} N_b(c + k) - N_V\bigr|$ (at $d = 1$, $K' = \{0, \xi\}$ recovers Proposition~\ref{prop:exact-walsh-mean}).
-\item For every fixed $d \ge 1$, uniformly over all good local data $(V, D)$ at $P$,
+\item Let $K := \ker \widehat{L} = (\ker L_V^*)^{1/N}$ and $K' := \alpha_V^{-1} K$ ($|K'| = N_V$). Then
+\[
+\E_{u, v \in E}\bigl[g_P^{(d)}(u, v)\bigr] \;=\; \Phi_d(K') \;:=\; \frac{1}{N_V q_P^2} \sum_{b, c \in E} \left|\sum_{k \in K'} N_b(c + k) - N_V\right|
+\]
+(at $d = 1$, $K' = \{0, \xi\}$ recovers Proposition~\ref{prop:exact-walsh-mean}).
+\item Uniformly over all good local data $(V, D)$ at $P$,
 \[
 \E_{u, v \in E}\bigl[g_P^{(d)}(u, v)\bigr] \;=\; c_d + O_d(q_P^{-1/2}), \qquad c_d \;:=\; 2^{-d}\,\E\!\left|\sum_{i=1}^{2^d} X_i - 2^d\right|,
 \]
@@ -961,23 +1203,44 @@ where $X_1, \dots, X_{2^d}$ are i.i.d.\ with $\Pr(X = 0) = \frac{1}{3}$, $\Pr(X 
 \end{proposition}
 
 \begin{proof}
-For~(i), $\dim_{\Ftwo} \ker L_V^* = \dim_{\Ftwo} \ker L_V = d$ and $\operatorname{Im} L_V^* = V^\perp$, so $|\ker \widehat{L}| = N_V$ and $\operatorname{Im} \widehat{L} = V^\perp$. Substituting $z = t^{2 N_V} L_V(x)$ ($x \notin V$) makes the phase $\Tr(k_0 + (L_V^*(Y(t)) + \widetilde{u}) x)$ with $Y(t) = Z(t)^{N_V}$, $Z(t) = \alpha_V t^3 + \widetilde{w}^{1/N_V} t^2$; setting $\Theta(t) = \widehat{L}(Z(t)) + \widetilde{u} \in V^\perp$ and summing orthogonally over $x \notin V$ yields $\widehat{\chi}_P^{\mathcal{V}} = \pm q_P(\#\{t \in E : \widehat{L}(Z(t)) = \widetilde{u}\} - N_V) = \pm q_P(\sum_{k \in \ker \widehat{L}} N_{\lambda/\alpha_V}((\gamma + k)/\alpha_V) - N_V)$ ($\widehat{L}(\gamma) = \widetilde{u}$, $\lambda = \widetilde{w}^{1/N_V}$), and averaging over $(u, v)$ in the support gives $\Phi_d(K')$.
+For~(i), by Lemma~\ref{lem:post-shear}(i),(iii),
+\[
+q_P^2\, \E\bigl[g_P^{(d)}\bigr] \;=\; \sum_{\widetilde{w} \in E} \sum_{\widetilde{u} \in V^\perp} \bigl|\#\{t \in E : \widehat{L}(Z_{\widetilde{w}}(t)) = \widetilde{u}\} - N_V\bigr|.
+\]
+Since $\operatorname{Im} \widehat{L} = V^\perp$ by Lemma~\ref{lem:linearized-interpolant}(c), for $\widetilde{u} = \widehat{L}(\gamma)$ the preimage under $\widehat{L}$ is $\gamma + K$. Hence
+\[
+\#\{t \in E : \widehat{L}(Z_{\widetilde{w}}(t)) = \widetilde{u}\} \;=\; \sum_{k \in K} \#\bigl\{t \in E : \alpha_V t^3 + \widetilde{w}^{1/N} t^2 = \gamma + k\bigr\} \;=\; \sum_{k' \in K'} N_b(c + k')
+\]
+with $b = \widetilde{w}^{1/N} / \alpha_V$, $c = \gamma / \alpha_V$, and $K' = \alpha_V^{-1} K$. As $\widetilde{w}$ runs over $E$, $b$ runs over $E$ once; as $\widetilde{u}$ runs over $V^\perp$, $\gamma + K$ runs over $E/K$ once and the summand is $K'$-invariant in~$c$, giving $\E[g_P^{(d)}] = \Phi_d(K')$.
 
-For~(ii), the $b = 0$ contribution to $\Phi_d(K')$ is $O(q_P^{-1})$. For $b \in E^\times$, let $\Omega$ be the splitting field over $E(c)$ ($c$ transcendental) of $\prod_{k \in K'} f_k(T)$ where $f_k(T) = T^3 + b T^2 + c + k$. Each $f_k$ is irreducible and separable over $\overline{E}(c)$ with $c - k = t^2(t + b)$ having ramification indices $2, 1$ over $c = k$, so $\operatorname{Gal}(f_k) = S_3$. An inertia group $I_k$ over $c = k$ fixes all roots of $f_{k'}$ ($k' \neq k$, separable at $c = k$ by Hensel's lemma) and acts as a transposition swapping the two ramified roots near~$0$ in $f_k$. Conjugating over $S_3$ on block $k$ shows that the geometric Galois group $\operatorname{Gal}(\Omega\overline{E}/\overline{E}(c))$ equals the full blockwise wreath-free product $S_3^{K'}$, forcing $\Omega \cap \overline{E} = E$ and $\operatorname{Gal}(\Omega/E(c)) = S_3^{K'}$. Each block's splitting field is a compositum of two rational fields of index~$2$ (hence genus $\le 1$), so iterating Castelnuovo's inequality~\cite{Stichtenoth2009} (Theorem~3.11.3) bounds the genus of $\Omega$ purely in terms of~$d$. For every $c_0 \in E \setminus K'$, $N_b(c_0 + k)$ is the number of fixed points of $\operatorname{Frob}_{c_0}$ on block~$k$, and the function-field Chebotarev density theorem~\cite{FriedJarden2008} (Proposition~6.4.8) gives $\sum_{c_0 \in E} \bigl|\sum_{k \in K'} N_b(c_0 + k) - N_V\bigr| = q_P \E_{\sigma \in S_3^{K'}} \bigl|\sum_k \operatorname{fix}(\sigma_k) - N_V\bigr| + O_d(q_P^{1/2}) = q_P N_V c_d + O_d(q_P^{1/2})$, since the coordinate fixed-point counts $\operatorname{fix}(\sigma_k)$ under uniform $S_3$ have law $(\frac{1}{3}, \frac{1}{2}, \frac{1}{6})$ on $\{0, 1, 3\}$. Summing over $b \in E^\times$ proves~(ii).
+For~(ii), the term $b = 0$ satisfies $\sum_c |\sum_{k \in K'} N_0(c + k) - N_V| \le \sum_c \sum_k N_0(c + k) + N_V q_P = 2 N_V q_P$, contributing at most $2 / q_P$ to $\Phi_d(K')$. For each fixed $b \in E^\times$, let $c$ be transcendental over $E$, put $f_k(T) := T^3 + b T^2 + c + k$ for $k \in K'$, and let $\Omega$ be the splitting field of $\prod_{k \in K'} f_k$ over $E(c)$.
+Each $f_k$ is linear in~$c$, hence irreducible over $\overline{E}(c)$, and separable ($f_k'(T) = T^2$, $f_k(0) = c + k \neq 0$). At the place $c = k$ with uniformizer $s := c + k$, $f_k(T) = T^2(T + b) + s$. The simple root $b$ of $T^2(T + b)$ lifts by Hensel's lemma to a root $t_3 \in E[[s]]$. The other two roots $t_1, t_2$ satisfy $t_i^2(t_i + b) = s$, so they have $s$-valuation $1/2$ and are distinct by separability. Since $s = t_1^2(t_1 + b)$ has $t_1$-valuation~$2$, $E((s)) \subset E((t_1))$ has degree~$2$; moreover $t_3 \in E[[s]] \subset E((t_1))$ and $t_2 = b + t_1 + t_3 \in E((t_1))$ (the three roots sum to~$b$). Thus $\overline{E}((t_1))$ is the splitting field of $f_k$ over $\overline{E}((s))$, Galois of degree~$2$, whose nontrivial automorphism swaps $t_1, t_2$ ($t_1 \notin \overline{E}((s))$ by valuation) and fixes $t_3$. Although this ramification has index $2 = \mathrm{char}(E)$ and is wild, the argument uses only the completed local Galois group, not tameness. For $k' \neq k$, $f_{k'} \equiv T^3 + b T^2 + k + k' \pmod{s}$ is separable ($k + k' \neq 0$), so all roots of $f_{k'}$ lie in $\overline{E}[[s]]$. Hence an inertia group $I_k$ above $c = k$ in $\Omega\overline{E}/\overline{E}(c)$ is generated by an element acting as the transposition $(t_1\; t_2)$ on the roots of $f_k$ and trivially on the roots of $f_{k'}$ ($k' \neq k$). Conjugating by the transitive $S_3$-action on block~$k$ generates $S_3$ on block~$k$ and the identity elsewhere, so the geometric Galois group $\operatorname{Gal}(\Omega\overline{E}/\overline{E}(c))$ equals the full direct product $G := S_3^{K'}$, acting blockwise. Since $6^{N_V} = [\Omega\overline{E} : \overline{E}(c)] \le [\Omega : E(c)] \le |S_3^{K'}| = 6^{N_V}$, we also have $\operatorname{Gal}(\Omega/E(c)) = S_3^{K'}$ and $\Omega \cap \overline{E} = E$.
+
+To bound the genus $g_\Omega$, each block splitting field $\Omega_k$ is generated over $\overline{E}(c)$ by $t_1, t_2$, with $\overline{E}(c)(t_i) = \overline{E}(t_i)$ rational and $[\Omega_k : \overline{E}(t_i)] = 2$, so Castelnuovo's inequality~\cite{Stichtenoth2009} (Theorem~3.11.3) gives $g(\Omega_k) \le 0 + 0 + 1 \cdot 1 = 1$. Iterating Castelnuovo on the compositum $F_r$ of the first $r$ fields $\Omega_k$ (where $[F_r : F_{r-1}] = 6$ and $[F_r : \Omega_{k_r}] = 6^{r-1}$) yields $g(F_r) \le 6 g(F_{r-1}) + 6^{r-1} + 5(6^{r-1} - 1) \le 6 g(F_{r-1}) + 6^r$, hence $g_\Omega \le N_V 6^{N_V}$ by induction (invariant under $E \to \overline{E}$ since $E$ is perfect).
+Moreover, every place $c = c_0$ ($c_0 \in E \setminus K'$) has separable reductions $T^3 + b T^2 + c_0 + k$ (unramified in~$\Omega$, with the fixed points of $\operatorname{Frob}_{c_0}$ on block~$k$ numbering $N_b(c_0 + k)$), while $c = \infty$ has ramification index~$3$ (no Frobenius class). Applying the effective function-field Chebotarev density theorem~\cite{FriedJarden2008} (Proposition~6.4.8) to $\Omega/E(c)$ in the weak form $|\pi_C - \frac{|C|}{|G|} q_P| \le B(|G|, g_\Omega) q_P^{1/2}$ (where Riemann--Hurwitz expresses the degree of the different as $2 g_\Omega - 2 + 2|G|$, so $B$ depends only on~$d$) to the class function $\phi(\sigma) := |\sum_{k \in K'} \operatorname{fix}(\sigma_k) - N_V|$ ($0 \le \phi \le 2 N_V$) and adding the $N_V$ ramified places $c_0 \in K'$ (each contributing at most $2 N_V$, since $\sum_k N_b(c_0 + k) \le 3 N_V$) gives
+\[
+\sum_{c_0 \in E} \left|\sum_{k \in K'} N_b(c_0 + k) - N_V\right| \;=\; q_P \E_{\sigma \in S_3^{K'}} \phi(\sigma) + O_d(q_P^{1/2}) \;=\; q_P N_V c_d + O_d(q_P^{1/2}),
+\]
+since the block fixed-point counts $\operatorname{fix}(\sigma_k)$ under uniform $S_3$ are independent with law $(\frac{1}{3}, \frac{1}{2}, \frac{1}{6})$ on $\{0, 1, 3\}$. Summing over $b \in E^\times$ and adding the $b = 0$ term proves~(ii).
 \end{proof}
+
+\begin{remark}[Function-field Chebotarev input and Weil's Riemann hypothesis]
+\label{rem:weil-disclosure}
+Proposition~\ref{prop:hypercube-mean}(ii) uses the effective Chebotarev density theorem for function fields~\cite{FriedJarden2008} (Proposition~6.4.8), which rests on Weil's Riemann hypothesis for curves over finite fields. This is the only such input in the paper. It enters only the limiting constants $c_d$ ($d \ge 2$) in Theorem~\ref{thm:full-parallelogram}; Theorem~\ref{thm:full-binary} (both $4/9 - \varepsilon$ and exponent~$1$), Proposition~\ref{prop:exact-walsh-mean} (whose inequality uses only $|G| = \sqrt{q_P}$), and the Cauchy--Schwarz hypercube rates $n^{-(1 - 2^{-d/2}) + \varepsilon}$ do not use it.
+\end{remark}
 
 \begin{proof}[Proof of Theorem~\ref{thm:full-parallelogram}]
 Fix a $d$-dimensional $\Ftwo$-subspace $\mathcal{V} \subset \Fq[T]$ ($N_V = 2^d$). Picking $\delta_1 \in \mathcal{V} \setminus \{0\}$ and a complement $\mathcal{V} = \mathcal{V}' \sqcup (\mathcal{V}' + \delta_1)$ expresses $\prod_{v \in \mathcal{V}} \mu(F + v^2)$ as a product of two-point factors, so Theorem~\ref{thm:double-frob} localizes $\chi_{P^e}^{\mathcal{V}}(a, b) = \prod_{v \in \mathcal{V}'} \chi_{P^e}^{(\delta_1)}(a + v_0, b + v_1)$ ($1 \le k \le \deg F_1 - \max_{v \in \mathcal{V}} \deg v$ in the even branch, and unconditionally in the odd branch). For $P \parallel F_1$ with $P \nmid \prod_{v \neq 0} v$, translation invariance under $(a, b) \mapsto (a + w_0, b + w_1)$ ($w \in \mathcal{V}$) spans a $d$-dimensional $\Ftwo$-subspace $W_P \subset E^2$, restricting $\supp \widehat{\chi}_P^{\mathcal{V}} \subseteq W_P^\perp$ ($|W_P^\perp| = q_P^2 / N_V$) and giving $\E[g_P^{(d)}] \le N_V^{-1/2}(1 - N_V/q_P)^{1/2} \le N_V^{-1/2}$ by Parseval and Cauchy--Schwarz.
 
-For the post-shear $L^\infty$ bound, recall the linearized interpolant $\lambda(X) \in E[X]$ ($\deg \lambda \le N_V/2$) satisfying $\lambda(v_0 + \sigma^2 v_1) = v_1$ for all $v \in \mathcal{V}$. Under $y = z + \lambda(x)$, the moments $\sum_{\eta \in V}(x + \eta)^j$ vanish for $0 \le j < N_V - 1$ and equal $\ell_0$ at $j = N_V - 1$, reducing the phase on $x \notin V$ to $\Tr(k_0 + \ell_0 z^3/(D^2 L_V(x)) + \widetilde{w} z + \widetilde{u} x)$ (giving the $d = 2$ quadratic shear with $\deg_t \Theta = 12$, $\|g_P\|_\infty \le 8$, and for general $d$, substituting $z = t^{2N_V} L_V(x)$ gives degree $3 N_V$ and $\|g_P\|_\infty \le 2 N_V$). (Assuming the post-shear coordinate identification and $\|g_P^{(d)}\|_\infty \le 2 N_V$ for general $d$ and shifts as in the local hypotheses of Theorem~\ref{thm:full-parallelogram}, Proposition~\ref{prop:hypercube-mean}(ii) supplies $\E[g_P^{(d)}] = c_d + O_d(q_P^{-1/2})$.)
+By Lemma~\ref{lem:post-shear}(iv), $\|g_P^{(d)}\|_\infty \le 2 N_V$ for every good simple prime $P$ (for $d = 2$, $\deg_t \Theta = 12$ and $\|g_P^{(2)}\|_\infty \le 8$), and Proposition~\ref{prop:hypercube-mean}(ii) gives $\E[g_P^{(d)}] = c_d + O_d(q_P^{-1/2})$.
 
-Fix $c > c_d$. By Proposition~\ref{prop:hypercube-mean}(ii) there is $Q_0 = Q_0(c, d)$ such that $\E[g_P^{(d)}] \le c$ for $q_P \ge Q_0$, while $\E[g_P^{(d)}] \le N_V^{-1/2} \le 1 \le c + Q_0 / q_P$ holds trivially for $q_P < Q_0$; hence $\operatorname{Loc}(c, Q_0)$ holds globally. Running the full-modulus Parseval proof of Theorem~\ref{thm:full-binary} (Lemma~\ref{lem:full-modulus-fibre}, Lemma~\ref{lem:gen-fn}, and Cases~A--B) with $4$ replaced by $2 N_V$ ($\varepsilon_0 := \frac{\varepsilon}{2\ln(2N_V)}$), $G_0$ replaced by $G_0^{\mathcal{V}} := \gcd(M_1, \prod_{v \neq 0} v)$, and $K_0$ shifted by $\max_{v \in \mathcal{V}} \deg v$ gives $O_{q, \mathcal{V}, c, \varepsilon}(n^{-(1 - c) + \varepsilon})$. Since $c > c_d$ is arbitrary, renaming $\varepsilon$ yields $O_{q, \mathcal{V}, \varepsilon}(n^{-(1 - c_d) + \varepsilon})$ (and using the pure Cauchy--Schwarz bound $c = N_V^{-1/2}$ alone yields $n^{-(1 - 2^{-d/2}) + \varepsilon}$ modulo the local $L^\infty$ bound). Taking $d = 2$ ($\mathcal{V} = \Ftwo \delta_1 + \Ftwo \delta_2$) with $1 - c_2 = 1 - \frac{43}{108} = \frac{65}{108}$ proves~(i).
+Fix $c > c_d$. By Proposition~\ref{prop:hypercube-mean}(ii) there is $Q_0 = Q_0(c, d)$ such that $\E[g_P^{(d)}] \le c$ for $q_P \ge Q_0$, while $\E[g_P^{(d)}] \le N_V^{-1/2} \le 1 \le c + Q_0 / q_P$ holds trivially for $q_P < Q_0$; hence $\operatorname{Loc}(c, Q_0)$ holds globally. Running the full-modulus Parseval proof of Theorem~\ref{thm:full-binary}(b) (Lemma~\ref{lem:gen-fn}, Lemma~\ref{lem:full-modulus-fibre}, and Cases~A--B) with $4$ replaced by $2 N_V$ ($\varepsilon_0 := \frac{\varepsilon}{2\ln(2N_V)}$), $G_0$ replaced by $G_0^{\mathcal{V}} := \gcd(M_1, \prod_{v \neq 0} v)$, and $K_0$ shifted by $\max_{v \in \mathcal{V}} \deg v$ gives $O_{q, \mathcal{V}, c, \varepsilon}(n^{-(1 - c) + \varepsilon})$. Since $c > c_d$ is arbitrary, renaming $\varepsilon$ yields $O_{q, \mathcal{V}, \varepsilon}(n^{-(1 - c_d) + \varepsilon})$ (and using the pure Cauchy--Schwarz bound $c = N_V^{-1/2}$ alone yields $n^{-(1 - 2^{-d/2}) + \varepsilon}$ completely elementarily). Taking $d = 2$ ($\mathcal{V} = \Ftwo \delta_1 + \Ftwo \delta_2$) with $1 - c_2 = 1 - \frac{43}{108} = \frac{65}{108}$ proves~(i).
 \end{proof}
 
 \section{Honest Scope Boundaries and Structural Obstructions}
 \label{sec:boundaries}
 
-To delineate cleanly what the Frobenius-split mechanism resolves and what remains genuinely open in characteristic~$2$, we document five structural boundaries:
+To delineate cleanly what the Frobenius-split mechanism resolves and what remains genuinely open in characteristic~$2$, we document six structural boundaries:
 
 \begin{enumerate}[label=\textup{(\arabic*)}]
 \item \emph{Mixed degree-$\ge 2$ binary shifts:} Any shift $h = h_0^2 + T h_1^2$ of degree $\ge 2$ for which no affine translate $h(T + c)$ is purely even or purely odd (e.g.\ $h = T^2 + T + 1$ or $h = T^2 + T$ over $\Ftwo[T]$) alters \emph{both} $F_0$ and $F_1$, breaking the common derivative $F' = F_1^2$ and hence the Witt--Hensel cancellation of Theorem~\ref{thm:collapse}. Full-space binary Chowla for mixed shifts of degree $\ge 2$ remains open.
@@ -1022,6 +1285,7 @@ The relation swaps modulus degree $m - k$ (box $q^m$) for modulus degree $2m$ (b
 Likewise, bilinear factorization $F_1 = D_1 D_2$ ($d_1 + d_2 = m - k$) couples $D_2$ into $\chi_{D_1, D_1 D_2}$ via $F_1' \equiv D_1' D_2 \pmod{D_1}$; decoupling $D_2 \bmod D_1$ leaves diagonal exponent $d_2 - d_1$ and off-diagonal P\'olya--Vinogradov slack $m - 2 d_2$ with fixed sum $(d_2 - d_1) + (m - 2 d_2) = k$ (formalized in \path{Char2Chowla.Part2.routeB_exponent_budget}), capping bilinear Cauchy--Schwarz at $q^{-k/4}$ ($O(1)$ at $k = 1$).
 We emphasize that the fixed-exponent identity $(d_2 - d_1) + (m - 2 d_2) = k$ is a purely \emph{arithmetic} constraint on this particular bilinear splitting. It shows that \emph{this} bilinear route cannot beat $q^{-k/4}$; it is not a proof that every bilinear method is obstructed, and we make no such claim.
 This explains why the smooth-factor $L^1$-Plancherel mechanism of Section~\ref{sec:full-space} is essential to close $k = 1$ and full $\M_n(\Fq)$.
+\item \emph{Hypercube constants, Chebotarev input, and per-fibre barriers:} Theorem~\ref{thm:full-parallelogram} rests unconditionally on the post-shear reduction (Lemma~\ref{lem:post-shear}) and, for the limiting constants $c_d$ ($d \ge 2$), on the effective function-field Chebotarev theorem~\cite{FriedJarden2008} (Remark~\ref{rem:weil-disclosure}). In two-point correlations, the exponent $4/9$ is a limit of bounds of the form~\eqref{eq:full-modulus-fibre} only (Remark~\ref{rem:single-fibre-limit}). On individual prime fibres $F_1 = c_0 P$, the box sum $S(F_1; m)$ is an average over an $m$-dimensional affine $\Fq$-subspace of an $\Fq$-space of dimension $2(m - k)$, sitting right at the P\'olya--Vinogradov threshold with no divisor for a van der Corput shift and no multiplicative dilation symmetry; since prime fibres with $k = 1, 2$ alone have density $\asymp 1/m$, every method that bounds the fibres one at a time appears limited to $n^{-1}$. Breaking past $n^{-1}$ requires either sub-P\'olya--Vinogradov bounds on individual prime fibres of the cubic-law character or cancellation across primes $P$ in $\sum_P S(P; m)$.
 \end{enumerate}
 
 \section{Empirical Verification Census and Lean~4.36 Formalization}
@@ -1033,12 +1297,12 @@ This explains why the smooth-factor $L^1$-Plancherel mechanism of Section~\ref{s
 The scripts in \texttt{python/} are self-contained pure-stdlib Python (Python~3.10+). Factorization parity is read off from the dimension of the Berlekamp kernel~\cite{Berlekamp1967} and cross-checked by distinct-degree factorization. We separate three clearly different levels of evidence, because conflating them was a source of overstatement in an earlier version.
 
 \paragraph{Level (i): proved.}
-The generating-function and Euler-factor identities (Lemma~\ref{lem:gen-fn}, \path{Char2Chowla.Part4.generating_function_euler_factor_identity}), the Dickson rank formula~\eqref{eq:dickson}, the kernel-moment bound (Lemma~\ref{lem:kernel-moment}), the half-space Parseval and integrality bounds (Lemma~\ref{lem:local-l1}), and the exponent arithmetic are proved in the manuscript and, where indicated, machine-checked in Lean. Nothing in this subsection is offered as a substitute for those proofs.
+The generating-function and Euler-factor identities (Lemma~\ref{lem:gen-fn}, \path{Char2Chowla.Part4.generating_function_euler_factor_identity}; the Lean identity covers a constant weight $c_P \equiv c$, while the prime-dependent form of Lemma~\ref{lem:gen-fn} is proved in prose), the Dickson rank formula~\eqref{eq:dickson}, the kernel-moment bound (Lemma~\ref{lem:kernel-moment}), the half-space Parseval and integrality bounds (Lemma~\ref{lem:local-l1}), the shifted local bound $W(8)$ (Lemma~\ref{lem:W8}) and fibre van der Corput bound (Proposition~\ref{prop:fibre-vdc}), the post-shear reduction (Lemma~\ref{lem:post-shear}), and the exponent arithmetic are proved in the manuscript and, where indicated, machine-checked in Lean. Nothing in this subsection is offered as a substitute for those proofs.
 
 \paragraph{Level (ii): exact rational/integer verification on stated finite populations.}
 The following are exhaustive computations over the stated finite populations, with integer or exact finite-field arithmetic and zero mismatches. Each line gives the population, not a claim about all inputs.
 \begin{itemize}[leftmargin=1.5em]
-\item \emph{Local $L^1$ spectra and exact means:} \path{verify_exact_walsh_and_full_parseval.py} verifies the exact local mean and full distribution of Proposition~\ref{prop:exact-walsh-mean} ($\E[g_P] \le \frac{5}{9} - \frac{1}{9q_P}$) directly from the pure cube law~\eqref{eq:pure-cube} ($q_P \le 128$) and in the reduced counting model ($q_P \le 1024$), the hypercube limit constants $c_1, c_2, c_3$ and coset reduction ($q_P \le 64$), and the full-modulus Parseval inequality chain over $\Ftwo[T]$ ($m \le 10$) with out-of-range control checks, all with $0$ mismatches; earlier sweeps over all $214$ spectra (irreducibles of degree $2 \dots 7$ over $\Ftwo$ and $1 \dots 3$ over $\Ffour$) also satisfy $3 \sum g_P \le 2 q_P(q_P - 1)$ with observed maximum $\E[g_P] = \frac{4515}{8192} = \frac{5(129)(126)}{9\cdot 128^2}$ at $q_P = 128$.
+\item \emph{Local $L^1$ spectra and exact means:} \path{verify_exact_walsh_and_full_parseval.py} checks Proposition~\ref{prop:exact-walsh-mean} (mean and full distribution) by brute-force Walsh transforms built from the pure cube law~\eqref{eq:pure-cube} for $q_P = 8, \dots, 128$ (seven parameter choices, both cubic classes for even $f$) and by exact enumeration of the reduced counting model for $q_P \le 1024$; the constants $c_1, c_2, c_3$ exactly; Proposition~\ref{prop:hypercube-mean}(i) and $\|g_P^{(2)}\|_\infty \le 8$ for $d = 2$ against brute force at $q_P \in \{16, 32, 64\}$; and over $\Ftwo[T]$ the localization identity of Theorem~\ref{thm:double-frob} on every tested fibre, the chain $|S| \le B_1 \le B_2 \le \text{\eqref{eq:full-modulus-fibre}}$ together with the Fourier identities of the proof of Lemma~\ref{lem:full-modulus-fibre} on $13$ fibres with $\deg F_1 \le 6$ (including both $N = H$ of degree $2$ and a squarefree-divisor fibre with $D_1 = T^2 + T + 1 \neq 1$, $D_2 = T^4 + T + 1 \neq 1$), the bound~\eqref{eq:full-modulus-fibre} with $\E[g_P]$ replaced by $\frac{5}{9} - \frac{1}{9q_P}$ on $7$ fibres with $7 \le \deg F_1 \le 9$, and $3$ out-of-range controls with $\deg N > L_k$, all with $0$ mismatches; earlier sweeps over all $214$ spectra (irreducibles of degree $2 \dots 7$ over $\Ftwo$ and $1 \dots 3$ over $\Ffour$) also satisfy $3 \sum g_P \le 2 q_P(q_P - 1)$ with observed maximum $\E[g_P] = \frac{4515}{8192} = \frac{5(129)(126)}{9\cdot 128^2}$ at $q_P = 128$.
 \item \emph{Odd-shift Cases~C and~D:} \path{verify_odd_shifts_caseCD.py} performs $18{,}912$ exact algebraic reductions ($8{,}160$ over $\Ftwo$ and $10{,}752$ over $\Ffour$, with $h \in \{T, T^3\}$) and $1{,}650$ codimension-$1$ subspace ($A(0) = a_0$) Plancherel checks over $\Ftwo$ and $\Ffour$, with $0$ mismatches.
 \item \emph{Double-Frobenius and $2$D Walsh:} $0 / 2{,}668$ localization mismatches across $\Ftwo, \Ffour, \Feight$ (squarefree, $P^2$, $P^3$, $P^2Q$); $0 / 1{,}184$ exact cubic-root mismatches; $0 / 5{,}424$ non-square shift shear mismatches; $0 / 7{,}080$ non-monic $\Ffour$ mismatches.
 \item \emph{Quadratic collapse and rank landscape:} $0$ violations of $\deg_{\mathrm{ANF}} \le 2$ across $1{,}250$ adversarial tuples ($\Ftwo, \Ffour, \Feight$, $k \le g + 9$ even, $k \le g_{\mathrm{odd}} + 7$ odd); exhaustive census over $96{,}660$ squarefree fibres ($3{,}571{,}480$ triples) and $13{,}992$ odd-dual fibres ($567{,}684$ triples); $0 / 3{,}200$ polar-form mismatches.
@@ -1098,7 +1362,7 @@ $n$ & $\Sigma_n(1)$ & $\Sigma_n(1)/\sqrt{2^n}$ & $n$ & $\Sigma_n(T)$ & $\Sigma_n
 \subsection{Scope Separation and Lean~4.36 Formalization}
 \label{sec:lean-scope}
 
-\emph{What the Lean artefact certifies.} Lean~4.36 verifies $\NLean$ headline theorems across \texttt{Parts 1--18a} ($0$ \texttt{sorry}, standard axioms \texttt{[propext, Classical.choice, Quot.sound]}). The project \texttt{lean/Char2Chowla} is built against Mathlib on \texttt{leanprover/lean4:v4.36.0}; \texttt{Char2Chowla.AxiomsCheck} prints the axiom dependencies of every headline theorem, and the release gate \texttt{lean/verify\_axioms.py} recompiles all parts together with the \texttt{\#print axioms} commands and exits~$0$ only if there are zero errors, zero occurrences of \texttt{sorryAx}, and every axiom set is a subset of \texttt{[propext, Classical.choice, Quot.sound]}. A typical invocation is
+\emph{What the Lean artefact certifies.} Lean~4.36 verifies $\NLean$ headline theorems across \texttt{Parts 1--18c} ($0$ \texttt{sorry}, standard axioms \texttt{[propext, Classical.choice, Quot.sound]}). The project \texttt{lean/Char2Chowla} is built against Mathlib on \texttt{leanprover/lean4:v4.36.0}; \texttt{Char2Chowla.AxiomsCheck} prints the axiom dependencies of every headline theorem, and the release gate \texttt{lean/verify\_axioms.py} recompiles all parts together with the \texttt{\#print axioms} commands and exits~$0$ only if there are zero errors, zero occurrences of \texttt{sorryAx}, and every axiom set is a subset of \texttt{[propext, Classical.choice, Quot.sound]}. A typical invocation is
 \begin{verbatim}
 python -B -I lean/verify_axioms.py --mathlib-project PATH
 \end{verbatim}
@@ -1113,9 +1377,9 @@ The initial eight modules (\texttt{Part1}--\texttt{Part8}) cover:
 \item \texttt{Part7EndToEndCosetChowla} ($8$ headline theorems): coprime-coset squarefreeness and off-coset M\"obius vanishing, self-contained Weyl-differencing Dickson upper bound, exact Frobenius-split family cardinality $2^{m+d+1}$, exact coset decomposition handling $F_1 = 0$, end-to-end coset Chowla assembly (taking the per-coset quadratic collapse hypothesis \texttt{hcos} explicitly), and the concrete $m = 1, d = 0, h_0 = 1$ verification.
 \item \texttt{Part8WittHenselMod8} ($16$ headline theorems): $\Z[X]$ Frobenius-split derivative lift, Hensel modulo-$8$ factorization existence and shift invariance, signed versus unsigned infinity-phase modulo-$4$ congruence, $\det(I + 2X + 4Y) \bmod 8$ via principal minors and \texttt{charpoly}, block-lower-triangular trace and $e_2$ over $(\Z/2\Z)$, characteristic-$2$ exact-differential cancellations, and $P^{e+1} \mid (F_1')^3$ for squarefull factors ($e \ge 2$).
 \end{enumerate}
-The subsequent modules (\texttt{Part9}--\texttt{Part18c}, bringing the verified total from $115$ to $\NLean$ headline theorems) supply unconditional polynomial-level closures over $\Ftwo[T]$: \texttt{Part13} proves Stickelberger--Swan--Dal\'en modulo~$8$ unconditionally over $\Z[X]$; \texttt{Part15a}--\texttt{Part15d} discharge \texttt{hcos} unconditionally (\path{theorem_1_3_i_zmod2_unconditional}); \texttt{Part9}--\texttt{Part12}, \texttt{Part14}, and \texttt{Part16} provide conditional full-space assemblies for odd degree and Theorem~\ref{thm:full-parallelogram}; \texttt{Part17a}--\texttt{Part17h} discharge all remaining hypotheses at $n^{-1/6+\varepsilon}$; \texttt{Part18a} implements the full-modulus Parseval mechanism over $N = D_1 H$ with linear cutoff $h_* = m/8$ (\path{sum_abs_localWalsh_le_cube}, \path{region_IV_fiber_plancherel_bound_fullModulus}), lifting the rate to $O_{h_0,\varepsilon}(n^{-1/3+\varepsilon})$ (\path{Part18a.theorem_1_1_full_space_even_zmod2_oneThird}); \texttt{Part18b1}--\texttt{Part18b3} formalize the parity-free exact $\frac{5}{9}$ local Walsh $L^1$ bound Proposition~\ref{prop:exact-walsh-mean} (\path{Part18b3.double_frob_simple_prime_local_l1_five_ninths}, \path{sum_abs_localWalsh_five_ninths}) via a purely real-integer $G^2 = q$ and Kloosterman--Fubini proof; and \texttt{Part18c} closes Theorem~\ref{thm:full-binary} at the full $O_{h_0,\varepsilon}(n^{-4/9+\varepsilon})$ exponent (\path{Part18c.theorem_1_1_full_space_even_zmod2_fourNinths}, \path{theorem_1_1_full_space_even_deg_zmod2_fourNinths}).
+The subsequent modules (\texttt{Part9}--\texttt{Part18c}, bringing the verified total from $115$ to $\NLean$ headline theorems) supply unconditional polynomial-level closures over $\Ftwo[T]$: \texttt{Part13} proves Stickelberger--Swan--Dal\'en modulo~$8$ unconditionally over $\Z[X]$; \texttt{Part15a}--\texttt{Part15d} discharge \texttt{hcos} unconditionally (\path{theorem_1_3_i_zmod2_unconditional}); \texttt{Part9}--\texttt{Part12}, \texttt{Part14}, and \texttt{Part16} provide conditional full-space assemblies for odd degree and Theorem~\ref{thm:full-parallelogram}; \texttt{Part17a}--\texttt{Part17h} discharge all remaining hypotheses at $n^{-1/6+\varepsilon}$ for the case $n = 2m$, $h = h_0^2$ of Theorem~\ref{thm:full-binary} over $\Ftwo[T]$; \texttt{Part18a} implements the full-modulus Parseval mechanism over $N = D_1 H$ with linear cutoff $h_* = m/8$ (\path{sum_abs_localWalsh_le_cube}, \path{region_IV_fiber_plancherel_bound_fullModulus}), lifting the rate for $n = 2m$, $h = h_0^2$ over $\Ftwo[T]$ to $O_{h_0,\varepsilon}(n^{-1/3+\varepsilon})$ (\path{Part18a.theorem_1_1_full_space_even_zmod2_oneThird}); \texttt{Part18b1}--\texttt{Part18b3} formalize the parity-free exact $\frac{5}{9}$ local Walsh $L^1$ bound Proposition~\ref{prop:exact-walsh-mean} (\path{Part18b3.double_frob_simple_prime_local_l1_five_ninths}, \path{sum_abs_localWalsh_five_ninths}) via a purely real-integer $G^2 = q$ and Kloosterman--Fubini proof; and \texttt{Part18c} closes the case $n = 2m$, $h = h_0^2$ of Theorem~\ref{thm:full-binary} over $\Ftwo[T]$ at the $O_{h_0,\varepsilon}(n^{-4/9+\varepsilon})$ exponent (\path{Part18c.theorem_1_1_full_space_even_zmod2_fourNinths}, \path{theorem_1_1_full_space_even_deg_zmod2_fourNinths}).
 
-\emph{What the Lean artefact does not certify.} While \texttt{Part13}, \texttt{Part15d}, \texttt{Part17h}, \texttt{Part18a}--\texttt{Part18c} unconditionally formalize Stickelberger--Swan--Dal\'en modulo~$8$, \texttt{hcos}-free Theorem~\ref{thm:2s-chowla}(i), and even-degree $\Ftwo[T]$ Theorem~\ref{thm:full-binary} all the way to the full $n^{-4/9+\varepsilon}$ exponent, the following remain proved in prose in Sections~\ref{sec:collapse}--\ref{sec:full-space} and cross-checked computationally in \texttt{python/}: odd-degree Theorem~\ref{thm:full-binary} (Case~B), odd shifts (Cases~C--D) and affine translates, general even prime powers $q = 2^r$ ($r \ge 2$), and unconditional Theorem~\ref{thm:full-parallelogram} (for which \texttt{Part16} gives conditional assemblies and Section~\ref{sec:full-space} relies on the post-shear reduction and local $L^\infty$ bound).
+\emph{What the Lean artefact does not certify.} While \texttt{Part13}, \texttt{Part15d}, \texttt{Part17h}, \texttt{Part18a}--\texttt{Part18c} unconditionally formalize Stickelberger--Swan--Dal\'en modulo~$8$, \texttt{hcos}-free Theorem~\ref{thm:2s-chowla}(i), and the case $n = 2m$, $h = h_0^2$ of Theorem~\ref{thm:full-binary} over $\Ftwo[T]$ up to the $n^{-4/9+\varepsilon}$ exponent, the following are proved in prose in Sections~\ref{sec:collapse}--\ref{sec:full-space} and cross-checked computationally in \texttt{python/}: the Case~A exponent-$1$ strengthening ($n^{-1}$, Subsection~\ref{subsec:caseA-exp1}), odd-degree Theorem~\ref{thm:full-binary} (Case~B), odd shifts (Cases~C--D) and affine translates, general even prime powers $q = 2^r$ ($r \ge 2$), and Theorem~\ref{thm:full-parallelogram} together with the post-shear reduction on which it rests (\texttt{Part16} gives conditional assemblies).
 
 \bibliographystyle{amsplain}
 \bibliography{refs}

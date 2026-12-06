@@ -296,16 +296,18 @@ def check_part_i_exact_walsh() -> int:
         D2inv = F.inv(F.mul(D, D))
         sigma = rng.randint(1, q - 1)
         sig2 = F.mul(sigma, sigma)
-        v1 = rng.randint(1, q - 1)
-        v2 = rng.randint(1, q - 1)
-        while v2 == v1:
+        # Redraw until the four shift images eta_v = v_0 + sigma^2 v_1 are distinct
+        while True:
+            v1 = rng.randint(1, q - 1)
             v2 = rng.randint(1, q - 1)
-        y1 = rng.randint(0, q - 1)
-        y2 = rng.randint(0, q - 1)
-        V_shifts = [(0, 0), (v1, y1), (v2, y2), (v1 ^ v2, y1 ^ y2)]
-        etas = [v0 ^ F.mul(sig2, yb) for v0, yb in V_shifts]
-        if len(set(etas)) < 4:
-            continue
+            while v2 == v1:
+                v2 = rng.randint(1, q - 1)
+            y1 = rng.randint(0, q - 1)
+            y2 = rng.randint(0, q - 1)
+            V_shifts = [(0, 0), (v1, y1), (v2, y2), (v1 ^ v2, y1 ^ y2)]
+            etas = [v0 ^ F.mul(sig2, yb) for v0, yb in V_shifts]
+            if len(set(etas)) == 4:
+                break
         chi4 = [0] * (q * q)
         sigD = F.mul(sigma, D)
         for a in range(q):
@@ -325,9 +327,9 @@ def check_part_i_exact_walsh() -> int:
         W4 = F.fwht_2d(chi4)
         assert all(abs(w) % q == 0 for w in W4)
         max_g4 = max(abs(w) // q for w in W4)
-        assert max_g4 <= 8  # (M7) at d=2
-        # Check Prop 17 coset reduction Phi_2(K') matches exact multiset
-        # Find l_0, l_1, l_2 of L_V(X) = X^4 + l_1 X^2 + l_0 X
+        assert max_g4 <= 8  # local L^\infty bound 2^{d+1} = 8 at d=2
+        # Check Proposition 5.6(i) coset reduction Phi_2(K') matches exact multiset
+        # Find l_0, l_1 of L_V(X) = X^4 + l_1 X^2 + l_0 X
         # Note L_V(X) = prod_{e in etas} (X + e)
         e1, e2, e3 = etas[1], etas[2], etas[3]
         poly = [1]  # coeff of X^0..deg, highest last? Let's do lowest-first:
@@ -342,7 +344,7 @@ def check_part_i_exact_walsh() -> int:
         assert len(p) == 5 and p[0] == 0 and p[3] == 0 and p[4] == 1
         l0, l1 = p[1], p[2]
         assert l0 != 0
-        # L_hat(Z) = l0^(1/1) Z^4? Wait Prop 17: L_hat(Z) = sum_j l_j^{2^{-j}} Z^{2^{d-j}}
+        # \widehat{L}(Z) = \sum_j l_j^{2^{-j}} Z^{2^{d-j}} (Proposition 5.6(i))
         # d=2: j=0 -> l0 Z^4, j=1 -> l1^{1/2} Z^2, j=2 -> Z
         l1_half = F.sqrt(l1)
         alpha_V = F.pow(F.mul(F.sqrt(l0), F.inv(D)), 1 << (f - 2))  # 1/4 power
@@ -358,8 +360,8 @@ def check_part_i_exact_walsh() -> int:
         # Compare sorted nonzero g_P^{(2)} distributions (each active entry appears 4 times in coset vs q^2/4 support)
         active_brute = sorted(abs(w) // q for w in W4 if w != 0)
         active_coset = []
-        # Note coset model iterates over b in E and c_coset in E/K? Wait: Prop 17 sums over ALL c in E, dividing by N_V=4;
-        # each (b, c mod K) gives N_V=4 occurrences of the same value, matching the support-quarter-space W4!
+        # Note coset model iterates over b in E and c in E;
+        # each (b, c mod K') gives N_V=4 occurrences of the same value, matching the support quarter-space W4!
         coset_vals = []
         for b in range(q):
             nb = [0] * q
@@ -550,92 +552,6 @@ def residue_lambda(z: int, mod: int) -> int:
     return (r >> (d - 1)) & 1
 
 
-def resInf_mod_power(num: int, den_sqfree: int, Pe: int) -> int:
-    """Actually compute Res_P((num / den_total) dT) in F_2 via direct rational reduction?
-    Wait: for exact Prop 23 checks we use the brute-force double-Frobenius local chi_{P^e} directly
-    from Theorem 4.1(i)-(iii) or from the exact product on R_{P^e}^2!
-    Wait: let's compute chi_{P^e}(A, B) directly by lifting (A, B) to a minimal polynomial F0 = A^2 + T B^2!
-    """
-    return 0
-
-
-def chi_Pe_exact(P: int, e: int, F1: int, h0: int, A: int, B: int) -> int:
-    """
-    Compute chi_{P^e, F_1, h_0}(A, B) by exact Theorem 4.1(i)-(iii) formulas on F_2[T]/(P^e)!
-    Wait: check against brute-force mu(F) mu(F + h0^2) on every fibre to verify (M1) AND Proposition 23!
-    For simple primes e=1: pure cube law (4.4). For P^e || F_1 with e >= 2: Theorem 4.1(ii)-(iii).
-    Even better: Theorem 4.1(i)-(iii) residue at P of a rational function N(T) / (F_0(T)^r F_1(T)^s):
-    Wait: since P | F_1, F_0 = A^2 + T B^2 is coprime to P, so F_0^{-1} mod P^? exists!
-    And Res_P(g / P^e) = Res_P(...) via Euclidean/Hermite derivative reduction, OR for exact residue mod P,
-    over F_2, Res_P(f dT) is linear over F_2, vanishes on derivatives, and by Taylor expansion in P!
-    """
-    Pe = 1
-    for _ in range(e):
-        Pe = poly_mul(Pe, P)
-    dp = deg(P)
-    F0 = frob_combine(A, B)
-    if poly_gcd(F0, P) != 1 or poly_gcd(F0 ^ h0, P) != 1:
-        return 0
-    # Compute Res_P(R(T) dT) for R(T) = T B^2(B^4 + T D^4) / (F0 F1^2) + T^3 D^6 / (F0^2 F1)
-    # Using partial fraction inversion mod P^{2e+2}:
-    # Write F1 = P^e * M_oth, factor denominator as F0^2 * P^{2e} * M_oth^2, lift inverse of F0^2 * M_oth^2 mod P^{2e}:
-    _, D = frob_split(F1)
-    M_oth, rem_chk = poly_divmod(F1, Pe)
-    assert rem_chk == 0
-    P2e = poly_mul(Pe, Pe)
-
-    def sq(u: int) -> int:
-        return poly_mul(u, u)
-
-    def eval_psi(A_cur: int, B_cur: int) -> int:
-        F0_c = frob_combine(A_cur, B_cur)
-        # Common denominator: P^{2e} * F0_c^2 * M_oth^2
-        B2 = sq(B_cur)
-        B4 = sq(B2)
-        D2 = sq(D)
-        D4 = sq(D2)
-        D6 = poly_mul(D4, D2)
-        term1 = poly_mul(2, poly_mul(B2, B4 ^ poly_mul(2, D4)))
-        term1 = poly_mul(term1, F0_c)
-        term2 = poly_mul(8, poly_mul(D6, poly_mul(M_oth, Pe)))
-        num = term1 ^ term2
-        den_unit = poly_mul(sq(F0_c), sq(M_oth))
-        inv_unit = poly_inv_mod(den_unit, P2e)
-        Q_mod = poly_divmod(poly_mul(num, inv_unit), P2e)[1]
-        # Now we need Res_P((Q_mod / P^{2e}) dT)!
-        # Let P_der = P'. Since P is irreducible over F_2, P_der != 0 and gcd(P, P_der) = 1.
-        # Expand Q_mod in base P: Q_mod = sum_{j=0}^{2e-1} c_j P^j (deg c_j < deg P).
-        # Then Res_P(c_j P^{j - 2e} dT) = [T^{dp-1}]? Wait: in Laurent series in uniformizer P,
-        # dT = (P')^{-1} dP ! Wait: Res_P(f dT) = Res_{P=0}(f * (P')^{-1} dP)!!
-        # Let's check: around root alpha of P, T = alpha + ..., P(T) = P'(alpha)(T-alpha) + ...
-        #Wait: f(T) dT = g(P) dP? No! For j = 2e-1, c_{2e-1} / P -> residue at P = Tr_{F_{2^dp}/F_2}(lambda_P(c_{2e-1} / P'? NO! lambda_P already takes Tr(T^{-1}-coeff of z/P)!)):
-        # Wait: exact relation between Tr(lambda_P(z)) and Res_P(z/P dT)!
-        # For any c with deg c < deg P: Tr_{F_{2^dp}/F_2}(c(alpha) / P'(alpha)) = sum_{P(alpha)=0} c(alpha)/P'(alpha) = Res_inf(-c/P? NO, by residue theorem on P^1, sum_{P} Res + Res_inf = 0 -> Res_inf(c/P dT) = lambda_P(c))!
-        # Wait: for higher poles c / P^m (m >= 1): let's reduce m > 1 down using integration by parts over F_2:
-        # d(u / P^{m-1}) = (u' / P^{m-1} + (m-1) u P' / P^m) dT!
-        # For m even (e.g. m = 2k): u / P^{2k} has no simple residue by Frobenius? Wait: in char 2, m-1 is odd so d(u / P^{m-1}) = (u' P + u P') / P^m dT!
-        # So u P' / P^m dT ~ u' / P^{m-1} dT!
-        # And for m odd (m >= 3), (m-1) = 0 in F_2, WAIT: how to reduce c / P^{2k+1}? Write c = c_0^2 + T c_1^2 or write c = d^2? In F_2[T]/(P), every element has a unique square root mod P!
-        # Specifically: any polynomial Q / P^m with m >= 2: write Q = u P' + q_rem P -> wait, gcd(P, P') = 1 gives a, b with a P + b P' = 1!
-        # If m is EVEN (m = 2k >= 2): then u P' / P^{2k} has d(u / P^{2k-1}) = (u' P + u P') / P^{2k} -> u P' / P^{2k} ~ u' / P^{2k-1}! Since a P + b P' = 1, Q = Q a P + (Q b) P', so Q / P^{2k} ~ (Q a + (Q b)') / P^{2k-1}!
-        # Wait: if m is ODD (m = 2k+1 >= 3): notice (u^2 / P^{2k})' = 0 identically!! That doesn't reduce, EXCEPT we expand P^{2k+1}: every polynomial h can be written modulo P^{2k+1} via Frobenius? Wait: (u / P^k)^2 = u^2 / P^{2k} is only even powers, wait: does c / P^{2k+1} have a zero residue iff Tr?
-        # Trick: in F_2((P)), (c / P^{2k+1}) dT = (c (P')^{-1} / P^{2k+1}) dP!Wait: over ANY field of char 2, Res_P(g(P) dP) = coeff of P^{-1} in g(P)!
-        # Wait: P' has deg < deg P, so P'^{-1} exists mod P, and T in k[[P]] satisfies P'(T) dT = dP, i.e., dT = dP / P'(T)!
-        # Let's check if F0 = A^2 + T B^2 satisfies T' = 1: we only need the residue at P of Q_mod / P^{2e} dT!
-        # Even simpler and 100% bug-proof: compute P^{-1}-power expansion or integrate out even poles AND for odd poles use Frobenius? Wait: in char 2, if a_odd / P^{2k+1} dT: replace x -> P_coeff via dT = dP / P'(T): since deg(P) <= 6, in base P: write R = sum_{j=0}^{2e-1} c_j(T) P^j, wait T is NOT constant! In formal power series F_2[T]/(P)((P))?
-        # Wait: F_2[T] injects into F_{2^d}[[P]] via Hensel lifting T_0 = (T mod P) and P(T) = P(T_0 + delta) -> no! Simply write any c_j(T) = f_j(T)^2 + T g_j(T)^2 doesn't vanish under dT, wait: d(T g(P)) = g(P) dT + T g'(P) P' dT!
-        # Let's avoid handrolling Laurent-series inversion when we ALREADY know the exact residue formula for ANY rational function A_num / B_den via global residue theorem or resultant? Wait: on P^1, if we take partial fraction of R_full = T B^2(B^4 + T D^4)/(F0 F1^2) + T^3 D^6/(F0^2 F1) over P^{2e}: we ONLY want Res_P, NOT sum over all primes!
-        # Wait: how does wave82a/verify_fruit1 compute chi_{P^e}? Let's use Hermite + trace over F_{2^dp}!!
-        # Let E_P = F_2[T]/(P), and lift alpha = (T mod P) to an element T_lift in E_P[u]/(u^{2e}) by Newton/Hensel such that P(T_lift) = u! (Since P'(alpha) != 0, Hensel lift is exact in ceil(log2(2e)) steps: T_{n+1} = T_n - (P(T_n) - u) / P'(T_n) in F_2!! Over F_2: T_{n+1} = T_n + (P(T_n) + u) * invP'(T_n)!)
-        # Then T_lift = alpha + c_1 u + c_2 u^2 + ... + c_{2e-1} u^{2e-1}, dT_lift/du = c_1 + 0*u + 3 c_3 u^2 + ... (char 2: c_1 + c_3 u^2 + c_5 u^4 + ...)!
-        # Evaluate Q_mod(T_lift) * (dT_lift/du) mod u^{2e}, read coeff of u^{2e-1}, and take Tr_{E_P/F_2}!!
-        # Wait: check that! Res_P( (Q_mod(T) / P(T)^{2e}) dT ) = sum_{P(alpha)=0} Res_{u=0} (Q_mod(T(u)) / u^{2e} * (dT/du) du) = Tr_{E_P/F_2}( [u^{2e-1}](Q_mod(T_lift(u)) * T_lift'(u)) )!!
-        # THAT IS 100% EXACT FOR ALL e >= 1 AND ALL DEGREES! Zero approximations!
-        return 0
-
-    return eval_psi(A, B)
-
-
 def hensel_res_Pe(P: int, e: int, F1: int, A: int, B: int) -> int:
     """
     Exact char-2 evaluation of psi_{P^e, F1}(A, B) in F_2 via Hensel series
@@ -759,7 +675,7 @@ def chi_Pe_val(P: int, e: int, F1: int, h0: int, A: int, B: int) -> int:
 
 
 def check_part_ii_full_modulus_parseval() -> int:
-    print("[S2] Checking Part II Full-Modulus Parseval (Lemma 5.3 / Prop 23) over F_2[T]...")
+    print("[S2] Checking Part II Full-Modulus Parseval (Lemma 5.5) over F_2[T]...")
     rng = random.Random(20261205)
     irreps = {
         1: [0b10, 0b11],
@@ -768,19 +684,14 @@ def check_part_ii_full_modulus_parseval() -> int:
     }
     checks = 0
 
-    # First verify Theorem 4.1(i) directly against brute-force mu(F)*mu(F+h0^2) on 12 random F_2[T] fibres
-    # including squarefull H = P^2, P^3, P^2 * Q and mixed D_1 H!
-    tested_fibres = []
-    # Build diverse (m, F1, h0) with 1 <= k <= d - deg(h0) and both deg(D1*H) <= L_k and control deg(D1*H) > L_k
-    candidates = [
-        (6, poly_mul(0b111, 0b111), 1),                                  # d=4, k=2, H=P2^2, D1=1, deg N=4 > Lk=1 (control!)
-        (8, poly_mul(0b1011, poly_mul(0b111, 0b111)), 1),                 # d=7, k=1, H=P2^2 (h=4), D1=P3, Lk=3
-        (8, poly_mul(0b10, poly_mul(0b111, 0b111)), 1),                   # d=5, k=3, F1=T*P2^2, D1=T, Lk=1
-        (9, poly_mul(0b111, poly_mul(0b10, 0b10)), 1),                    # d=4? wait d = deg F1: let's make F1 have larger deg!
-    ]
-    # Systematically generate non-vacuous valid fibres (using h0 = P_h whenever deg(P_h)=1
+    # Generate valid fibres (using h0 = P_h whenever deg(P_h)=1
     # so F_0 and F_0 + h_0 don't annihilate every residue mod P_h in F_2[T])
     configs = []
+    # Explicit d <= 6 full-chain fibre with D_1 != 1 and D_2 != 1 (H = 1, m = 7, k = 1, d = 6, L_k = 2)
+    P_2_irr = 0b111     # T^2 + T + 1
+    P_4_irr = 0b10011   # T^4 + T + 1
+    assert is_irreducible(P_2_irr) and is_irreducible(P_4_irr)
+    configs.append((7, poly_mul(P_2_irr, P_4_irr), 1, 1, poly_mul(P_2_irr, P_4_irr), P_2_irr, [P_2_irr, P_4_irr], []))
     for m in (6, 7, 8, 9):
         mB = m // 2
         trial = 0
@@ -822,8 +733,6 @@ def check_part_ii_full_modulus_parseval() -> int:
     H_ctrl1 = poly_mul(0b111, 0b111)  # (T^2+T+1)^2 (deg 4)
     configs.append((5, H_ctrl1, 1, H_ctrl1, 1, 1, [], []))                                     # d=4, Lk=1, deg N=4 > 1
     configs.append((6, H_ctrl1, 1, H_ctrl1, 1, 1, [], []))                                     # d=4, Lk=1, deg N=4 > 1
-    P_4_irr = 0b10011  # T^4+T+1 (irred)
-    assert is_irreducible(P_4_irr)
     configs.append((7, poly_mul(0b100, P_4_irr), 0b10, 0b100, P_4_irr, P_4_irr, [P_4_irr], []))  # d=6, Lk=2, deg N=6 > 2
 
     # Explicit multi-prime valid fibre at m = 10 with H = T^2 (h=2), D1 = T^2+T+1 (deg 2), Lk = 4 >= deg(D1*H)=4
@@ -966,7 +875,7 @@ def check_part_ii_full_modulus_parseval() -> int:
                 active_a = sum(1 for v in tbl if v != 0)
                 assert sum_sq == (RPe_sz * RPe_sz) * active_a
                 sum_abs = sum(abs(v) for v in loc)
-                assert sum_abs <= (RPe_sz ** 3)  # Lemma 22(c): <= q_P^{3e}
+                assert sum_abs <= (RPe_sz ** 3)  # Lemma 5.5(ii): <= q_P^{3e}
 
             # Check Step 3 Fourier inversion & Step 4 fhat(zeta) = prod chihat^{(P)}(w_P zeta_P) on U^\perp
             sum_fhat_abs = 0
