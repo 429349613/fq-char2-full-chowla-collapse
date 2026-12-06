@@ -2,8 +2,8 @@
 """
 Fast End-to-End Verification Runner for the Characteristic-2 Chowla Collapse Suite.
 
-Executes the fast verification profiles across all 8 pure-stdlib scripts in isolated mode
-(`python -B -I`) in parallel (under 60s wall clock) and exits 0 iff every script passes
+Executes the fast verification profiles across all 11 pure-stdlib scripts in isolated mode
+(`python -B -I`) in parallel (under 90s wall clock) and exits 0 iff every script passes
 with 0 mismatches. Pass `--sequential` to run one script at a time.
 
 Scope note: this is a SMOKE suite.  The rank-landscape step runs
@@ -47,6 +47,7 @@ def main() -> int:
         ("Part 4D: Exact 5/9 Walsh Mean & Full-Modulus Parseval", [py_dir / "verify_exact_walsh_and_full_parseval.py"]),
         ("Part 4E: Exponent-1 Cases B-D & Hypercubes W_d", [py_dir / "verify_exponent_one_and_hypercubes.py"]),
         ("Part 5: R2 Audit Fix Re-Verification", [py_dir / "verify_fruit1_r2_fixes.py"]),
+        ("Part 6: Sharp Odd-Order & Mixed-Shift Selberg O(m^-2)", [py_dir / "verify_odd_order_and_mixed_slices.py"]),
     ]
     steps = [(i, lbl, args, py_dir) for i, (lbl, args) in enumerate(raw_steps)]
 

@@ -36,3 +36,8 @@ import Char2Chowla.Part19bFibreVdCExponentOne
 import Char2Chowla.Part20a1OddLocalization
 import Char2Chowla.Part20a2OddFibreVdC
 import Char2Chowla.Part20bCaseBAndAllDegExpOne
+import Char2Chowla.Part21a1RestrictedBoxAndCompletion
+import Char2Chowla.Part21a2RestrictedVdC
+import Char2Chowla.Part21a3RestrictedEvenL1
+import Char2Chowla.Part21a4RestrictedOddL1
+import Char2Chowla.Part21bCasesCDAndAffineExpOne

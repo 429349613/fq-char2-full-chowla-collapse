@@ -954,3 +954,68 @@ axioms above.
 #print axioms Char2Chowla.Part20b.theorem_B_full_space_odd_deg_zmod2_expOne
 #print axioms Char2Chowla.Part20b.theorem_all_degree_square_shift_zmod2_expOne
 #print axioms Char2Chowla.Part20b.theorem_all_degree_square_shift_zmod2_expOne_all_pos
+
+-- Part 21a1: T-Restricted Boxes, Fibre Sums & X-Twisted W(8) Completion (16 headline theorems -> 863 total)
+#print axioms Char2Chowla.Part21a1.coeff_zero_aShift
+#print axioms Char2Chowla.Part21a1.evenResBoxEquiv_split0_split1
+#print axioms Char2Chowla.Part21a1.oddResBoxEquiv_split0_split1
+#print axioms Char2Chowla.Part21a1.evenResFibreSum_eq_subtype
+#print axioms Char2Chowla.Part21a1.oddResFibreSum_eq_subtype
+#print axioms Char2Chowla.Part21a1.abs_evenResFibreSum_le_pow
+#print axioms Char2Chowla.Part21a1.abs_oddResFibreSum_le_pow
+#print axioms Char2Chowla.Part21a1.zmod2_ne_zero_iff_eq_one
+#print axioms Char2Chowla.Part21a1.fibreSum_eq_add_evenRes
+#print axioms Char2Chowla.Part21a1.oddFibreSum_eq_add_oddRes
+#print axioms Char2Chowla.Part21a1.abs_resCorrSum_le_pow
+#print axioms Char2Chowla.Part21a1.chiHcan_shift_eq
+#print axioms Char2Chowla.Part21a1.chiP_shift_eq
+#print axioms Char2Chowla.Part21a1.res_vdc_cauchy_schwarz_core
+#print axioms Char2Chowla.Part21a1.walsh2_mul_X_eq
+#print axioms Char2Chowla.Part21a1.abs_resCorrSum_le_w8
+
+-- Part 21a2: T-Restricted Bad-Shift Counting & Fibre VdC Bounds prop:vdc-restricted (5 headline theorems -> 868 total)
+#print axioms Char2Chowla.Part21a2.card_resBadShift_fiber_le
+#print axioms Char2Chowla.Part21a2.proposition_even_restricted_vdc_sq
+#print axioms Char2Chowla.Part21a2.proposition_even_restricted_vdc
+#print axioms Char2Chowla.Part21a2.proposition_odd_restricted_vdc_sq
+#print axioms Char2Chowla.Part21a2.proposition_odd_restricted_vdc
+
+-- Part 21a3: Even-Degree Restricted Full-Fibre L1 Bound & Case A All-m Closure (9 headline theorems -> 877 total)
+#print axioms Char2Chowla.Part21a3.choose_add_four_le
+#print axioms Char2Chowla.Part21a3.sum_union_le_of_nonneg
+#print axioms Char2Chowla.Part21a3.sum_biUnion_le_of_nonneg
+#print axioms Char2Chowla.Part21a3.csf_pos
+#print axioms Char2Chowla.Part21a3.sqfull_monic_filter_card_le
+#print axioms Char2Chowla.Part21a3.param_inequalities_all
+#print axioms Char2Chowla.Part21a3.even_fibre_l1_assembly_expOne
+#print axioms Char2Chowla.Part21a3.caseA_even_fibre_l1_expOne_all_pos
+#print axioms Char2Chowla.Part21a3.corollary_restricted_even_l1_expOne
+
+-- Part 21a4: Odd-Degree Restricted Full-Fibre L1 Bound & Case B All-m Closure (2 headline theorems -> 879 total)
+#print axioms Char2Chowla.Part21a4.corollary_restricted_odd_l1_expOne
+#print axioms Char2Chowla.Part21a4.caseB_odd_fibre_l1_expOne_all_pos
+
+-- Part 21b: Cases C & D (h = X h1^2), Affine Translates & Unified Theorem 1.1 (23 headline theorems -> 902 total)
+#print axioms Char2Chowla.Part21b.fullSpaceCorr_eq_fullSpaceCorrShift
+#print axioms Char2Chowla.Part21b.abs_fullSpaceCorrShift_le_one
+#print axioms Char2Chowla.Part21b.X_dvd_iff_coeff_zero
+#print axioms Char2Chowla.Part21b.muZMod2_X_mul
+#print axioms Char2Chowla.Part21b.muZMod2_X_mul_prod
+#print axioms Char2Chowla.Part21b.muZMod2_X_mul_prod_of_X_dvd_G0
+#print axioms Char2Chowla.Part21b.caseC_integer_decomposition
+#print axioms Char2Chowla.Part21b.theorem_C_full_space_odd_X_sq_expOne
+#print axioms Char2Chowla.Part21b.caseD_integer_decomposition
+#print axioms Char2Chowla.Part21b.theorem_D_full_space_even_X_sq_expOne
+#print axioms Char2Chowla.Part21b.theorem_CD_all_degree_X_sq_expOne_all_pos
+#print axioms Char2Chowla.Part21b.affineTranslate_apply
+#print axioms Char2Chowla.Part21b.affineTranslate_self
+#print axioms Char2Chowla.Part21b.affineTranslate_X
+#print axioms Char2Chowla.Part21b.affineTranslate_X_add_C
+#print axioms Char2Chowla.Part21b.affineTranslate_monic_and_deg
+#print axioms Char2Chowla.Part21b.muZMod2_ringEquiv
+#print axioms Char2Chowla.Part21b.muZMod2_affineTranslate
+#print axioms Char2Chowla.Part21b.fullSpaceCorrShift_affineTranslate
+#print axioms Char2Chowla.Part21b.theorem_affine_X_sq_expOne_all_pos
+#print axioms Char2Chowla.Part21b.theorem_full_binary_chowla_casesAD_expOne_all_pos
+#print axioms Char2Chowla.Part21b.theorem_full_binary_chowla_paper_form_expOne_all_pos
+#print axioms Char2Chowla.Part21b.theorem_all_deg_le_one_shifts_expOne_all_pos
