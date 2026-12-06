@@ -1019,3 +1019,70 @@ axioms above.
 #print axioms Char2Chowla.Part21b.theorem_full_binary_chowla_casesAD_expOne_all_pos
 #print axioms Char2Chowla.Part21b.theorem_full_binary_chowla_paper_form_expOne_all_pos
 #print axioms Char2Chowla.Part21b.theorem_all_deg_le_one_shifts_expOne_all_pos
+
+-- Part 22a1: Hypercube Subspaces, Good-Prime Lower Bound 2^d <= q_P & lem:hypercube-char (17 headline theorems -> 919 total)
+#print axioms Char2Chowla.Part22a1.rt2Pow_pow_two_pow
+#print axioms Char2Chowla.Part22a1.tr_mul_pow_two_pow
+#print axioms Char2Chowla.Part22a1.card_subspaceFinset
+#print axioms Char2Chowla.Part22a1.sum_signZ2_subspace
+#print axioms Char2Chowla.Part22a1.chiHyper_W_invariant
+#print axioms Char2Chowla.Part22a1.card_hypercubeFinset
+#print axioms Char2Chowla.Part22a1.hypercubeBadPoly_ne_zero
+#print axioms Char2Chowla.Part22a1.abs_fullSpaceHypercubeCorr_le_one
+#print axioms Char2Chowla.Part22a1.fullSpaceHypercubeCorr_even_frobenius
+#print axioms Char2Chowla.Part22a1.fullSpaceHypercubeCorr_odd_frobenius
+#print axioms Char2Chowla.Part22a1.etaLinearMap_injOn
+#print axioms Char2Chowla.Part22a1.finrank_localSubspace
+#print axioms Char2Chowla.Part22a1.good_prime_card_ge_two_pow_d
+#print axioms Char2Chowla.Part22a1.good_prime_deg_ge_d
+#print axioms Char2Chowla.Part22a1.prod_chiP_eq_chiHyper
+#print axioms Char2Chowla.Part22a1.even_hypercube_box_factorization
+#print axioms Char2Chowla.Part22a1.odd_hypercube_box_factorization
+
+-- Part 22a2: Coset Power Sums, Linearized Interpolant, Sheared Cube & Post-Shear Closed Form (14 headline theorems -> 933 total)
+#print axioms Char2Chowla.Part22a2.exists_subspacePoly_linearized
+#print axioms Char2Chowla.Part22a2.derivative_subspacePoly
+#print axioms Char2Chowla.Part22a2.sum_inv_subspace_coset
+#print axioms Char2Chowla.Part22a2.subspace_lagrange_sum
+#print axioms Char2Chowla.Part22a2.lem_power_sums
+#print axioms Char2Chowla.Part22a2.exists_linearized_interpolant
+#print axioms Char2Chowla.Part22a2.unique_linearized_interpolant
+#print axioms Char2Chowla.Part22a2.tr_mul_linEval
+#print axioms Char2Chowla.Part22a2.tr_mul_linAdj_subspace_eq_zero
+#print axioms Char2Chowla.Part22a2.lem_sheared_cube
+#print axioms Char2Chowla.Part22a2.card_linAdj_cubic_le_three_pow
+#print axioms Char2Chowla.Part22a2.lem_post_shear_closed_form
+#print axioms Char2Chowla.Part22a2.lem_post_shear_integrality
+#print axioms Char2Chowla.Part22a2.lem_post_shear_linf
+
+-- Part 22a3: Shifted Local Hypercube Bound W_d (lem:Wd) & Polynomial-Ring Lift (5 headline theorems -> 938 total)
+#print axioms Char2Chowla.Part22a3.lem_Wd_part_a
+#print axioms Char2Chowla.Part22a3.lem_Wd_part_b
+#print axioms Char2Chowla.Part22a3.lem_Wd_part_c_zero_freq
+#print axioms Char2Chowla.Part22a3.lem_Wd_unified
+#print axioms Char2Chowla.Part22a3.abs_localWalsh_chiPHyperShift_le
+
+-- Part 22b1: Hypercube Fibre VdC (prop:vdc-hyper), lem:gamma-d & General Divisor Moment (10 headline theorems -> 948 total)
+#print axioms Char2Chowla.Part22b1.hyperA_lt_hyperC
+#print axioms Char2Chowla.Part22b1.lem_gamma_d
+#print axioms Char2Chowla.Part22b1.sum_pow_omega_monicDeg
+#print axioms Char2Chowla.Part22b1.abs_corrSumHyperBox_le_wd
+#print axioms Char2Chowla.Part22b1.card_hyperBadShift_fiber_le
+#print axioms Char2Chowla.Part22b1.hyper_powerset_sum_bounds
+#print axioms Char2Chowla.Part22b1.prop_vdc_hyper_even_sq
+#print axioms Char2Chowla.Part22b1.prop_vdc_hyper_even
+#print axioms Char2Chowla.Part22b1.prop_vdc_hyper_odd_sq
+#print axioms Char2Chowla.Part22b1.prop_vdc_hyper_odd
+
+-- Part 22b2: General Good-Fibre Trichotomy & Even-Degree Hypercube L1 Assembly at Exponent 1 (3 headline theorems -> 951 total)
+#print axioms Char2Chowla.Part22b2.good_fibre_trichotomy_general
+#print axioms Char2Chowla.Part22b2.param_inequalities_d
+#print axioms Char2Chowla.Part22b2.even_hypercube_l1_expOne
+
+-- Part 22b3: Odd-Degree Hypercube L1 Assembly, Unified Theorem 1.2(i) (All d >= 1, All n >= 1) & d = 2 Parallelogram Corollary (6 headline theorems -> 957 total)
+#print axioms Char2Chowla.Part22b3.odd_hypercube_l1_expOne
+#print axioms Char2Chowla.Part22b3.theorem_1_2_even_expOne
+#print axioms Char2Chowla.Part22b3.theorem_1_2_odd_expOne
+#print axioms Char2Chowla.Part22b3.theorem_1_2_i_hypercube_expOne_all_pos
+#print axioms Char2Chowla.Part22b3.theorem_1_2_i_hypercube_basis_expOne_all_pos
+#print axioms Char2Chowla.Part22b3.corollary_1_2_i_parallelogram_4pt_expOne_all_pos

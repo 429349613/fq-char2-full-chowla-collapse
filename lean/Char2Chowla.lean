@@ -41,3 +41,9 @@ import Char2Chowla.Part21a2RestrictedVdC
 import Char2Chowla.Part21a3RestrictedEvenL1
 import Char2Chowla.Part21a4RestrictedOddL1
 import Char2Chowla.Part21bCasesCDAndAffineExpOne
+import Char2Chowla.Part22a1HypercubeLocalChar
+import Char2Chowla.Part22a2PowerSumsAndPostShear
+import Char2Chowla.Part22a3ShiftedHypercubeWd
+import Char2Chowla.Part22b1HypercubeFibreVdC
+import Char2Chowla.Part22b2HypercubeEvenAssembly
+import Char2Chowla.Part22b3HypercubeOddAndTheorem12
