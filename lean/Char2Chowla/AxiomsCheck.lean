@@ -1170,3 +1170,91 @@ axioms above.
 #print axioms Char2Chowla.Part23c2.corollary_1_4_iv_sign_change_half
 #print axioms Char2Chowla.Part23c2.corollary_1_4_iv_mixed_sign_density
 #print axioms Char2Chowla.Part23c2.corollary_1_4_v_singleton_exact
+
+-- Part 24a1: 3-Step Cubic Annihilation & Global L1 Pole-Avoidance (Lemma 1.1) (9 headline theorems -> 1034 total)
+#print axioms Char2Chowla.Part24a1.card_subBox
+#print axioms Char2Chowla.Part24a1.card_frobNormSubspace
+#print axioms Char2Chowla.Part24a1.card_subBox_filter_dvd
+#print axioms Char2Chowla.Part24a1.cube_three_diff_eq_zero
+#print axioms Char2Chowla.Part24a1.lem_3step_cubic_annihilation_local
+#print axioms Char2Chowla.Part24a1.lem_3step_cubic_annihilation_local_plain
+#print axioms Char2Chowla.Part24a1.lem_3step_cubic_annihilation_l1
+#print axioms Char2Chowla.Part24a1.abs_one_sub_finset_prod_le
+#print axioms Char2Chowla.Part24a1.lem_3step_cubic_annihilation_l1_multi
+
+-- Part 24a2: Generalized (k+1)-Step Local Walsh Bound (Lemma 1.2) (7 headline theorems -> 1041 total)
+#print axioms Char2Chowla.Part24a2.card_poleStab_le
+#print axioms Char2Chowla.Part24a2.exists_mem_poleStab_of_iterSymmDiff_empty
+#print axioms Char2Chowla.Part24a2.sum_bits_eq_sum_iterSymmDiff
+#print axioms Char2Chowla.Part24a2.lem_gen_kplus1_walsh_general
+#print axioms Char2Chowla.Part24a2.lem_gen_kplus1_walsh
+#print axioms Char2Chowla.Part24a2.lem_gen_kplus1_walsh_cor
+#print axioms Char2Chowla.Part24a2.abs_localWalsh_deltaList_chiMultiP_le
+
+-- Part 24b1A: Iterated Subgroup Cauchy-Schwarz, Congruence Counts & Injective Fourier Completion (7 headline theorems -> 1048 total)
+#print axioms Char2Chowla.Part24b1A.weightedSubgroupCS_step
+#print axioms Char2Chowla.Part24b1A.iteratedSubgroupCS
+#print axioms Char2Chowla.Part24b1A.weightedIteratedSubgroupCS
+#print axioms Char2Chowla.Part24b1A.card_frobNorm_congr_le
+#print axioms Char2Chowla.Part24b1A.card_rSubspace_congr_le
+#print axioms Char2Chowla.Part24b1A.card_frobNorm_dvd_snd_le
+#print axioms Char2Chowla.Part24b1A.abs_subBox_delta_chiProd_le
+
+-- Part 24b1: Multi-Fibre Iterative Van der Corput Engine (Theorem 1.3 / prop:multifibre-vdc) (4 headline theorems -> 1052 total)
+#print axioms Char2Chowla.Part24b1.card_subgroupR
+#print axioms Char2Chowla.Part24b1.card_subgroupFN
+#print axioms Char2Chowla.Part24b1.binSubgroupList_length
+#print axioms Char2Chowla.Part24b1.prop_multifibre_vdc
+
+-- Part 24b2A: Greedy Bin-Packing, Rankin Smooth Tail & Squarefull Tail (5 headline theorems -> 1057 total)
+#print axioms Char2Chowla.Part24b2A.greedyBinPack_pairwise_gt
+#print axioms Char2Chowla.Part24b2A.greedyBinPack_deg_sum
+#print axioms Char2Chowla.Part24b2A.card_greedyBinPack_le_two_mul_s
+#print axioms Char2Chowla.Part24b2A.rankin_j0_smooth_tail
+#print axioms Char2Chowla.Part24b2A.sqfull_monicDeg_tail
+
+-- Part 24b2B1: Two-Linear-Form Selberg Upper-Bound Sieve Core (5 headline theorems -> 1062 total)
+#print axioms Char2Chowla.Part24b2B1.selbergG_union_eq
+#print axioms Char2Chowla.Part24b2B1.selberg_optimal_form
+#print axioms Char2Chowla.Part24b2B1.card_degreeLT_two_linear_dvd
+#print axioms Char2Chowla.Part24b2B1.selberg_J_lower_bound
+#print axioms Char2Chowla.Part24b2B1.selberg_two_linear_sieve
+
+-- Part 24b2B2: Regime 2 Pairwise-Divisibility Density Bound (3 headline theorems -> 1065 total)
+#print axioms Char2Chowla.Part24b2B2.eulerFacSq_nonneg
+#print axioms Char2Chowla.Part24b2B2.sum_euler_factor_le
+#print axioms Char2Chowla.Part24b2B2.regime2_density_bound
+
+-- Part 24b2C: Arbitrary-Shift Multi-Fibre Frobenius Factorization & CRT Split (6 headline theorems -> 1071 total)
+#print axioms Char2Chowla.Part24b2C.prod_muZMod2_eq_prod_fibres
+#print axioms Char2Chowla.Part24b2C.muZMod2_frob_single_even
+#print axioms Char2Chowla.Part24b2C.muZMod2_frob_single_odd
+#print axioms Char2Chowla.Part24b2C.single_crt_split_of_sign
+#print axioms Char2Chowla.Part24b2C.multi_fibre_crt_split
+#print axioms Char2Chowla.Part24b2C.abs_sum_monicDeg_le_subBox_avg
+
+-- Part 24b2CR: Prime-Divisor Counting, Window Lemma & Threshold Selection (6 headline theorems -> 1077 total)
+#print axioms Char2Chowla.Part24b2CR.exists_divisor_in_window
+#print axioms Char2Chowla.Part24b2CR.card_monicDeg_exists_prime_deg_le
+#print axioms Char2Chowla.Part24b2CR.card_monicDeg_exists_two_primes_deg_le
+#print axioms Char2Chowla.Part24b2CR.card_monicDeg_two_primes_sum_ge_le
+#print axioms Char2Chowla.Part24b2CR.exists_rankin_regime0_threshold
+#print axioms Char2Chowla.Part24b2CR.exists_large_m_params
+
+-- Part 24b2CS: Admissible Splits, Greedy Bin-Packing & Regime 0-2/4B-i Bounds (5 headline theorems -> 1082 total)
+#print axioms Char2Chowla.Part24b2CS.subBox_avg_le_splitVdCRhs
+#print axioms Char2Chowla.Part24b2CS.smallBadMod_props
+#print axioms Char2Chowla.Part24b2CS.splitVdCRhs_le_of_params
+#print axioms Char2Chowla.Part24b2CS.greedyBinPack_largePrimes_bounds
+#print axioms Char2Chowla.Part24b2CS.regime012_4bi_density_bounds
+
+-- Part 24b2: Complete Arbitrary-Shift Characteristic-2 Chowla Conjecture at Exponent 1 (Theorem 1.4) (9 headline theorems -> 1091 total)
+#print axioms Char2Chowla.Part24b2.abs_fullSpaceCorr_le_fullSpaceFibreL1
+#print axioms Char2Chowla.Part24b2.even_avg_le_splitVdCRhs
+#print axioms Char2Chowla.Part24b2.odd_avg_le_splitVdCRhs
+#print axioms Char2Chowla.Part24b2.unified_regime_L1_bound
+#print axioms Char2Chowla.Part24b2.thm_complete_char2_chowla_slice
+#print axioms Char2Chowla.Part24b2.thm_complete_char2_chowla_even
+#print axioms Char2Chowla.Part24b2.thm_complete_char2_chowla_odd
+#print axioms Char2Chowla.Part24b2.thm_complete_char2_chowla_full
+#print axioms Char2Chowla.Part24b2.thm_complete_char2_chowla_corr
