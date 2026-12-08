@@ -1582,3 +1582,34 @@ axioms above.
 #print axioms Char2Chowla.Part26.square_dvd_iff_dvd_splits
 #print axioms Char2Chowla.Part26.card_degreeLT_dvd
 #print axioms Char2Chowla.Part26.card_frobenius_box_square_dvd
+
+-- Part 28*: Complete General L >= 1 Global Dilated-Shift Mobius -> Liouville Chowla over (ZMod 2)[X] (29 headline theorems)
+#print axioms Char2Chowla.Part28a1.lambdaZMod2_mul_sq
+#print axioms Char2Chowla.Part28a1.lambdaZMod2_eq_sum_sqDiv
+#print axioms Char2Chowla.Part28a1.compatible_class_iff
+#print axioms Char2Chowla.Part28a1.sum_deg_le_lcm_deg_add_budget
+#print axioms Char2Chowla.Part28a1.card_compatTupleFinset_le
+#print axioms Char2Chowla.Part28a1.prod_lambda_eq_sum_tupleBox
+#print axioms Char2Chowla.Part28b1.char2_cube_expand_div
+#print axioms Char2Chowla.Part28b1.sum_bits3_dilQuadTerm_eq_zero
+#print axioms Char2Chowla.Part28b1.dLocal_mul_of_dvd
+#print axioms Char2Chowla.Part28b1.deltaList_three_dilQuadSign_eq_one
+#print axioms Char2Chowla.Part28b1.chiDilSingleP_eq_undilated_mul_quad
+#print axioms Char2Chowla.Part28b1.deltaList_three_chiDilSingleP_shared_eq_one
+#print axioms Char2Chowla.Part28b1.chiSingleHcan_dil_periodic
+#print axioms Char2Chowla.Part28b1.chiDilSingleP_periodic
+#print axioms Char2Chowla.Part28b1.dilated_multi_fibre_crt_split
+#print axioms Char2Chowla.Part28b2.deltaList_eq_one_of_three_eq_one
+#print axioms Char2Chowla.Part28b2.prop_ap_multifibre_vdc_quad_twist
+#print axioms Char2Chowla.Part28b2.dilated_ap_coset_avg_le_vdc
+#print axioms Char2Chowla.Part28b3.sq_dvd_sub_iff_split
+#print axioms Char2Chowla.Part28b3.dilated_div_eq_frob
+#print axioms Char2Chowla.Part28b3.dilatedApFibreL1_le_one
+#print axioms Char2Chowla.Part28b3.thm_global_dilated_ap_chowla
+#print axioms Char2Chowla.Part28b3.thm_global_dilated_ap_chowla_corr
+#print axioms Char2Chowla.Part28b3.thm_global_dilated_mobius_explicit
+#print axioms Char2Chowla.Part28c.abs_liouvilleFullSpaceCorr_le_fullSpaceFibreL1
+#print axioms Char2Chowla.Part28c.sum_pow_mul_half_pow_le
+#print axioms Char2Chowla.Part28c.sum_crt_weight_le
+#print axioms Char2Chowla.Part28c.thm_complete_char2_liouville_chowla_full
+#print axioms Char2Chowla.Part28c.thm_complete_char2_liouville_chowla_corr
