@@ -1,15 +1,10 @@
 # Elementary Full-Space Fixed-$q$ Chowla Cancellation over $\mathbb{F}_{2^r}[T]$
 
-> **Pass 8 Lean 4.36 Complete Arbitrary-Shift Formalization Upgrade (`paper/main.tex` & `paper/main.pdf`): Lean 4.36 now verifies `1,091` headline theorems across `68` modules (`0 sorry`, standard axioms only), unconditionally formalizing the COMPLETE arbitrary-order ($L \ge 1$) and arbitrary-shift ($\mathbf{h}$) characteristic-$2$ Chowla conjecture over $\mathbb{F}_2[T]$ at explicit elementary exponent~$1$ (`Part24a1`–`Part24b2`, `+66` theorems $\to 1{,}091$ total, zero Weil/Deligne/Katz/Chebotarev), alongside `Part23a1`–`Part23c2` (Theorem 1.3(i)–(iii) & Corollary 1.4(i)–(v)), ALL FOUR Cases A–D + affine translates (`Part19a`–`Part21b`), and Theorem 1.2(i) $2^d$-hypercubes (`Part22a1`–`Part22b3`); AND Python suite (`13/13` suites passed) cross-checks general $q = 2^r$ ($r \ge 2$) and Section 7.** [Manuscript PDF](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Review and XiaoGuoKuangZhai assessment](XIAOGUO_REVIEW.md). Recent collaborative contributions add: **`Part24a1`–`Part24b2`** (`11` modules, `9,658` lines, `+66` Lean theorems $\to 1,091$ total) unconditionally formalizing `3`-step Frobenius-norm cubic phase annihilation ($3! = 6 \equiv 0 \pmod 2$), generalized $(k+1)$-step local Walsh ($\alpha = 1$), Multi-Fibre Frobenius-norm van der Corput (`prop_multifibre_vdc`), and `thm_complete_char2_chowla_slice` / `_even` / `_odd` / `_full` / `_corr` over `(ZMod 2)[X]` (closing Subsections 7.7–7.8 over $\mathbb{F}_2[T]$).
+[Manuscript PDF](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Historical R3 review](XIAOGUO_REVIEW.md)
 
-> **2026 Literature Context & Further Progress:** Over $\mathbb{Z}$, a 2026 preprint and Lean 4 release (`openai/math`, Family 007, not yet traditionally peer-reviewed) addresses the two-point ($k = 2$) ordinary-average Chowla conjecture at $O(X/(\log X)^c)$ for an unspecified $c > 0$, while higher-order ($k \ge 3$) ordinary-average Chowla over $\mathbb{Z}$ remains open. Here over $\mathbb{F}_{2^r}[T]$ (down to $q = 2$), `fq-char2-full-chowla-collapse` gives explicit elementary exponent~$1$ ($O(n^{-1}) = O(1/\log_q X)$) in Cases A–D + $2^d$-hypercubes (Subsections 5.3–5.4) and for **ALL correlation orders $L \ge 1$ and ALL pairwise distinct shifts $\mathbf{h}$** (Subsections 7.7–7.8), backed by **`1,091` Lean 4.36 theorems across `68` modules (`Parts 1–24b2`)**. **Further explorations**—generic non-parallelogram monodromy, $2$-adic automata, and uniform Selberg sieves—are also tracked in **[`fq-char2-chowla-monodromy`](https://github.com/CappuChira/fq-char2-chowla-monodromy)**.
+Lean 4.36 checks **1,293 headline theorems in 95 modules (Parts 1–25d3)** with zero `sorry` and only standard axioms. Part 24 proves the complete full-space bound $O_{\mathbf h}(1/n)$ over $\mathbb F_2[T]$ for every $n\ge1$, every order $L\ge1$, and every fixed tuple of pairwise distinct shifts, including mixed shifts. Part 25 adds 202 checks for the four consequences in Section 8. The 13-suite Python smoke runner cross-checks finite instances and identities, including cases with $q=2^r$, $r\ge2$.
 
-Self-contained LaTeX manuscript, pure-stdlib Python verification suite, and a Lean 4.36 formalization of supporting algebra and main binary-field results. The main theorem concerns unconditional fixed-$q$ Chowla cancellation in characteristic $2$ for **every power of two $q = 2^r$ ($r \ge 1$), all the way down to the binary field $q = 2$**, for the shift classes specified below (achieving polynomial decay in the degree $n$). The proof uses Witt-vector algebra, finite-field character sums and generating functions.
-
-> **Scope of the Lean artefact (read this first).** On `main`, Lean 4.36 verifies **1,091 headline theorems across 68 modules (`Parts 1–14`, `Parts 15a–15d`, `Part 16`, `Parts 17a–17h`, `Parts 18a–18c`, `Parts 19a–19b`, `Parts 20a1–20b`, `Parts 21a1–21b`, `Parts 22a1–22b3`, `Parts 23a1–23c2`, and `Parts 24a1–24b2`)** (`0 sorry`, standard axioms `[propext, Classical.choice, Quot.sound]`; the pinned Zenodo `v1.1.1` archive holds the 73-theorem Parts 1–5 snapshot). In particular:
-> - `Part15a`–`Part15d` unconditionally discharge the coset quadraticity certificate `hcos` in `Part7.theorem_1_3_i_zmod2_assembly` (`Part15d.theorem_1_3_i_zmod2_unconditional` and `Part15d.theorem_1_3_i_zmod2_sqrt_kernel_bound_unconditional`, zero `hcos`, zero `sorry`, standard axioms only);
-> - `Part17a`–`Part17h` **eliminate all conditional hypotheses (`hcos`, `CRTFactorization`, `Sieve`) for full-space even-degree binary Chowla over $\mathbb{F}_2[T]$**, `Part18a` integrates the full-modulus Parseval step over $N = D_1 H$ (`-1/3+eps`), `Part18b1`–`Part18b3` prove the parity-free `5/9` local $L^1$ Walsh bound (`double_frob_simple_prime_local_l1_five_ninths`) for ALL odd and even prime degrees via a purely real-integer $G^2 = q$ and Kloosterman–Fubini proof, `Part18c` closes `-4/9 + ε` (`Part18c.theorem_1_1_full_space_even_zmod2_fourNinths`), **`Part19a`–`Part19b` deliver unconditional zero-$\varepsilon$ exponent-$1$ proofs for Case~A** (`Part19b.theorem_A_full_space_even_zmod2_expOne` / `_deg_`), **`Part20a1`–`Part20b` complete unconditional Case~B odd-degree exponent-$1$**, and **`Part21a1`–`Part21b` unconditionally formalize Cases~C--D ($h = T h_1^2$), affine translates $T \mapsto T+c$, and unified Theorem 1.1 over $\mathbb{F}_2[T]$ across ALL FOUR Cases~A--D (`Part21b.theorem_full_binary_chowla_casesAD_expOne_all_pos`, `_paper_form_`, and `theorem_all_deg_le_one_shifts_expOne_all_pos`: $\forall n \ge 1,\ |C(n, h)| \le C / n$, zero $\varepsilon$)**;
-> - **`Part22a1`–`Part22b3` unconditionally formalize Theorem 1.2(i) over $\mathbb{F}_2[T]$ for ALL $2^d$-point square hypercubes ($d \ge 1$) and ALL degrees $n \ge 1$ at explicit exponent~$1$ (zero $\varepsilon$, zero Chebotarev/Weil)** (`Part22b3.theorem_1_2_i_hypercube_expOne_all_pos`, `theorem_1_2_i_hypercube_basis_expOne_all_pos`, and the `d = 2` parallelogram corollary `corollary_1_2_i_parallelogram_4pt_expOne_all_pos`); and `Part16` provides conditional assemblies for Theorem 1.2(ii). See [Lean scope](#lean-436-scope-what-is-and-is-not-certified) below.
+**2026 literature.** The [OpenAI Family 007 preprint and Lean formalization](https://github.com/openai/math/blob/main/lean/docs/007.md) give ordinary two-point Liouville cancellation over the integers along fixed nonproportional affine forms, with bound $O(X/(\log X)^c)$ for an absolute $c>0$ and an implied constant depending on the forms. The ordinary-average integer problem at orders $k\ge3$ remains open.
 
 ## Plain-Language Overview
 
@@ -49,18 +44,31 @@ Let $q = 2^r$ ($r \ge 1$, **including $q = 2$**), let $\mathcal{M}_n(\mathbb{F}_
 
 ---
 
+## Section 8. Four Crown-Jewel Consequences
+
+All four groups work over $\mathbb F_2[T]$ for fixed tuples of pairwise distinct shifts.
+
+| Group | Result | Lean modules |
+| --- | --- | --- |
+| **A. Short intervals** | For odd $n=2m+1$, isotropic intervals with $n-\Delta$ free coefficients and $6\Delta\le n$ have fibre $L^1$ bound $O_{\mathbf h}((\Delta+1)/n)$. Anisotropic boxes with $H_0=m+1$ and $(1/2+\delta)m\le H_1\le m$, $0<\delta<1/2$, have bound $O_{\mathbf h,\delta}(1/n)$. The balanced Frobenius kernel is trivial once the modulus degree reaches the box dimension. | Parts 25a1–25a3 |
+| **B. Bounded-ANF phases** | Degree at most two costs zero extra differencing steps and has bound $O_{\mathbf h}(1/n)$, including all Walsh coefficients. General Boolean ANF degree $d\ge1$ costs at most $O_{\mathbf h}(2^d/n)$ in the fibre average. Additive polynomial phases of degree at most $b$ have bound $O_{\mathbf h}((b+1)/n)$. | Parts 25b1–25b3 |
+| **C. Progressions and BDH** | For monic $Q=S^2Q_{\mathrm{sf}}$ and $J=SQ_{\mathrm{sf}}$, the progression bound is $O_{\mathbf h}((\deg J+1)/n)$ when $3\deg J,3\deg S\le\lfloor n/2\rfloor$. The normalized uncentered second moment over all monic moduli of degree $1\le D<n$ and all residues is $O_{\mathbf h}(2^{D-n}+1/n)$. This gives level $1$ in degree, with $O(1/n)$ up to $D\le n-\lceil\log_2 n\rceil$. | Parts 25c1–25c3 |
+| **D. Gowers uniformity and configurations** | Shifted products have $U^s=O_{\mathbf h,s}(n^{-1/2^{s-1}})$ for fixed $s\ge2$ on the translated monic space, and $U^1=O_{\mathbf h}(1/n)$ by Part 24. The polynomial-coefficient von Neumann inequality uses the explicit complexity certificate at form $0$ and gives $O_{\Psi,s}(n^{-1/2^s})$ for the corresponding Möbius configurations. | Parts 25d1–25d3 |
+
+---
+
 ## Honest Scope Boundaries
 
-To keep claims strictly transparent, six structural boundaries remain honestly outside the Frobenius-split collapse mechanism:
+The first three boundaries describe the one-step Frobenius-split collapse and the associated estimates in Sections 2–5. The three-step Frobenius-norm theorem in Subsections 7.7–7.8 gives unconditional full-space $O_{q,\mathbf h}(1/n)$ for all $L\ge1$ and pairwise distinct shifts, including arbitrary mixed shifts. Part 24 checks the theorem over $\mathbb F_2[T]$, and Part 25 checks its Section 8 extensions over that field.
 
-1. **Mixed degree-$\ge 2$ binary shifts**: Shifts $h = h_0^2 + T h_1^2$ of degree $\ge 2$ for which no translate $h(T + c)$ is purely even or purely odd (such as $h = T^2 + T + 1$ or $h = T^2 + T$ over $\mathbb{F}_2[T]$) shift *both* $F_0$ and $F_1$, breaking the shared derivative $F' = F_1^2$. Full-space binary Chowla for mixed degree-$\ge 2$ shifts remains open.
-2. **Generic non-parallelogram $4$-point / $2s$-point tuples over full $\mathcal{M}_n(\mathbb{F}_q)$**: While Theorem 1.3 establishes all even-order $2s$-point correlations with exponential saving on $\mathcal{F}_{m, \lfloor \theta m \rfloor}(\mathbb{F}_q)$, full-space $\mathcal{M}_n(\mathbb{F}_q)$ cancellation via Theorem 1.2 relies on $\mathbb{F}_2$-translation symmetry. For generic tuples lacking translation symmetry (e.g. $(0, 1, T, T^2)$ or $(0, 1, T^2, T^4)$), `nz_frac` approaches $1$ and $g_P$ is non-integer, so elementary Cauchy–Schwarz stalls at $1$ (though empirically $\mathbb{E}[g_P] \approx 0.76$–$0.77 < 1$ across all tested primes).
-3. **Odd correlation order $(2s + 1)$**: Odd-*order* products retain the universal infinity-place phase $\Phi^\infty_{F_1, R}(Q)$ bit-for-bit, with ANF degree climbing to $3, 4, \dots$, blocking quadratic evaluation. (This is about the *order of the correlation*, not the parity of $\deg F$; the even/odd-degree dichotomy is fully resolved.) For $L = 1$ the full-space sum is an exact identity: $\sum_{F \in \mathcal{M}_n(\mathbb{F}_q)}\mu(F) = [u^n](1 - qu) = 0$ for every $n \ge 2$.
+1. **Mixed shifts of degree at least two.** A shift such as $T^2+T+1$ over $\mathbb F_2[T]$ changes both Frobenius coordinates and can break the common derivative required by one-step collapse. The three-step argument treats both shifted components.
+2. **Generic non-parallelogram tuples.** The earlier hypercube argument uses translation symmetry to get local spectral annihilation. The multi-fibre argument in Subsections 7.7–7.8 covers arbitrary fixed tuples, including those that lack this symmetry.
+3. **Odd correlation order.** An odd-order product retains the infinity-place phase, so the one-step Dickson evaluation need not apply. Three-step cubic annihilation and the multi-fibre argument cover odd and even orders. Correlation order counts factors, while the parity of $n$ determines the two Frobenius-box branches. For the unshifted one-point case, the Euler product gives the exact zero sum for $n\ge2$.
 4. **Characteristic-$2$ binary Goldbach slices**: Along $F_0 = R + F_1 Q$, the diagonal $N_1 = F_1$ collapses $\mu(N - F_Q)$ to a delta-like support of high ANF degree, while generic $N_1 \neq F_1$ exhibits full single-point ANF degree.
 5. **Verified breakdown witnesses, not sharp thresholds**: Along cosets of $F_1$ with gap $g = \deg F_1 - \max_j \deg h_j$, the infinity-place cubic monomial $q_{k-1} q_{k-2} q_{k-3}$ was observed to activate at $k = g + 10$ (even shifts) and $k = g_{\mathrm{odd}} + 8$ (odd shifts). These are **verified breakdown witnesses on the tested families** (fixed base point $Q = T^k$, a fixed list of top-bit directions, the enumerated fibres), **not** proved universal cut-offs.
 6. **Hypercube constants, Chebotarev input, and per-fibre barriers**: Unconditional Theorem 1.2(i) achieves $O_{q,\mathcal{V}}(n^{-1})$ completely elementarily via $W_d$ and hypercube fibre van der Corput ($q_P \ge 2^d \implies \Pi_d \le 2^{\omega_b}$); the post-shear reduction (Lemma 5.15) and effective function-field Chebotarev density theorem enter *only* the limiting local constants $c_d$ ($d \ge 2$) of Proposition 5.16(ii) and the $L^1$-Plancherel comparison rate Theorem 1.2(ii) (Theorem 1.1 Cases~A--D and Theorem 1.2(i) do not use them). On individual prime fibres $F_1 = c_0 P$, $S(F_1; m)$ sits right at the Pólya–Vinogradov threshold with no van der Corput divisor, limiting per-fibre methods to $n^{-1}$.
 
-For boundary #2 (generic non-parallelogram $4$-point and $2s$-point square-shift tuples) and further follow-up work, see the companion repository [`fq-char2-chowla-monodromy`](https://github.com/CappuChira/fq-char2-chowla-monodromy).
+Local spectra for generic non-parallelogram tuples and related explorations are studied in the companion repository [fq-char2-chowla-monodromy](https://github.com/CappuChira/fq-char2-chowla-monodromy).
 
 ---
 
@@ -111,7 +119,7 @@ python -B -I python/wave78b_char2_rank_probe.py --section f2_odd_dual
 
 ## Lean 4.36 scope: what is and is not certified
 
-The `lean/Char2Chowla` project is built against Mathlib on `leanprover/lean4:v4.36.0`. **On `main`, Lean 4.36 verifies 902 headline theorems across 43 modules (`Parts 1–14`, `Parts 15a–15d`, `Part 16`, `Parts 17a–17h`, `Parts 18a–18c`, `Parts 19a–19b`, `Parts 20a1–20b`, and `Parts 21a1–21b`; `0 sorry`, standard axioms: `882` using `{propext, Classical.choice, Quot.sound}`, `15` using `{propext, Quot.sound}`, `5` using `{propext}`).**
+The `lean/Char2Chowla` project uses Mathlib with `leanprover/lean4:v4.36.0`. The release gate checks **1,293 headline theorems across 95 modules (Parts 1–25d3)**. The axiom sets are `{propext, Classical.choice, Quot.sound}` for 1,273 declarations, `{propext, Quot.sound}` for 15 and `{propext}` for 5. The pinned Zenodo `v1.1.1` archive contains the earlier 73-theorem snapshot.
 
 | # | Module | Lean Theorem Name | Formalized Mathematical Content |
 | ---: | :--- | :--- | :--- |
@@ -212,8 +220,12 @@ The `lean/Char2Chowla` project is built against Mathlib on `leanprover/lean4:v4.
 | 952–957 | `Part22b3HypercubeOddAndTheorem12` | see `lean/Char2Chowla/AxiomsCheck.lean` | Odd-degree hypercube $L^1$, unified **Theorem 1.2(i) all $2^d$-point hypercubes** (`theorem_1_2_i_hypercube_expOne_all_pos`, `_basis_`, all $d \ge 1$, all $n \ge 1$, NO $\varepsilon$, NO Chebotarev/Weil), and $d=2$ 4-pt square parallelogram corollary (`corollary_1_2_i_parallelogram_4pt_expOne_all_pos`) (6 theorems) |
 | 958–1025 | `Part23a1`–`Part23c2` (`8` modules) | see `lean/Char2Chowla/AxiomsCheck.lean` | Unconditional **Theorem 1.3(i)–(iii)** ($\theta \in (\frac{1}{2}, 1)$ two-term/single-term/exponential saving + odd-shift dual `FamilyFmdOdd` via real divisor moments $A \ge 1$) and **Corollary 1.4(i)–(v)** (admissible Euler-product density $c_2(\mathbf{h}) > 0$, Rademacher even moments, kurtosis $3 - 2/L$, $2^{-(L-1)}$ antipodal equidistribution, exact $L=1$) (68 theorems) |
 | 1026–1091 | `Part24a1`–`Part24b2` (`11` modules) | see `lean/Char2Chowla/AxiomsCheck.lean` | Unconditional `3`-step Frobenius-norm cubic phase annihilation (`lem_3step_cubic_annihilation_l1_multi`), generalized $(k+1)$-step local Walsh ($\alpha = 1$, zero Weil), Multi-Fibre VdC (`prop_multifibre_vdc`), and **complete arbitrary-order ($L \ge 1$), arbitrary-shift ($\mathbf{h}$) Char-2 Chowla over $\mathbb{F}_2[T]$ at explicit exponent $1$** (`thm_complete_char2_chowla_slice`, `_even`, `_odd`, `_full`, `_corr`) (66 headline checks; 165 public theorems) |
+| 1092–1120 | Parts 25a1–25a3 | AxiomsCheck.lean | Short-interval and anisotropic box bounds, balanced-kernel obstruction (29 checks) |
+| 1121–1163 | Parts 25b1–25b3 | AxiomsCheck.lean | Boolean differences, quadratic and bounded-ANF phase bounds, additive polynomial phases (43 checks) |
+| 1164–1270 | Parts 25c1–25c3 | AxiomsCheck.lean | AP conductors, pointwise progressions, uniform moving-shift Walsh and full-modulus BDH (107 checks) |
+| 1271–1293 | Parts 25d1–25d3 | AxiomsCheck.lean | Gowers uniformity and polynomial-coefficient generalized von Neumann (23 checks) |
 
-**What is *not* yet certified in Lean.** While `Part1`–`Part24b2` (`68` modules, `1,091` headline theorems) unconditionally verify the Stickelberger–Swan--Dalén mod-8 parity law over $\mathbb{Z}[X]$, **`hcos`-free Theorem 1.3(i)–(iii) and Corollary 1.4(i)–(v)** (`Part15d`, `Part23a1`–`Part23c2`), **ALL FOUR Cases~A--D and affine translates** of Theorem 1.1 over $\mathbb{F}_2[T]$ at explicit exponent~$1$ (`Part19a`–`Part21b`), **Theorem 1.2(i) for all $2^d$-point square hypercubes** ($d \ge 1$, all $n \ge 1$) at explicit exponent~$1$ (`Part22a1`–`Part22b3`), AND **the complete arbitrary-order ($L \ge 1$), arbitrary-shift ($\mathbf{h}$) characteristic-$2$ Chowla conjecture over $\mathbb{F}_2[T]$ at explicit exponent~$1$** (`Part24a1`–`Part24b2`, closing Subsections 7.7–7.8 over $\mathbb{F}_2[T]$), the following remain at the prose-manuscript / Python-checked level: general even prime powers $q = 2^r$ ($r \ge 2$), the Chebotarev spectral $L^1$ rate Theorem 1.2(ii), and Subsections 7.1–7.6 (sharp odd-order exponential Chowla, Selberg $O(m^{-2})$ even/odd mixed-shift slices, $2$-step supercritical iterated VdC, and Double-Frobenius Master $\Phi^\infty$).
+**Prose and computational scope.** The paper treats general even prime powers $q=2^r$ with $r\ge2$, the Chebotarev spectral rate in Theorem 1.2(ii), and the results of Subsections 7.1–7.6. Part 16 gives conditional assemblies for the spectral comparison. The Python suite checks finite cases and identities.
 
 ---
 
@@ -303,7 +315,34 @@ fq-char2-full-chowla-collapse/
 │       ├── Part24b2CRegimeBounds.lean               # Part 24b2CR (windowed divisor lemma, 1- & 2-prime bounds, large-m params, 6 checks)
 │       ├── Part24b2CSplitAndRegimes.lean            # Part 24b2CS (AdmissibleSplit VdC bridge & Regime 0/1/2/4B-i bounds, 5 checks)
 │       ├── Part24b2CompleteChar2Chowla.lean         # Part 24b2 (Thm 1.4 slice/even/odd/full L^1 & complete all-h corr at exp 1, 9 checks)
-│       └── AxiomsCheck.lean                         # #print axioms audit on all 1,091 headline theorems
+│       ├── Part25a1AffineFibreSlicing.lean
+│       ├── Part25a2ADensities.lean
+│       ├── Part25a2IsotropicShortInterval.lean
+│       ├── Part25a3AnisotropicThreeFourths.lean
+│       ├── Part25b1BooleanANFAndDiff.lean
+│       ├── Part25b2AMultiFibreVdC.lean
+│       ├── Part25b2ZeroExtraStepQuadSarnak.lean
+│       ├── Part25b3AKwiseSmoothAndVdC.lean
+│       ├── Part25b3BExtraRegimeBounds.lean
+│       ├── Part25b3GeneralANFSarnak.lean
+│       ├── Part25c1ModulusDecompAndInjectivity.lean
+│       ├── Part25c2AAPSubgroups.lean
+│       ├── Part25c2AAPVdC.lean
+│       ├── Part25c2BAPRegimes.lean
+│       ├── Part25c2CAPDensities.lean
+│       ├── Part25c2DAPBridge.lean
+│       ├── Part25c2DAPRegime2.lean
+│       ├── Part25c2EAPRegimeAssembly.lean
+│       ├── Part25c2FAPSliceAndBijections.lean
+│       ├── Part25c2PointwiseAPChowla.lean
+│       ├── Part25c3AUniformSplit.lean
+│       ├── Part25c3BUniformSlice.lean
+│       ├── Part25c3CUniformRegimes.lean
+│       ├── Part25c3UniformShiftAndBDH.lean
+│       ├── Part25d1GowersNormAndParsevalLift.lean
+│       ├── Part25d2UniformGowersUs.lean
+│       ├── Part25d3PolyGenVonNeumann.lean
+│       └── AxiomsCheck.lean                         # #print axioms audit on all 1,293 headline theorems
 └── python/
     ├── run_all_fast.py                          # Fast verification runner (13 suites, EXIT=0)
     ├── verify_arbitrary_shift_chowla.py         # Subsections 7.7-7.8 3-step FN cubic annihilation & Multi-Fibre VdC verifier (282,181 checks)

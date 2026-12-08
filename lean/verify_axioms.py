@@ -18,12 +18,10 @@ following hold:
      ``{"propext", "Classical.choice", "Quot.sound"}``;
   5. ``sorryAx`` never occurs in any reported axiom set.
 
-The merged-source technique is used because the release is checked against an
-*external* Lake project that provides the Mathlib cache but has no
-``Char2Chowla`` ``.olean`` files: each part imports only ``Mathlib.*``, so the
-sources can be concatenated (imports hoisted to the top) and elaborated in one
-pass.  ``lake build`` inside ``lean/`` remains the canonical full build and is
-unaffected by this script.
+The release is checked against an external Lake project that provides the
+Mathlib cache. The gate orders the parts by their local imports, hoists their
+external imports, and elaborates the resulting source in one Lean process.
+``lake build`` inside ``lean/`` remains the canonical project build.
 
 Usage
 -----
@@ -150,7 +148,31 @@ def find_parts(lean_dir: Path):
     if not parts:
         raise SystemExit(f"[verify_axioms] no {PART_GLOB} found under "
                          f"{lean_dir / 'Char2Chowla'}")
-    return parts
+    by_module = {f"Char2Chowla.{part.stem}": part for part in parts}
+    ordered = []
+    visiting, done = set(), set()
+
+    def visit(part):
+        if part in done:
+            return
+        if part in visiting:
+            raise SystemExit(f"[verify_axioms] cyclic local import at {part.name}")
+        visiting.add(part)
+        imports, _ = split_imports_and_body(part.read_text(encoding="utf-8-sig"))
+        for line in imports:
+            module = line.split()[1]
+            if module == "Char2Chowla" or module.startswith("Char2Chowla."):
+                dependency = by_module.get(module)
+                if dependency is None:
+                    raise SystemExit(f"[verify_axioms] {part.name} imports missing {module}")
+                visit(dependency)
+        visiting.remove(part)
+        done.add(part)
+        ordered.append(part)
+
+    for part in parts:
+        visit(part)
+    return ordered
 
 
 def read_axioms_names(lean_dir: Path):
@@ -295,7 +317,7 @@ def main(argv=None) -> int:
     cmd = ["lake", "-d", str(project), "env", "lean", str(merged_path)]
     t0 = time.perf_counter()
     try:
-        proc = subprocess.run(cmd, capture_output=True, text=True,
+        proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8",
                               timeout=args.timeout)
         rc = proc.returncode
         stdout = proc.stdout or ""
