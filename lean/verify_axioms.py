@@ -3,12 +3,13 @@
 """
 verify_axioms.py -- release gate for the ``lean/Char2Chowla`` Lean 4 project.
 
-The gate recompiles every ``Char2Chowla/Part*.lean`` module *together with* the
-``#print axioms`` audit commands of ``Char2Chowla/AxiomsCheck.lean`` against an
-already-built Mathlib Lake project, and exits ``0`` **only if all** of the
-following hold:
+The gate checks the ``#print axioms`` audit commands of
+``Char2Chowla/AxiomsCheck.lean``. It uses the compiled local project after Lake
+confirms its targets are up to date. With an external Mathlib project or a
+missing local build, it elaborates the merged sources instead. It exits
+``0`` **only if all** of the following hold:
 
-  1. the merged elaboration terminates with exit code 0 and emits no
+  1. the audit elaboration terminates with exit code 0 and emits no
      ``error:`` / ``warning:`` diagnostic;
   2. no source part contains the token ``sorry`` (or ``admit``) outside
      comments;
@@ -18,10 +19,10 @@ following hold:
      ``{"propext", "Classical.choice", "Quot.sound"}``;
   5. ``sorryAx`` never occurs in any reported axiom set.
 
-The release is checked against an external Lake project that provides the
-Mathlib cache. The gate orders the parts by their local imports, hoists their
-external imports, and elaborates the resulting source in one Lean process.
-``lake build`` inside ``lean/`` remains the canonical project build.
+In merged mode, the gate orders the parts by their local imports, hoists
+their external imports, and elaborates the resulting source in one Lean
+process. ``lake --wfail build`` inside ``lean/`` verifies the canonical build
+with warnings treated as failures.
 
 Usage
 -----
@@ -55,6 +56,11 @@ AXIOMS_FILE = Path("Char2Chowla") / "AxiomsCheck.lean"
 # `Lean.trustCompiler` are the two compiler-trust axioms that `native_decide`
 # introduces.  All three are forbidden.
 FORBIDDEN_AXIOMS = ("sorryAx", "Lean.ofReduceBool", "Lean.trustCompiler")
+PART26_DECLARATION = re.compile(
+    r"^(?:@\[[^\n]*\]\s*)?(?:noncomputable\s+)?"
+    r"(?:theorem|lemma|def|abbrev)\s+([A-Za-z0-9_]+)\b",
+    re.MULTILINE,
+)
 
 
 # --------------------------------------------------------------------------- #
@@ -194,6 +200,21 @@ def read_axioms_names(lean_dir: Path):
     return uniq
 
 
+def missing_part26_axioms_checks(parts, axiom_names):
+    """Require a transitive axiom check for each public Part 26 declaration."""
+    checked = set(axiom_names)
+    missing = []
+    for part in parts:
+        if part_sort_key(part)[0] != 26:
+            continue
+        code = strip_lean_comments(part.read_text(encoding="utf-8-sig"))
+        for name in PART26_DECLARATION.findall(code):
+            qualified = f"Char2Chowla.Part26.{name}"
+            if qualified not in checked:
+                missing.append(qualified)
+    return missing
+
+
 def build_merged_source(parts, axiom_names):
     imports = []
     bodies = []
@@ -211,6 +232,21 @@ def build_merged_source(parts, axiom_names):
     return ("\n".join(imports) + "\n\n"
             + "\n\n".join(bodies) + "\n\n"
             + "/-! ===== axiom audit ===== -/\n" + tail + "\n")
+
+
+def project_build_is_current(lean_dir: Path, project: Path, timeout: float) -> bool:
+    """Reuse only the local Lake build after its normal dependency check."""
+    olean = lean_dir / ".lake" / "build" / "lib" / "lean" / "Char2Chowla.olean"
+    if project.resolve() != lean_dir.resolve() or not olean.is_file():
+        return False
+    try:
+        check = subprocess.run(
+            ["lake", "-d", str(project), "--no-build", "--wfail", "build"],
+            capture_output=True, timeout=timeout,
+        )
+    except subprocess.TimeoutExpired:
+        return False
+    return check.returncode == 0
 
 
 # --------------------------------------------------------------------------- #
@@ -279,6 +315,12 @@ def main(argv=None) -> int:
 
     parts = find_parts(here)
     axiom_names = read_axioms_names(here)
+    missing = missing_part26_axioms_checks(parts, axiom_names)
+    if missing:
+        print("[verify_axioms] FAIL: missing Part 26 axiom checks")
+        for name in missing:
+            print(f"    {name}")
+        return 1
 
     print("=" * 78)
     print("Char2Chowla -- Lean release gate (compile + #print axioms)")
@@ -305,16 +347,23 @@ def main(argv=None) -> int:
     print(f"[PASS] static scan: 0 occurrences of `sorry`/`admit` in "
           f"{len(parts)} part file(s)")
 
-    # ---- 2. build merged source ------------------------------------------ #
-    merged_src = build_merged_source(parts, axiom_names)
+    # ---- 2. prepare the audit source ------------------------------------ #
+    if project_build_is_current(here, project, args.timeout):
+        source = "import Char2Chowla\n\n" + "".join(
+            f"#print axioms {name}\n" for name in axiom_names
+        )
+        print("audit mode      : current local Lake build")
+    else:
+        source = build_merged_source(parts, axiom_names)
+        print("audit mode      : merged sources")
     tmpdir = Path(tempfile.mkdtemp(prefix="char2chowla_axioms_"))
-    merged_path = tmpdir / "MergedAxiomsCheck.lean"
-    merged_path.write_text(merged_src, encoding="utf-8", newline="\n")
+    audit_path = tmpdir / "ReleaseAxiomsCheck.lean"
+    audit_path.write_text(source, encoding="utf-8", newline="\n")
     if args.verbose:
-        print(f"merged source   : {merged_path}")
+        print(f"audit source    : {audit_path}")
 
     # ---- 3. elaborate ----------------------------------------------------- #
-    cmd = ["lake", "-d", str(project), "env", "lean", str(merged_path)]
+    cmd = ["lake", "-d", str(project), "env", "lean", str(audit_path)]
     t0 = time.perf_counter()
     try:
         proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8",
@@ -405,7 +454,7 @@ def main(argv=None) -> int:
     if not args.keep_temp:
         shutil.rmtree(tmpdir, ignore_errors=True)
     else:
-        print(f"[verify_axioms] merged source kept at {merged_path}")
+        print(f"[verify_axioms] audit source kept at {audit_path}")
     return 0
 
 
