@@ -131,3 +131,5 @@ import Char2Chowla.Part29bTDualSubBoxAndCRTFq
 import Char2Chowla.Part29c1GoodSetsAndPackingFq
 import Char2Chowla.Part29dQuadrantExp2AssemblyFq
 import Char2Chowla.Part30aGlobalWalshU2Fq
+import Char2Chowla.Part30bUniformMovingShiftFq
+import Char2Chowla.Part30cExp2BDHAndGowersUs

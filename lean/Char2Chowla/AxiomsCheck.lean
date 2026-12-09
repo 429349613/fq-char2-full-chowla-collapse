@@ -1638,3 +1638,33 @@ axioms above.
 #print axioms Char2Chowla.Part30a.cor_exp2_gowers_u2_ZMod2
 #print axioms Char2Chowla.Part30a.cor_exp2_quad_anf_sarnak_GaloisField
 #print axioms Char2Chowla.Part30a.cor_exp2_quad_anf_sarnak_ZMod2
+
+-- Part 30b: Uniform Moving-Shift Exponent-2 Walsh L^infty, Quad ANF & Binary Goldbach Mobius Correlation over F_{2^r}[X] (13 headline theorems)
+#print axioms Char2Chowla.Part30b.thm_exp2_uniform_moving_shift_quad_anf_fibreL1_Fq
+#print axioms Char2Chowla.Part30b.thm_exp2_uniform_moving_shift_quad_anf_sarnak_Fq
+#print axioms Char2Chowla.Part30b.thm_exp2_uniform_moving_shift_walsh_fibreL1_Fq
+#print axioms Char2Chowla.Part30b.thm_exp2_uniform_moving_shift_walsh_linfty_Fq
+#print axioms Char2Chowla.Part30b.cor_exp2_binary_goldbach_mobius_fibreL1_Fq
+#print axioms Char2Chowla.Part30b.cor_exp2_binary_goldbach_mobius_Fq
+#print axioms Char2Chowla.Part30b.cor_exp2_binary_goldbach_mobius_walsh_Fq
+#print axioms Char2Chowla.Part30b.cor_exp2_uniform_moving_shift_walsh_fibreL1_ZMod2
+#print axioms Char2Chowla.Part30b.cor_exp2_uniform_moving_shift_walsh_linfty_ZMod2
+#print axioms Char2Chowla.Part30b.cor_exp2_uniform_moving_shift_walsh_fibreL1_GaloisField
+#print axioms Char2Chowla.Part30b.cor_exp2_uniform_moving_shift_walsh_linfty_GaloisField
+#print axioms Char2Chowla.Part30b.cor_exp2_binary_goldbach_mobius_ZMod2
+#print axioms Char2Chowla.Part30b.cor_exp2_binary_goldbach_mobius_GaloisField
+
+-- Part 30c: Exponent-2 Level-1 BDH Variance, All-Order Gowers U^s & All-Degree Polynomial-Phase Sarnak over F_2[X] (13 headline theorems)
+#print axioms Char2Chowla.Part30c.lem_exp2_uniform_large_shift_walsh_linfty_ZMod2
+#print axioms Char2Chowla.Part30c.thm_exp2_level1_bdh_variance_explicit_main_ZMod2
+#print axioms Char2Chowla.Part30c.thm_exp2_level1_bdh_variance_ZMod2
+#print axioms Char2Chowla.Part30c.cor_exp2_level1_bdh_variance_mu_ZMod2
+#print axioms Char2Chowla.Part30c.thm_exp2_uniform_moving_shift_gowers_Us_pow_ZMod2
+#print axioms Char2Chowla.Part30c.thm_exp2_uniform_moving_shift_gowers_Us_ZMod2
+#print axioms Char2Chowla.Part30c.thm_exp2_shifted_prod_gowers_Us_pow_ZMod2
+#print axioms Char2Chowla.Part30c.thm_exp2_shifted_prod_gowers_Us_ZMod2
+#print axioms Char2Chowla.Part30c.thm_exp2_gowers_Us_pow_ZMod2
+#print axioms Char2Chowla.Part30c.thm_exp2_gowers_Us_ZMod2
+#print axioms Char2Chowla.Part30c.thm_exp2_finite_complexity_configs_ZMod2
+#print axioms Char2Chowla.Part30c.thm_exp2_shifted_prod_poly_sarnak_all_deg_ZMod2
+#print axioms Char2Chowla.Part30c.thm_exp2_poly_sarnak_all_deg_ZMod2
