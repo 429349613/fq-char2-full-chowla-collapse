@@ -1613,3 +1613,28 @@ axioms above.
 #print axioms Char2Chowla.Part28c.sum_crt_weight_le
 #print axioms Char2Chowla.Part28c.thm_complete_char2_liouville_chowla_full
 #print axioms Char2Chowla.Part28c.thm_complete_char2_liouville_chowla_corr
+
+-- Part 29*–30a: Exponent-2 Char-2 Chowla, Prime-Fibre Average, Global Walsh L^infty, Gowers U^2 Doubling & Quadratic ANF over F_{2^r}[X] (23 headline theorems)
+#print axioms Char2Chowla.Part29d.thm_exp2_fibreL1_char2_chowla_Fq
+#print axioms Char2Chowla.Part29d.thm_exp2_corr_char2_chowla_Fq
+#print axioms Char2Chowla.Part29d.cor_prime_fibre_char2_chowla_Fq
+#print axioms Char2Chowla.Part29d.cor_exp2_fibreL1_GaloisField
+#print axioms Char2Chowla.Part29d.cor_exp2_corr_GaloisField
+#print axioms Char2Chowla.Part29d.cor_exp2_prime_fibre_GaloisField
+#print axioms Char2Chowla.Part29d.cor_exp2_fibreL1_F2
+#print axioms Char2Chowla.Part29d.cor_exp2_corr_F2
+#print axioms Char2Chowla.Part29d.cor_exp2_prime_fibre_F2
+#print axioms Char2Chowla.Part30a.thm_exp2_quad_anf_even_large_m_Fq
+#print axioms Char2Chowla.Part30a.thm_exp2_quad_anf_odd_large_m_Fq
+#print axioms Char2Chowla.Part30a.thm_exp2_quad_anf_fibreL1_Fq
+#print axioms Char2Chowla.Part30a.thm_exp2_quad_anf_sarnak_Fq
+#print axioms Char2Chowla.Part30a.thm_exp2_walsh_fibreL1_Fq
+#print axioms Char2Chowla.Part30a.thm_exp2_walsh_linfty_Fq
+#print axioms Char2Chowla.Part30a.thm_exp2_gowers_u2_pow4_Fq
+#print axioms Char2Chowla.Part30a.thm_exp2_gowers_u2_Fq
+#print axioms Char2Chowla.Part30a.cor_exp2_walsh_linfty_GaloisField
+#print axioms Char2Chowla.Part30a.cor_exp2_walsh_linfty_ZMod2
+#print axioms Char2Chowla.Part30a.cor_exp2_gowers_u2_GaloisField
+#print axioms Char2Chowla.Part30a.cor_exp2_gowers_u2_ZMod2
+#print axioms Char2Chowla.Part30a.cor_exp2_quad_anf_sarnak_GaloisField
+#print axioms Char2Chowla.Part30a.cor_exp2_quad_anf_sarnak_ZMod2
