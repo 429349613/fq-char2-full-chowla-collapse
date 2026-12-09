@@ -1,8 +1,32 @@
 # Elementary Full-Space Fixed-$q$ Chowla Cancellation over $\mathbb{F}_{2^r}[T]$
 
-[Manuscript PDF](paper/main.pdf) · [LaTeX source](paper/main.tex) · [XiaoGuo v2.1 review](XIAOGUO_REVIEW.md)
+[![Part I · Main Elementary Engine (This Repo)](https://img.shields.io/badge/Part_I_%C2%B7_Main_Elementary_Engine-This_Repo-1f6feb?style=for-the-badge&logo=github)](https://github.com/CappuChira/fq-char2-full-chowla-collapse)
+[![Part II · Companion: Monodromy & 2-adic Spectrum](https://img.shields.io/badge/Part_II_%C2%B7_Monodromy_%26_2--adic_Spectrum-Companion_Repo-8957e5?style=for-the-badge&logo=github)](https://github.com/CappuChira/fq-char2-chowla-monodromy)
+[![Char-3/9 Sibling · fq-char3-chowla-legendre](https://img.shields.io/badge/Char--3%2F9_Sibling-fq--char3--chowla--legendre-2da44e?style=for-the-badge&logo=github)](https://github.com/CappuChira/fq-char3-chowla-legendre)
 
-Lean 4.36 unconditionally checks **1,438 headline theorems across 128 modules (`Parts 1–28c`)** with zero `sorry`, zero `admit`, and only the three standard axioms `[propext, Classical.choice, Quot.sound]`. Highlights include:
+> [!IMPORTANT]
+> **Two-Repository Characteristic-2 Chowla Program (Part I ↔ Part II)**
+>
+> | Repository | Role & Method | Unique Contributions | Lean 4.36 Scope |
+> | :--- | :--- | :--- | :--- |
+> | **Part I — [`fq-char2-full-chowla-collapse`](https://github.com/CappuChira/fq-char2-full-chowla-collapse) *(this repo)*** | Purely elementary Frobenius splitting + 3-step norm annihilation + $T$-duality (zero $\ell$-adic geometry) | Strongest global rates: all-order arbitrary-shift $\mu$-Chowla over every $\mathbb{F}_{2^r}[T]$ (`Parts 1–28c`: $O_{q,\mathbf{h}}(n^{-1})$; extended via `Part29a–30c` to $O_{q,\mathbf{h}}((\log n)^2/n^2)$, prime-fibre $L^1$, moving-shift Goldbach/BDH & Gowers $U^s$ doubling), complete general-$L$ $\lambda$-Chowla, and 4 Crown-Jewel applications | **135 `Part*.lean` modules, 1,487 `#print axioms` declarations** in `AxiomsCheck.lean` |
+> | **Part II — [`fq-char2-chowla-monodromy`](https://github.com/CappuChira/fq-char2-chowla-monodromy) *(companion repo)*** | Independent geometric monodromy & fine local $2$-adic spectral companion (branched from `v1.1.1`) | Independent theories **not in Part I**: universal compact-group Cartan coset fourth-moment gap $\tau_4(K,f) \ge 2$, exact higher-order $2$-adic Walsh calculus ($\bmod 2^{m+k+1}$), closed-form base-$4$ carry automata, Deligne/Laumon + order-$3$ complex reflection monodromy, $2s=4,6,8$ spectral invariants ($J_4, J_6$), and $\theta \in [2/3, 1)$ reversal-duality AP probes | **10 modules, 218 Lean 4.36 theorems** + 30+ Python probes |
+>
+> ```mermaid
+> flowchart LR
+>     F["Frobenius Splitting: F = F0^2 + T F1^2 (Char 2 Foundation)"]
+>     P1["Part I: fq-char2-full-chowla-collapse (Elementary Global Engine, 135 Lean Modules)"]
+>     P2["Part II: fq-char2-chowla-monodromy (Monodromy & 2-Adic Local Spectrum, 218 Theorems)"]
+>     F -->|"3-Step Annihilation + T-Duality (All Shifts, Exp 1 -> Exp 2)"| P1
+>     F -->|"Cartan tau4 >= 2 + Base-4 Automaton + Order-3 Reflections"| P2
+>     P1 <-->|"Pinned v1.1.1 Base & Independent Geometric Cross-Checks"| P2
+> ```
+>
+> *Sibling odd-characteristic project:* [`fq-char3-chowla-legendre`](https://github.com/CappuChira/fq-char3-chowla-legendre) proves unconditional characteristic-3/9 Legendre–Möbius cancellation (`597` Lean 4.36 theorems).
+
+[Manuscript PDF](paper/main.pdf) · [LaTeX source](paper/main.tex) · [XiaoGuo v2.1 review](XIAOGUO_REVIEW.md) · [Part 29–30 notes](docs/PART29_30_EXP2_NOTES.md)
+
+Lean 4.36 unconditionally checks **1,438 headline theorems across 128 modules (`Parts 1–28c`)** — further extended by recent PRs `#1` and `#3` (`Part29a–Part30c`, [notes](docs/PART29_30_EXP2_NOTES.md)) to **135 `Part*.lean` modules and 1,487 `#print axioms` declarations** (adding the $T$-dual $O_{q,\mathbf{h}}((\log n)^2/n^2)$ exponent-2 breakthrough, prime-fibre $L^1$ averages, uniform moving-shift Goldbach/BDH, and all-order Gowers $U^s$ doubling) — with zero `sorry`, zero `admit`, and only the three standard axioms `[propext, Classical.choice, Quot.sound]`. Highlights include:
 
 - **Complete arbitrary-order, arbitrary-shift $\mu$ Chowla over every $\mathbb{F}_{2^r}[T]$ (`Part24*`, `Part27*`)**: explicit exponent-$1$ bound $O_{q,\mathbf{h}}(1/n)$ for every $r \ge 1$ (down to $q = 2$), every $n \ge 1$, every order $L \ge 1$, and every fixed tuple of pairwise distinct shifts (including arbitrary mixed shifts), using pure characteristic-$2$ Berlekamp--Dalén trace phases with zero $\ell$-adic cohomology, zero Weil--Deligne bounds, and zero Chebotarev input.
 - **Four Crown-Jewel consequences for $\mu$ over $\mathbb{F}_2[T]$ (`Part25a1–25d3`, 27 modules, 202 checks)**: odd-degree isotropic and anisotropic short-interval bounds, bounded-ANF Boolean phase / Sarnak disjointness, pointwise arithmetic progressions and level-$1$ Barban--Davenport--Halberstam (BDH) variance $O_{\mathbf{h}}(2^{R-n} + 1/n)$, and all-order Gowers $U^s$ uniformity with a polynomial-coefficient generalized von Neumann inequality.
@@ -61,7 +85,7 @@ Let $q = 2^r$ ($r \ge 1$, **including $q = 2$**), let $\mathcal{M}_n(\mathbb{F}_
 3. **Slice caveats**: No density improvement over $q^{1-\kappa}$ in Theorem 1.3(ii); single-term bound holds only for $1 \le \kappa \le m/3$; Artin--Schreier reciprocity (Section 7) requires $\deg F_0 = m$ (even branch) and simple zeros for the closed dual form; the observed breakdown witnesses $\kappa = g + 10$ (even) and $\kappa = g_{\mathrm{odd}} + 8$ (odd) are finite-family witnesses, not proved universal cut-offs.
 4. **Chebotarev/Weil isolation**: Effective function-field Chebotarev enters *only* the limiting constants $c_d$ ($d \ge 2$) of the spectral comparison rate Theorem 1.2(ii); Theorems 1.1, 1.2(i), 1.3, 1.5, 1.6, Section 9, and Section 10 are completely elementary.
 
-Related explorations of local spectra for generic non-parallelogram tuples appear in the companion repository [fq-char2-chowla-monodromy](https://github.com/CappuChira/fq-char2-chowla-monodromy).
+**Companion Monodromy & $2$-Adic Local Spectral Repository (Part II):** The independent geometric monodromy route (Deligne/Laumon Fourier transform, order-$3$ complex reflection groups, universal Cartan coset fourth-moment gap $\tau_4(K,f) \ge 2$, exact higher-order $2$-adic Walsh calculus $\bmod 2^{m+k+1}$, closed-form base-$4$ carry automata, $2s=4,6,8$ spectral invariants $J_4, J_6$, and $\theta \in [2/3,1)$ reversal-duality AP probes) is maintained in [**Part II: `fq-char2-chowla-monodromy`**](https://github.com/CappuChira/fq-char2-chowla-monodromy) (`218` Lean 4.36 theorems + `30+` pure-Python probes).
 
 ---
 
