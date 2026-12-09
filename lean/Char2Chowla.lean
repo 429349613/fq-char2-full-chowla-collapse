@@ -133,3 +133,12 @@ import Char2Chowla.Part29dQuadrantExp2AssemblyFq
 import Char2Chowla.Part30aGlobalWalshU2Fq
 import Char2Chowla.Part30bUniformMovingShiftFq
 import Char2Chowla.Part30cExp2BDHAndGowersUs
+import Char2Chowla.Part31aSquareReductionFq
+import Char2Chowla.Part31b1TwistedVdCFq
+import Char2Chowla.Part31b2DilatedGaugeAndCRTFq
+import Char2Chowla.Part31c1DilatedStep1Fq
+import Char2Chowla.Part31c2ADilatedStep2EvenFq
+import Char2Chowla.Part31c2BDilatedStep2OddFq
+import Char2Chowla.Part31d1SelbergAndAPCountFq
+import Char2Chowla.Part31d2TailsAndCrossGcdFq
+import Char2Chowla.Part31eQuadrantAssemblyFq

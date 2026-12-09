@@ -1668,3 +1668,23 @@ axioms above.
 #print axioms Char2Chowla.Part30c.thm_exp2_finite_complexity_configs_ZMod2
 #print axioms Char2Chowla.Part30c.thm_exp2_shifted_prod_poly_sarnak_all_deg_ZMod2
 #print axioms Char2Chowla.Part30c.thm_exp2_poly_sarnak_all_deg_ZMod2
+
+-- Part 31a-31e: Exponent-2 Liouville lambda Chowla O_q((log n)^2 / n^2) over every F_{2^r}[X] (18 headline theorems)
+#print axioms Char2Chowla.Part31a.lamK_eq_sum_sqDiv_K
+#print axioms Char2Chowla.Part31a.regionB_tail_bound_K
+#print axioms Char2Chowla.Part31a.thm_liouville_corr_of_regionA_bound_Fq
+#print axioms Char2Chowla.Part31b.prop_multifibre_vdc_twisted_Fq
+#print axioms Char2Chowla.Part31b.subBoxTwistedSumK_avg_le_pow
+#print axioms Char2Chowla.Part31b.anf2_dilQuadPhaseK
+#print axioms Char2Chowla.Part31b.dilated_subbox_avg_le_pow
+#print axioms Char2Chowla.Part31c1.dil_good_row_odd_avg_le_pow
+#print axioms Char2Chowla.Part31c1.dil_good_row_even_avg_le_pow
+#print axioms Char2Chowla.Part31c2.dil_gram_l2_even_le_pow
+#print axioms Char2Chowla.Part31c2.dil_gram_l2_odd_le_pow
+#print axioms Char2Chowla.Part31d.selberg_irred_ap_density_le
+#print axioms Char2Chowla.Part31d.density_isBadDilBandsK_monic
+#print axioms Char2Chowla.Part31d.card_badDilCrossGcd_even_le
+#print axioms Char2Chowla.Part31d.card_badDilCrossGcd_odd_le
+#print axioms Char2Chowla.Part31e.dil_even_fibreL1_le_of_params
+#print axioms Char2Chowla.Part31e.dil_odd_fibreL1_le_of_params
+#print axioms Char2Chowla.Part31e.thm_exp2_liouville_chowla_Fq
