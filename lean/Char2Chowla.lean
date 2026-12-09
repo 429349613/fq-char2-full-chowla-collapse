@@ -126,3 +126,8 @@ import Char2Chowla.Part28b1DilatedLocalEngine
 import Char2Chowla.Part28b2DilatedAPVdC
 import Char2Chowla.Part28b3GlobalDilatedMobius
 import Char2Chowla.Part28cCompleteLiouvilleChowla
+import Char2Chowla.Part29aTDualLocalAndVdCFq
+import Char2Chowla.Part29bTDualSubBoxAndCRTFq
+import Char2Chowla.Part29c1GoodSetsAndPackingFq
+import Char2Chowla.Part29dQuadrantExp2AssemblyFq
+import Char2Chowla.Part30aGlobalWalshU2Fq
